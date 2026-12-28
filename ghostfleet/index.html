@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css">
-<script src="../site.js" defer></script>
+<link rel="stylesheet" href="../style.css?v=2">
+<script src="../site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -73,15 +73,76 @@
   </table>
 </section>
 
-<section class="band tint">
-  <h2>Architecture</h2>
-  <p class="lead">In the planned design, you declare the target schema, GhostFleet plans the change, and workers carry it out on each database.</p>
-  <ol class="flow">
-    <li><b>API</b><span>The single public entry point. Authorizes requests by target and operation.</span></li>
-    <li><b>Controller</b><span>Plans the work. Its own durable state is held in PostgreSQL.</span></li>
-    <li><b>Workers</b><span>Execute tasks, and may act only while holding the task’s current lease.</span></li>
-    <li><b>MySQL targets</b><span>Changed through native DDL or gh&#8209;ost. Each keeps a compact history of its own schema.</span></li>
-  </ol>
+<section class="band arch ink" id="how">
+  <h2>How GhostFleet will work</h2>
+  <p class="lead">This is the planned design, not a working feature. You declare the target schema, GhostFleet plans the change, and workers carry it out on each database.</p>
+  <div class="arch-body">
+    <div>
+      <svg viewBox="0 0 560 512" role="img" aria-label="Planned architecture: the API passes a request to the controller, which keeps its state in PostgreSQL and works with two workers. Worker A changes the canary database. When worker A loses its lease, worker B takes over and changes the other three databases.">
+        <path class="edge" data-on="1" d="M137 29h36m-8-8 8 8-8 8"/>
+        <path class="edge" data-on="2" d="M359 29h36m-8-8 8 8-8 8m-20 0-8-8 8-8"/>
+        <path class="edge" data-on="3" d="M210 63v76m-8-8 8 8 8-8"/>
+        <path class="edge" data-on="5" d="M335 63v76m-8-8 8 8 8-8"/>
+        <path class="edge" d="M63 272h434M141 237v35M419 237v35M63 272v38m-8-8 8 8 8-8M208 272v38m-8-8 8 8 8-8M353 272v38m-8-8 8 8 8-8M497 272v38m-8-8 8 8 8-8"/>
+
+        <rect class="node" data-on="1" x="1" y="1" width="130" height="56" rx="16"/>
+        <text class="mid" x="66" y="36">API</text>
+        <rect class="node" data-on="1 2 3 5" x="181" y="1" width="172" height="56" rx="16"/>
+        <text class="mid" x="267" y="36">Controller</text>
+        <rect class="node" data-on="2" x="403" y="1" width="156" height="56" rx="16"/>
+        <text class="mid" x="481" y="36">PostgreSQL</text>
+
+        <g class="fades" data-on="5 6">
+          <rect class="node" data-on="3 4" x="41" y="147" width="200" height="86" rx="16"/>
+          <text class="mid" x="141" y="183">Worker A</text>
+          <text class="small mid show" data-on="3 4" data-wait="900" x="141" y="213">Holds lease 1</text>
+          <text class="small mid show late" data-on="5 6" data-wait="900" x="141" y="213">Lease 1 expired</text>
+        </g>
+        <rect class="node" data-on="5 6" x="319" y="147" width="200" height="86" rx="16"/>
+        <text class="mid" x="419" y="183">Worker B</text>
+        <text class="small mid show" data-on="5 6" data-wait="900" x="419" y="213">Holds lease 2</text>
+
+        <rect class="node" data-on="4" x="1" y="318" width="125" height="150" rx="16"/>
+        <rect class="node" data-on="6" x="146" y="318" width="125" height="150" rx="16"/>
+        <rect class="node" data-on="6" x="291" y="318" width="125" height="150" rx="16"/>
+        <rect class="node" data-on="6" x="434" y="318" width="125" height="150" rx="16"/>
+        <text class="small mid" x="63" y="347">Canary</text>
+        <text class="small mid" x="208" y="347">DB 2</text>
+        <text class="small mid" x="353" y="347">DB 3</text>
+        <text class="small mid" x="497" y="347">DB 4</text>
+        <g class="row">
+          <rect x="21" y="362" width="84" height="14" rx="7"/><rect x="21" y="386" width="60" height="14" rx="7"/><rect x="21" y="410" width="74" height="14" rx="7"/>
+          <rect x="166" y="362" width="84" height="14" rx="7"/><rect x="166" y="386" width="60" height="14" rx="7"/><rect x="166" y="410" width="74" height="14" rx="7"/>
+          <rect x="311" y="362" width="84" height="14" rx="7"/><rect x="311" y="386" width="60" height="14" rx="7"/><rect x="311" y="410" width="74" height="14" rx="7"/>
+          <rect x="455" y="362" width="84" height="14" rx="7"/><rect x="455" y="386" width="60" height="14" rx="7"/><rect x="455" y="410" width="74" height="14" rx="7"/>
+        </g>
+        <rect class="old show" data-on="4 5 6" data-wait="900" x="21" y="434" width="84" height="14" rx="7"/>
+        <rect class="old show" data-on="6" data-wait="900" x="166" y="434" width="84" height="14" rx="7"/>
+        <rect class="old show" data-on="6" data-wait="1600" x="311" y="434" width="84" height="14" rx="7"/>
+        <rect class="old show" data-on="6" data-wait="2300" x="455" y="434" width="84" height="14" rx="7"/>
+        <text class="small mid" x="280" y="502">MySQL databases</text>
+        <path class="stop show late" data-on="5" data-wait="2700" d="m131 244 20 20m0-20-20 20"/>
+
+        <circle class="packet" data-on="1" data-path="122,29 190,29" r="9"/>
+        <circle class="packet" data-on="2" data-path="344,29 412,29" r="9"/>
+        <circle class="packet" data-on="3" data-path="210,50 210,155" r="9"/>
+        <circle class="packet" data-on="4" data-path="141,228 141,272 63,272 63,325" r="9"/>
+        <circle class="packet" data-on="5" data-path="335,50 335,155" r="9"/>
+        <circle class="packet" data-on="5" data-path="141,222 141,254" data-wait="1800" r="9"/>
+        <circle class="packet" data-on="6" data-path="419,228 419,272 208,272 208,325" r="9"/>
+        <circle class="packet" data-on="6" data-path="419,228 419,272 353,272 353,325" data-wait="700" r="9"/>
+        <circle class="packet" data-on="6" data-path="419,228 419,272 497,272 497,325" data-wait="1400" r="9"/>
+      </svg>
+    </div>
+    <ol class="stages">
+      <li><b>Request</b>The API is the single public entry point. It authorizes each request by target and operation.</li>
+      <li><b>Plan</b>The controller prepares forward and rollback plans and keeps its state in PostgreSQL. A database that has drifted from its expected schema is blocked.</li>
+      <li><b>Claim</b>One worker takes the task under a numbered lease, and may act only while that lease is current.</li>
+      <li><b>Canary</b>The change runs on one database first, through native DDL or gh&#8209;ost. An unhealthy canary stops the rollout.</li>
+      <li><b>Take over</b>If worker A loses its lease, worker B takes the next one. Anything worker A sends later is rejected.</li>
+      <li><b>Roll out</b>The other databases follow in limited batches. Each keeps a compact history of its own schema.</li>
+    </ol>
+  </div>
 </section>
 
 <section class="band">

@@ -33,7 +33,7 @@ p { margin: 16px 0 0; max-width: 66ch; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid light-dark(#2f55e0, #54e0c0); outline-offset: 3px; border-radius: 4px; }
-.hero :focus-visible, .ink :focus-visible, footer :focus-visible, .code button:focus-visible { outline-color: #fff; }
+.hero :focus-visible, .ink :focus-visible, .arch :focus-visible, footer :focus-visible, .code button:focus-visible { outline-color: #fff; }
 .mint :focus-visible { outline-color: var(--navy); }
 code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; }
 p code, li code { overflow-wrap: anywhere; }
@@ -128,22 +128,6 @@ th { text-align: start; font-weight: 600; color: var(--soft); font-size: 15px; p
 td { padding: 16px 20px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 #status td:first-child { font-weight: 700; white-space: nowrap; }
 
-.steps { margin-top: 0; }
-.steps td { padding-block: 10px; vertical-align: middle; }
-.steps th:not(:first-child), .steps td:not(:first-child) { width: 104px; padding-right: 8px; }
-.steps i {
-  display: block;
-  padding: 3px 0;
-  border: 2px solid transparent;
-  border-radius: 999px;
-  background: var(--pill);
-  font-style: normal;
-  font-size: 14px;
-  text-align: center;
-}
-.steps .ok { background: var(--mint); color: var(--navy); }
-.steps .gone { background: none; border: 2px dashed var(--soft); }
-
 @media (min-width: 761px) {
   .why td { width: 50%; padding-right: 40px; }
   .compare td { width: 40%; padding-right: 32px; }
@@ -185,12 +169,59 @@ pre { margin: 0; padding: 22px; overflow-x: auto; line-height: 1.75; border-radi
 }
 .code button:hover { text-decoration: underline; }
 
-/* GhostFleet: design steps and roadmap */
-.flow { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 36px; }
-.flow li { position: relative; }
-.flow b { display: block; padding: 10px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); }
-.flow span { display: block; margin-top: 14px; }
-.flow li:not(:last-child)::after { content: "→"; position: absolute; top: 7px; right: -29px; font-size: 20px; }
+/* Animated architecture: site.js plays the steps, and adds .live and .on */
+.arch { --node: #16235c; --edge: #6b7cc8; --chip: #2b3b85; --quiet: #c3ccf0; background: var(--navy); color: #fff; }
+.arch.ink { --node: #1d273a; --edge: #7486a3; --chip: #37445c; --quiet: #cbd3e1; background: #111827; }
+.arch .lead, .arch .after p { color: var(--quiet); }
+.arch-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: 48px clamp(32px, 5vw, 80px); margin-top: 40px; }
+.arch svg { display: block; width: 100%; max-width: 640px; height: auto; }
+.arch text { font: 600 18px Inter, Arial, sans-serif; fill: #fff; }
+.arch .small { font-size: 15px; font-weight: 500; fill: var(--quiet); }
+.arch .mid { text-anchor: middle; }
+.arch .end { text-anchor: end; }
+.arch .value { fill: var(--mint); }
+.arch .node { fill: var(--node); stroke: var(--edge); stroke-width: 2; }
+.arch .maybe { stroke-dasharray: 7 6; }
+.arch .chip { fill: var(--chip); stroke: transparent; stroke-width: 2; }
+.arch .edge { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.arch .row { fill: #fff; }
+.arch .old, .arch .packet { fill: var(--mint); }
+.arch .empty { fill: none; stroke: var(--edge); stroke-width: 2; stroke-dasharray: 5 4; }
+.arch .tick { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.arch .stop { fill: none; stroke: #ff9d8c; stroke-width: 5; stroke-linecap: round; }
+.arch .packet { opacity: 0; }
+.arch:not(.live) .late { display: none; }
+.live .show, .live .node, .live .chip, .live .edge, .live .fades { transition: opacity .35s, stroke .35s; }
+.live .show:not(.on) { opacity: 0; }
+.live .node.on, .live .chip.on, .live .edge.on { stroke: var(--mint); }
+.live .fades.on { opacity: .6; }
+
+.stages { list-style: none; counter-reset: stage; margin: 0; padding: 0; }
+.stages li { counter-increment: stage; position: relative; padding: 14px 0 14px 50px; border-top: 1px solid var(--chip); color: var(--quiet); font-size: 16px; line-height: 1.5; }
+.stages li:first-child { border-top: 0; }
+.stages li::before {
+  content: counter(stage);
+  position: absolute;
+  left: 0;
+  top: 13px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--chip);
+  color: #fff;
+  font-weight: 600;
+  transition: background-color .35s, color .35s;
+}
+.stages .now::before { background: var(--mint); color: var(--navy); }
+.stages .now { color: #fff; }
+.stages b, .stages button { display: block; font: 600 18px/1.7 Inter, Arial, sans-serif; color: #fff; }
+.stages button { width: 100%; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
+.stages button::after { content: ""; position: absolute; inset: 0; }
+.stages li:hover button { text-decoration: underline; text-underline-offset: .2em; }
+.arch .play { min-height: 44px; margin-top: 20px; padding: 0 22px; border: 2px solid var(--edge); border-radius: 999px; background: none; color: #fff; font: 600 16px Inter, Arial, sans-serif; cursor: pointer; }
+.arch .play:hover { border-color: #fff; }
 
 .phases { list-style: none; counter-reset: phase -1; margin: 32px 0 0; padding: 0; }
 .phases li {
@@ -227,9 +258,10 @@ pre { margin: 0; padding: 22px; overflow-x: auto; line-height: 1.75; border-radi
   .rows { position: static; height: auto; width: 128%; margin: 40px 0 0 -14%; aspect-ratio: 2 / 1; object-fit: cover; }
   .pair > svg { max-width: 560px; }
   .pair > img { max-width: 260px; justify-self: start; }
-  .flow { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .flow b { width: max-content; }
-  .flow li:not(:last-child)::after { content: "↓"; top: auto; right: auto; bottom: -33px; left: 20px; }
+  .arch-body { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .arch svg { margin-inline: auto; }
+  .arch text { font-size: 22px; }
+  .arch .small { font-size: 19px; }
 }
 @media (max-width: 760px) {
   .stack thead { display: none; }
@@ -244,6 +276,12 @@ pre { margin: 0; padding: 22px; overflow-x: auto; line-height: 1.75; border-radi
 @media (max-width: 480px) {
   nav { gap: 0 18px; }
   td, th { padding-right: 12px; }
-  .steps th:not(:first-child), .steps td:not(:first-child) { width: 82px; }
+}
+@media (max-width: 480px) and (min-height: 700px) {
+  .arch, .arch-body { background-color: inherit; }
+  .arch { background-color: var(--navy); }
+  .arch.ink { background-color: #111827; }
+  .arch-body > div { position: sticky; top: 0; z-index: 1; padding-block: 12px; background-color: inherit; }
+  .arch .play { margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

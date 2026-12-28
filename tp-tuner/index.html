@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css">
-<script src="../site.js" defer></script>
+<link rel="stylesheet" href="../style.css?v=2">
+<script src="../site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -77,6 +77,56 @@
       </tr>
     </tbody>
   </table>
+</section>
+
+<section class="band arch" id="how">
+  <h2>How tp-tuner works</h2>
+  <p class="lead">One command reads the server, applies the rules and checks every proposal against safety limits. This example follows <code>random_page_cost</code> on a server with SSD storage.</p>
+  <div class="arch-body">
+    <div>
+      <svg viewBox="0 0 560 562" role="img" aria-label="Architecture: tp-tuner reads settings and statistics from PostgreSQL, or statistics from Prometheus or local snapshots. Its rules propose a value of 1.1 for random_page_cost, its limits hold the change to 2, and the report recommends moving from 4 to 2.">
+        <path class="edge" data-on="1" d="M70 177v69m-8-8 8 8 8-8"/>
+        <path class="edge" data-on="2" d="M170 177v69m-8-8 8 8 8-8"/>
+        <path class="edge" data-on="2" d="M440 177v69m-8-8 8 8 8-8"/>
+        <path class="edge" data-on="5" d="M280 411v50m-8-8 8 8 8-8"/>
+
+        <rect class="node" data-on="1 2" x="1" y="1" width="238" height="172" rx="16"/>
+        <text x="20" y="37">PostgreSQL</text>
+        <rect class="chip" data-on="1" x="20" y="56" width="200" height="44" rx="22"/><text class="small mid" x="120" y="84">Settings</text>
+        <rect class="chip" data-on="2" x="20" y="112" width="200" height="44" rx="22"/><text class="small mid" x="120" y="140">Statistics</text>
+
+        <rect class="node maybe" data-on="2" x="321" y="1" width="238" height="172" rx="16"/>
+        <text x="340" y="37">History (optional)</text>
+        <rect class="chip" data-on="2" x="340" y="56" width="200" height="44" rx="22"/><text class="small mid" x="440" y="84">Prometheus</text>
+        <rect class="chip" data-on="2" x="340" y="112" width="200" height="44" rx="22"/><text class="small mid" x="440" y="140">Snapshots</text>
+
+        <rect class="node" data-on="1 2 3 4 5" x="1" y="253" width="558" height="154" rx="16"/>
+        <text x="20" y="289">tp-tuner</text>
+        <rect class="chip" data-on="3" x="20" y="312" width="226" height="68" rx="16"/><text x="40" y="353">Rules</text>
+        <text class="value end show" data-on="3 4 5" data-wait="500" x="226" y="353">1.1</text>
+        <path class="edge" data-on="4" d="M256 346h46m-8-8 8 8-8 8"/>
+        <rect class="chip" data-on="4" x="314" y="312" width="226" height="68" rx="16"/><text x="334" y="353">Limits</text>
+        <text class="value end show" data-on="4 5" data-wait="900" x="520" y="353">2</text>
+
+        <rect class="node" data-on="5" x="1" y="468" width="558" height="93" rx="16"/>
+        <text x="20" y="502">Report</text>
+        <text class="show" data-on="5" data-wait="900" x="20" y="540">random_page_cost: 4 → <tspan class="value">2</tspan></text>
+
+        <circle class="packet" data-on="1" data-path="70,165 70,265" r="9"/>
+        <circle class="packet" data-on="2" data-path="170,165 170,265" r="9"/>
+        <circle class="packet" data-on="2" data-path="440,165 440,265" data-wait="1200" r="9"/>
+        <circle class="packet" data-on="4" data-path="240,346 320,346" r="9"/>
+        <circle class="packet" data-on="5" data-path="280,400 280,475" r="9"/>
+      </svg>
+    </div>
+    <ol class="stages">
+      <li><b>Read the settings</b>Connects to PostgreSQL and reads its version and current settings. For a remote server, you supply the RAM and CPU count. Here, <code>random_page_cost</code> is 4.</li>
+      <li><b>Read the statistics</b>Takes them from the live server or, for a chosen window, from Prometheus or local snapshots.</li>
+      <li><b>Apply the rules</b>Each rule compares the current value with a target for your workload or hardware. For SSD storage, the target here is 1.1.</li>
+      <li><b>Check the limits</b>Holds each numeric change between half and double the current value, so this run stops at 2. Checks the memory total, and lowers confidence when there is little data.</li>
+      <li><b>Report</b>Prints the recommendation with its evidence as a table, JSON or Markdown. The server is not changed.</li>
+    </ol>
+  </div>
 </section>
 
 <section class="band tint">

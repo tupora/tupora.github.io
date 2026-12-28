@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css">
-<script src="../site.js" defer></script>
+<link rel="stylesheet" href="../style.css?v=2">
+<script src="../site.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -92,24 +92,88 @@
   </table>
 </section>
 
-<section class="band tint">
-  <div class="split">
+<section class="band arch" id="how">
+  <h2>How tp-archiver works</h2>
+  <p class="lead">Rows move in chunks. In archive mode, each chunk is written, read back and compared before any of its rows is removed from the database.</p>
+  <div class="arch-body">
     <div>
-      <h2>Verified before deletion</h2>
-      <p class="lead">Rows move in chunks. Each chunk is written, read back and compared before any row is removed from the database.</p>
-      <p>If a step fails, the rows remain in the database, in the archive, or in both. A crash can archive a chunk twice, but it does not lose rows. After a failed run, remove duplicates by key when reading the archive.</p>
-      <p>Choose a filter that selects rows no longer being edited. If a row changes between the read and the delete but still matches, the archive holds the version that was read.</p>
+      <svg viewBox="0 0 560 528" role="img" aria-label="Architecture: a scheduler starts tp-archiver, which can check the lag of an optional replica. tp-archiver reads rows from MySQL, writes them to storage, reads the file back to verify it, records a manifest and a checkpoint, and then deletes the rows from MySQL.">
+        <path class="edge" data-on="1" d="M120 57v33m-8-8 8 8 8-8"/>
+        <path class="edge" data-on="1" d="M440 57v33m-8-8 8 8 8-8"/>
+        <path class="edge" data-on="2" d="M62 284v-67m-8 8 8-8 8 8"/>
+        <path class="edge" data-on="6" d="M152 215v67m-8-8 8 8 8-8"/>
+        <path class="edge" data-on="3 5" d="M372 215v67m-8-8 8 8 8-8"/>
+        <path class="edge" data-on="4" d="M476 284v-67m-8 8 8-8 8 8"/>
+        <text class="small" x="76" y="255">read</text>
+        <text class="small" x="166" y="255">delete</text>
+        <text class="small" x="386" y="255">write</text>
+        <text class="small" x="490" y="255">verify</text>
+
+        <rect class="node" data-on="1" x="1" y="1" width="238" height="52" rx="16"/>
+        <text class="mid" x="120" y="34">Scheduler</text>
+        <rect class="node maybe" data-on="1" x="321" y="1" width="238" height="52" rx="16"/>
+        <text class="mid" x="440" y="34">Replica (optional)</text>
+
+        <rect class="node" data-on="1 2 3 4 5 6" x="1" y="97" width="558" height="114" rx="16"/>
+        <text x="20" y="133">tp-archiver</text>
+        <text class="value show" data-on="4 5 6" data-wait="900" x="20" y="186">SHA-256 match</text>
+        <g class="old show" data-on="2 3 4 5" data-wait="900">
+          <circle cx="408" cy="128" r="8"/><rect x="424" y="120" width="62" height="16" rx="8"/><rect x="494" y="120" width="40" height="16" rx="8"/>
+          <circle cx="408" cy="154" r="8"/><rect x="424" y="146" width="42" height="16" rx="8"/><rect x="474" y="146" width="60" height="16" rx="8"/>
+          <circle cx="408" cy="180" r="8"/><rect x="424" y="172" width="54" height="16" rx="8"/><circle cx="494" cy="180" r="8"/>
+        </g>
+
+        <rect class="node" data-on="2 6" x="1" y="289" width="238" height="238" rx="16"/>
+        <text x="20" y="325">MySQL</text>
+        <g class="row">
+          <circle cx="30" cy="354" r="8"/><rect x="46" y="346" width="82" height="16" rx="8"/><rect x="136" y="346" width="60" height="16" rx="8"/>
+          <circle cx="30" cy="382" r="8"/><rect x="46" y="374" width="58" height="16" rx="8"/><rect x="112" y="374" width="84" height="16" rx="8"/>
+          <circle cx="30" cy="410" r="8"/><rect x="46" y="402" width="96" height="16" rx="8"/><circle cx="158" cy="410" r="8"/>
+        </g>
+        <g class="empty">
+          <circle cx="30" cy="438" r="7"/><rect x="47" y="431" width="80" height="14" rx="7"/><rect x="137" y="431" width="50" height="14" rx="7"/>
+          <circle cx="30" cy="466" r="7"/><rect x="47" y="459" width="56" height="14" rx="7"/><rect x="113" y="459" width="82" height="14" rx="7"/>
+          <circle cx="30" cy="494" r="7"/><rect x="47" y="487" width="70" height="14" rx="7"/><circle cx="134" cy="494" r="7"/>
+        </g>
+        <g class="old show" data-on="1 2 3 4 5" data-wait="900">
+          <circle cx="30" cy="438" r="8"/><rect x="46" y="430" width="82" height="16" rx="8"/><rect x="136" y="430" width="52" height="16" rx="8"/>
+          <circle cx="30" cy="466" r="8"/><rect x="46" y="458" width="58" height="16" rx="8"/><rect x="112" y="458" width="84" height="16" rx="8"/>
+          <circle cx="30" cy="494" r="8"/><rect x="46" y="486" width="72" height="16" rx="8"/><circle cx="134" cy="494" r="8"/>
+        </g>
+
+        <rect class="node" data-on="3 4 5" x="321" y="289" width="238" height="238" rx="16"/>
+        <text x="340" y="325">Storage</text>
+        <g class="old show" data-on="3 4 5 6" data-wait="900">
+          <circle cx="350" cy="354" r="8"/><rect x="366" y="346" width="82" height="16" rx="8"/><rect x="456" y="346" width="52" height="16" rx="8"/>
+          <circle cx="350" cy="382" r="8"/><rect x="366" y="374" width="58" height="16" rx="8"/><rect x="432" y="374" width="84" height="16" rx="8"/>
+          <circle cx="350" cy="410" r="8"/><rect x="366" y="402" width="72" height="16" rx="8"/><circle cx="454" cy="410" r="8"/>
+        </g>
+        <g class="show" data-on="4 5 6" data-wait="900"><circle class="old" cx="528" cy="319" r="14"/><path class="tick" d="m522 319 4 5 8-9"/></g>
+        <g class="show" data-on="5 6" data-wait="900"><rect class="chip" x="340" y="432" width="200" height="36" rx="18"/><text class="small mid" x="440" y="456">Manifest</text></g>
+        <g class="show" data-on="5 6" data-wait="1900"><rect class="chip" x="340" y="476" width="200" height="36" rx="18"/><text class="small mid" x="440" y="500">Checkpoint</text></g>
+
+        <circle class="packet" data-on="1" data-path="120,50 120,104" r="9"/>
+        <circle class="packet" data-on="1" data-path="440,50 440,104" data-wait="800" r="9"/>
+        <g class="packet" data-on="2" data-path="62,300 62,196"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
+        <g class="packet" data-on="3" data-path="372,196 372,300"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
+        <g class="packet" data-on="4" data-path="476,300 476,196"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
+        <circle class="packet" data-on="5" data-path="372,205 372,295" r="9"/>
+        <circle class="packet" data-on="5" data-path="372,205 372,295" data-wait="1000" r="9"/>
+        <circle class="packet" data-on="6" data-path="152,205 152,295" r="9"/>
+      </svg>
     </div>
-    <table class="steps">
-      <thead><tr><th scope="col">For each chunk</th><th scope="col">Database</th><th scope="col">Storage</th></tr></thead>
-      <tbody>
-        <tr><td>1. Write the rows to storage</td><td><i>Kept</i></td><td><i>Written</i></td></tr>
-        <tr><td>2. Read the file back and compare checksums</td><td><i>Kept</i></td><td><i class="ok">Verified</i></td></tr>
-        <tr><td>3. Write a manifest with row count and checksum</td><td><i>Kept</i></td><td><i class="ok">Verified</i></td></tr>
-        <tr><td>4. Save the checkpoint</td><td><i>Kept</i></td><td><i class="ok">Verified</i></td></tr>
-        <tr><td>5. Delete those rows by key</td><td><i class="gone">Deleted</i></td><td><i class="ok">Verified</i></td></tr>
-      </tbody>
-    </table>
+    <ol class="stages">
+      <li><b>Start</b>A CronJob, Argo, a CI pipeline or cron starts the job. If a replica lag limit is set, reading pauses while the lag is above it.</li>
+      <li><b>Read</b>Reads up to 1,000 matching rows by default, over a normal MySQL connection.</li>
+      <li><b>Write</b>Writes the chunk to S3 or a local path as one Parquet or JSONL file.</li>
+      <li><b>Verify</b>Reads the file back and compares SHA-256 checksums. A mismatch stops the run, and the chunk’s rows stay in MySQL.</li>
+      <li><b>Record</b>Writes a manifest with the row count and checksum, then saves the checkpoint.</li>
+      <li><b>Delete</b>Deletes the chunk’s rows by key and applies the filter again. The job repeats this until no matching rows are left.</li>
+    </ol>
+  </div>
+  <div class="split after">
+    <p>If a step fails, the rows remain in the database, in the archive, or in both. A crash can archive a chunk twice, but it does not lose rows. After a failed run, remove duplicates by key when reading the archive.</p>
+    <p>Choose a filter that selects rows no longer being edited. If a row changes between the read and the delete but still matches, the archive holds the version that was read.</p>
   </div>
 </section>
 
