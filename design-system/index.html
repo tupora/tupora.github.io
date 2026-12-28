@@ -18,7 +18,7 @@
 <style>
 /* Four parts, so two columns instead of three. */
 @media (min-width: 1001px) { .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.parts svg { height: 72px; }
+.parts svg { height: 72px; overflow: visible; }
 </style>
 <script src="../site.js" defer></script>
 </head>
@@ -47,7 +47,7 @@
   <h2>Four parts</h2>
   <div class="products parts">
     <article>
-      <svg viewBox="0 0 264 72" aria-hidden="true"><path fill="var(--navy-900)" d="M20 0H48V72H20A20 20 0 0 1 0 52V20A20 20 0 0 1 20 0Z"/><path fill="var(--navy-700)" d="M54 0H102V72H54Z"/><path fill="var(--navy-500)" d="M108 0H156V72H108Z"/><path fill="var(--navy-300)" d="M162 0H210V72H162Z"/><path fill="var(--mint)" d="M216 0H244A20 20 0 0 1 264 20V52A20 20 0 0 1 244 72H216Z"/></svg>
+      <svg viewBox="0 0 264 72" aria-hidden="true"><path fill="var(--navy-900)" stroke="var(--navy-500)" stroke-width="2" d="M20 0H48V72H20A20 20 0 0 1 0 52V20A20 20 0 0 1 20 0Z"/><path fill="var(--navy-700)" d="M54 0H102V72H54Z"/><path fill="var(--navy-500)" d="M108 0H156V72H108Z"/><path fill="var(--navy-300)" d="M162 0H210V72H162Z"/><path fill="var(--mint)" d="M216 0H244A20 20 0 0 1 264 20V52A20 20 0 0 1 244 72H216Z"/></svg>
       <h3>Color</h3>
       <p>Color scales, light and dark roles, status and chart colors, with every contrast ratio measured on the page.</p>
       <p class="more"><a href="color/">See the colors</a></p>
