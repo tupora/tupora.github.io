@@ -11,12 +11,16 @@
 <meta property="og:title" content="tp-archiver">
 <meta property="og:description" content="Moves old rows out of a live MySQL database into Parquet or JSONL files on S3, in verified chunks.">
 <meta name="theme-color" content="#0B1747">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/tp-archiver-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=2">
-<script src="../site.js?v=2" defer></script>
+<link rel="stylesheet" href="../design-system/color/colors.css?v=3">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=3">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=3">
+<link rel="stylesheet" href="../design-system/website/components.css?v=3">
+<script src="../site.js?v=3" defer></script>
+<script src="../design-system/motion/motion.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +39,7 @@
     <div>
       <h1>tp-archiver</h1>
       <p>Moves aged rows from live MySQL databases to Parquet or JSONL files on S3. By default, rows are deleted only after the copy is verified.</p>
-      <p>Early-stage software. Evaluate it on a copy of your data first.</p>
+      <p><span class="status">Early stage</span> Evaluate it on a copy of your data first.</p>
       <p class="actions"><a class="button" href="#start">Get started</a> <a href="https://github.com/tupora/tp-archiver">View on GitHub</a></p>
     </div>
     <svg viewBox="0 0 560 410" role="img" aria-label="An orders table in MySQL keeps its four recent rows. Three rows older than 90 days have moved to Parquet files in S3.">
@@ -92,7 +96,7 @@
   </table>
 </section>
 
-<section class="band arch" id="how">
+<section class="band arch" id="how" data-scene="How it works">
   <h2>How tp-archiver works</h2>
   <p class="lead">Rows move in chunks. In archive mode, each chunk is written, read back and compared before any of its rows is removed from the database.</p>
   <div class="arch-body">
@@ -116,8 +120,8 @@
 
         <rect class="node" data-on="1 2 3 4 5 6" x="1" y="97" width="558" height="114" rx="16"/>
         <text x="20" y="133">tp-archiver</text>
-        <text class="value show" data-on="4 5 6" data-wait="900" x="20" y="186">SHA-256 match</text>
-        <g class="old show" data-on="2 3 4 5" data-wait="900">
+        <text class="value show" data-on="4 5 6" data-wait="arrive" x="20" y="186">SHA-256 match</text>
+        <g class="old show" data-on="2 3 4 5" data-wait="arrive">
           <circle cx="408" cy="128" r="8"/><rect x="424" y="120" width="62" height="16" rx="8"/><rect x="494" y="120" width="40" height="16" rx="8"/>
           <circle cx="408" cy="154" r="8"/><rect x="424" y="146" width="42" height="16" rx="8"/><rect x="474" y="146" width="60" height="16" rx="8"/>
           <circle cx="408" cy="180" r="8"/><rect x="424" y="172" width="54" height="16" rx="8"/><circle cx="494" cy="180" r="8"/>
@@ -135,7 +139,7 @@
           <circle cx="30" cy="466" r="7"/><rect x="47" y="459" width="56" height="14" rx="7"/><rect x="113" y="459" width="82" height="14" rx="7"/>
           <circle cx="30" cy="494" r="7"/><rect x="47" y="487" width="70" height="14" rx="7"/><circle cx="134" cy="494" r="7"/>
         </g>
-        <g class="old show" data-on="1 2 3 4 5" data-wait="900">
+        <g class="old show" data-on="1 2 3 4 5" data-wait="arrive">
           <circle cx="30" cy="438" r="8"/><rect x="46" y="430" width="82" height="16" rx="8"/><rect x="136" y="430" width="52" height="16" rx="8"/>
           <circle cx="30" cy="466" r="8"/><rect x="46" y="458" width="58" height="16" rx="8"/><rect x="112" y="458" width="84" height="16" rx="8"/>
           <circle cx="30" cy="494" r="8"/><rect x="46" y="486" width="72" height="16" rx="8"/><circle cx="134" cy="494" r="8"/>
@@ -143,13 +147,13 @@
 
         <rect class="node" data-on="3 4 5" x="321" y="289" width="238" height="238" rx="16"/>
         <text x="340" y="325">Storage</text>
-        <g class="old show" data-on="3 4 5 6" data-wait="900">
+        <g class="old show" data-on="3 4 5 6" data-wait="arrive">
           <circle cx="350" cy="354" r="8"/><rect x="366" y="346" width="82" height="16" rx="8"/><rect x="456" y="346" width="52" height="16" rx="8"/>
           <circle cx="350" cy="382" r="8"/><rect x="366" y="374" width="58" height="16" rx="8"/><rect x="432" y="374" width="84" height="16" rx="8"/>
           <circle cx="350" cy="410" r="8"/><rect x="366" y="402" width="72" height="16" rx="8"/><circle cx="454" cy="410" r="8"/>
         </g>
-        <g class="show" data-on="4 5 6" data-wait="900"><circle class="old" cx="528" cy="319" r="14"/><path class="tick" d="m522 319 4 5 8-9"/></g>
-        <g class="show" data-on="5 6" data-wait="900"><rect class="chip" x="340" y="432" width="200" height="36" rx="18"/><text class="small mid" x="440" y="456">Manifest</text></g>
+        <g class="show" data-on="4 5 6" data-wait="arrive"><circle class="old" cx="528" cy="319" r="14"/><path class="tick" d="m522 319 4 5 8-9"/></g>
+        <g class="show" data-on="5 6" data-wait="arrive"><rect class="chip" x="340" y="432" width="200" height="36" rx="18"/><text class="small mid" x="440" y="456">Manifest</text></g>
         <g class="show" data-on="5 6" data-wait="1900"><rect class="chip" x="340" y="476" width="200" height="36" rx="18"/><text class="small mid" x="440" y="500">Checkpoint</text></g>
 
         <circle class="packet" data-on="1" data-path="120,50 120,104" r="9"/>
@@ -162,13 +166,13 @@
         <circle class="packet" data-on="6" data-path="152,205 152,295" r="9"/>
       </svg>
     </div>
-    <ol class="stages">
-      <li><b>Start</b>A CronJob, Argo, a CI pipeline or cron starts the job. If a replica lag limit is set, reading pauses while the lag is above it.</li>
+    <ol role="list" class="stages">
+      <li data-time="8100"><b>Start</b>A CronJob, Argo, a CI pipeline or cron starts the job. If a replica lag limit is set, reading pauses while the lag is above it.</li>
       <li><b>Read</b>Reads up to 1,000 matching rows by default, over a normal MySQL connection.</li>
-      <li><b>Write</b>Writes the chunk to S3 or a local path as one Parquet or JSONL file.</li>
-      <li><b>Verify</b>Reads the file back and compares SHA-256 checksums. A mismatch stops the run, and the chunk’s rows stay in MySQL.</li>
+      <li data-time="4800"><b>Write</b>Writes the chunk to S3 or a local path as one Parquet or JSONL file.</li>
+      <li data-time="6300"><b>Verify</b>Reads the file back and compares SHA-256 checksums. A mismatch stops the run, and the chunk’s rows stay in MySQL.</li>
       <li><b>Record</b>Writes a manifest with the row count and checksum, then saves the checkpoint.</li>
-      <li><b>Delete</b>Deletes the chunk’s rows by key and applies the filter again. The job repeats this until no matching rows are left.</li>
+      <li data-time="6600"><b>Delete</b>Deletes the chunk’s rows by key and applies the filter again. The job repeats this until no matching rows are left.</li>
     </ol>
   </div>
   <div class="split after">
@@ -184,17 +188,17 @@
     <thead><tr><th scope="col">Alternative</th><th scope="col">Better suited to</th><th scope="col">What tp-archiver does differently</th></tr></thead>
     <tbody>
       <tr>
-        <td data-l="Alternative"><a href="https://docs.percona.com/percona-toolkit/pt-archiver.html">pt-archiver</a></td>
+        <th scope="row" data-l="Alternative"><a href="https://docs.percona.com/percona-toolkit/pt-archiver.html">pt-archiver</a></th>
         <td data-l="Better for">Archiving into another MySQL table, watching several replicas, or teams that need a long-established tool.</td>
         <td data-l="tp-archiver">Writes Parquet or JSONL directly to object storage, and reads each file back to verify it before deleting.</td>
       </tr>
       <tr>
-        <td data-l="Alternative"><a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-range.html">MySQL partitioning</a></td>
+        <th scope="row" data-l="Alternative"><a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-range.html">MySQL partitioning</a></th>
         <td data-l="Better for">Tables already partitioned by date, where whole ranges expire together. Dropping a partition can be much more efficient than deleting rows.</td>
         <td data-l="tp-archiver">Works without changing the table layout, and creates the archive in the same job.</td>
       </tr>
       <tr>
-        <td data-l="Alternative">Custom scripts</td>
+        <th scope="row" data-l="Alternative">Custom scripts</th>
         <td data-l="Better for">Small, one-off clean-ups that can be checked by hand.</td>
         <td data-l="tp-archiver">Provides verification, checkpoints, dry runs, JSON logs and exit codes as one repeatable job.</td>
       </tr>
@@ -216,10 +220,10 @@
       <table class="bench">
         <thead><tr><th scope="col">Job</th><th scope="col">tp-archiver</th><th scope="col">pt-archiver</th></tr></thead>
         <tbody>
-          <tr><td>Purge the oldest 10%</td><td>12.4 s<i style="--w:69%"></i></td><td>15.1 s<i style="--w:84%"></i></td></tr>
-          <tr><td>Archive the oldest 10%</td><td>14.6 s<i style="--w:81%"></i></td><td>17.1 s<i style="--w:95%"></i></td></tr>
-          <tr><td>Purge 1%, spread out</td><td>9.6 s<i style="--w:53%"></i></td><td>13.2 s<i style="--w:73%"></i></td></tr>
-          <tr><td>Archive 1%, spread out</td><td>10.0 s<i style="--w:56%"></i></td><td>14.2 s<i style="--w:79%"></i></td></tr>
+          <tr><th scope="row">Purge the oldest 10%</th><td>12.4 s<i style="--w:69%"></i></td><td>15.1 s<i style="--w:84%"></i></td></tr>
+          <tr><th scope="row">Archive the oldest 10%</th><td>14.6 s<i style="--w:81%"></i></td><td>17.1 s<i style="--w:95%"></i></td></tr>
+          <tr><th scope="row">Purge 1%, spread out</th><td>9.6 s<i style="--w:53%"></i></td><td>13.2 s<i style="--w:73%"></i></td></tr>
+          <tr><th scope="row">Archive 1%, spread out</th><td>10.0 s<i style="--w:56%"></i></td><td>14.2 s<i style="--w:79%"></i></td></tr>
         </tbody>
       </table>
       <p class="note">Tupora’s own benchmark: fastest setup of each tool with one worker or process, median of three runs, 5 million rows, MySQL 8.4 and pt-archiver 3.7.2 on one idle machine. Archives were written to local disk as text. S3 and replication lag were not tested.</p>
@@ -259,7 +263,7 @@ tp-archiver validate
 tp-archiver run -dry-run orders
 tp-archiver run orders
 tp-archiver status</code></pre>
-      <p>Installation requires Go 1.26 or later. S3 credentials come from <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code>, or from the workload’s IAM role. A dry run requires them too, because it reads the job’s state from the bucket. <code>tp-archiver tui</code> opens a terminal dashboard.</p>
+      <p>The install command builds from source and requires the toolchain version in the <a href="https://github.com/tupora/tp-archiver/blob/main/go.mod">module file</a>. S3 credentials come from <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code>, or from the workload’s IAM role. A dry run requires them too, because it reads the job’s state from the bucket. <code>tp-archiver tui</code> opens a terminal dashboard.</p>
     </div>
   </div>
 </section>
@@ -284,7 +288,7 @@ helm install tp-archiver charts/tp-archiver \
         <li>a Secret named <code>tp-archiver</code> in the same namespace, holding <code>TP_MYSQL_DSN</code> and, unless the pods use an IAM role, the two S3 credentials</li>
       </ul>
     </div>
-    <ul class="facts">
+    <ul role="list" class="facts">
       <li><b>No overlapping runs.</b> Each CronJob uses the Forbid concurrency policy. List a job under one schedule only.</li>
       <li><b>Hardened pods.</b> Pods run as a non-root user with a read-only root filesystem and no added capabilities.</li>
       <li><b>Cloud identity.</b> The service account accepts annotations, such as an EKS role.</li>
@@ -301,9 +305,9 @@ helm install tp-archiver charts/tp-archiver \
       <table>
         <thead><tr><th scope="col">Mode</th><th scope="col">Writes a copy</th><th scope="col">Deletes rows</th></tr></thead>
         <tbody>
-          <tr><td><code>archive</code>, the default</td><td>Yes</td><td>Yes</td></tr>
-          <tr><td><code>copy</code></td><td>Yes</td><td>No</td></tr>
-          <tr><td><code>purge</code></td><td><b>No</b></td><td>Yes</td></tr>
+          <tr><th scope="row"><code>archive</code>, the default</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row"><code>copy</code></th><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row"><code>purge</code></th><td><b>No</b></td><td>Yes</td></tr>
         </tbody>
       </table>
     </div>
@@ -312,9 +316,9 @@ helm install tp-archiver charts/tp-archiver \
       <table>
         <thead><tr><th scope="col"><span class="hide">Kind</span></th><th scope="col">Today</th><th scope="col">Planned</th></tr></thead>
         <tbody>
-          <tr><td>Databases</td><td>MySQL and compatible servers</td><td>PostgreSQL, SQL Server, MongoDB</td></tr>
-          <tr><td>Storage</td><td>S3 and compatible stores, local disk or volume</td><td>Google Cloud Storage, Azure Blob</td></tr>
-          <tr><td>Formats</td><td>Parquet, JSONL, gzipped JSONL</td><td>Client-side encryption</td></tr>
+          <tr><th scope="row">Databases</th><td>MySQL and compatible servers</td><td>PostgreSQL, SQL Server, MongoDB</td></tr>
+          <tr><th scope="row">Storage</th><td>S3 and compatible stores, local disk or volume</td><td>Google Cloud Storage, Azure Blob</td></tr>
+          <tr><th scope="row">Formats</th><td>Parquet, JSONL, gzipped JSONL</td><td>Client-side encryption</td></tr>
         </tbody>
       </table>
       <p>A restore command is not available yet. Archives are standard Parquet or JSONL files that other tools can read.</p>
@@ -335,6 +339,7 @@ helm install tp-archiver charts/tp-archiver \
     <a href="./">tp-archiver</a>
     <a href="../tp-tuner/">tp-tuner</a>
     <a href="../ghostfleet/">GhostFleet</a>
+    <a href="../design-system/">Design system</a>
     <a href="https://github.com/tupora">GitHub</a>
   </nav>
 </footer>

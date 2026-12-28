@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system | Tupora</title>
+<meta name="description" content="The Tupora design system: color, logo, icons, typography, motion and website components.">
+<link rel="canonical" href="https://tupora.github.io/design-system/">
+<meta name="theme-color" content="#0B1747">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="color/colors.css">
+<link rel="stylesheet" href="identity/typography.css">
+<link rel="stylesheet" href="motion/motion.css">
+<link rel="stylesheet" href="website/components.css">
+<style>
+/* Four parts, so two columns instead of three. */
+@media (min-width: 1001px) { .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.parts svg { height: 72px; }
+</style>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero product band">
+  <header>
+    <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
+    <nav aria-label="Design system">
+      <a href="./" aria-current="page">Overview</a>
+      <a href="color/">Color</a>
+      <a href="identity/">Identity</a>
+      <a href="motion/">Motion</a>
+      <a href="website/">Website</a>
+    </nav>
+  </header>
+  <div class="intro">
+    <h1>Design system</h1>
+    <p>The colors, type, icons, motion and components behind the Tupora website.</p>
+  </div>
+</div>
+
+<main id="main">
+<section class="band" id="parts">
+  <h2>Four parts</h2>
+  <div class="products parts">
+    <article>
+      <svg viewBox="0 0 264 72" aria-hidden="true"><path fill="var(--navy-900)" d="M20 0H48V72H20A20 20 0 0 1 0 52V20A20 20 0 0 1 20 0Z"/><path fill="var(--navy-700)" d="M54 0H102V72H54Z"/><path fill="var(--navy-500)" d="M108 0H156V72H108Z"/><path fill="var(--navy-300)" d="M162 0H210V72H162Z"/><path fill="var(--mint)" d="M216 0H244A20 20 0 0 1 264 20V52A20 20 0 0 1 244 72H216Z"/></svg>
+      <h3>Color</h3>
+      <p>Color scales, light and dark roles, status and chart colors, with every contrast ratio measured on the page.</p>
+      <p class="more"><a href="color/">See the colors</a></p>
+    </article>
+    <article>
+      <svg viewBox="126 99 208 262" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg>
+      <h3>Identity</h3>
+      <p>The Tupora logo, product icons, interface icons and typography, with files to download and rules for using them.</p>
+      <p class="more"><a href="identity/">See the logo, icons and type</a></p>
+    </article>
+    <article>
+      <svg viewBox="0 0 264 72" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="66" height="50" rx="12"/><rect x="195" y="11" width="66" height="50" rx="12"/><path d="M86 36H176M164 24 176 36 164 48"/></svg>
+      <h3>Motion</h3>
+      <p>Timing, easing and live patterns that show how data moves, each with a version for reduced motion.</p>
+      <p class="more"><a href="motion/">See the motion patterns</a></p>
+    </article>
+    <article>
+      <svg viewBox="0 0 264 72" fill="currentColor" aria-hidden="true"><path d="M12 0H252A12 12 0 0 1 264 12V26H0V12A12 12 0 0 1 12 0ZM0 34H84V72H12A12 12 0 0 1 0 60ZM92 34H172V72H92ZM180 34H264V60A12 12 0 0 1 252 72H180Z"/></svg>
+      <h3>Website</h3>
+      <p>Layout, spacing and every component, with live examples, HTML to copy and a template for a new product page.</p>
+      <p class="more"><a href="website/">See the components</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="use">
+  <div class="split">
+    <div>
+      <h2>Use it on a page</h2>
+      <p class="lead">Load the four stylesheets in this order. Each one builds on those before it.</p>
+      <p>Add <code>motion.js</code> only on a page with an animated diagram. The <a href="website/#template">page template</a> has the complete markup.</p>
+    </div>
+    <pre><code>&lt;link rel="stylesheet" href="/design-system/color/colors.css"&gt;
+&lt;link rel="stylesheet" href="/design-system/identity/typography.css"&gt;
+&lt;link rel="stylesheet" href="/design-system/motion/motion.css"&gt;
+&lt;link rel="stylesheet" href="/design-system/website/components.css"&gt;</code></pre>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+  <nav aria-label="Footer">
+    <a href="../tp-archiver/">tp-archiver</a>
+    <a href="../tp-tuner/">tp-tuner</a>
+    <a href="../ghostfleet/">GhostFleet</a>
+    <a href="./">Design system</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -15,7 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design-system/color/colors.css?v=3">
+<link rel="stylesheet" href="design-system/identity/typography.css?v=3">
+<link rel="stylesheet" href="design-system/motion/motion.css?v=3">
+<link rel="stylesheet" href="design-system/website/components.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,30 +46,21 @@
   <h2>Focused tools for database operations</h2>
   <div class="products">
     <article>
-      <svg viewBox="0 0 280 120" aria-hidden="true">
-        <g fill="currentColor"><circle cx="13" cy="20" r="13"/><rect x="38" y="7" width="70" height="26" rx="13"/></g>
-        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"><circle cx="13" cy="60" r="11.5"/><rect x="39" y="48" width="50" height="24" rx="12"/><circle cx="13" cy="100" r="11.5"/><rect x="39" y="88" width="66" height="24" rx="12"/></g>
-        <path d="M126 80h30m-11-11 11 11-11 11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <g fill="currentColor"><circle cx="187" cy="60" r="13"/><rect x="212" y="47" width="52" height="26" rx="13"/><circle cx="187" cy="100" r="13"/><rect x="212" y="87" width="68" height="26" rx="13"/></g>
-      </svg>
-      <h3>tp-archiver</h3>
+      <svg viewBox="50 61 240 218" width="132" height="120" fill="currentColor" aria-hidden="true"><path d="M54 65H190A40 40 0 0 1 230 105V123H54ZM54 141H230V199H54ZM110 217H286V235A40 40 0 0 1 246 275H110Z"/></svg>
+      <h3>tp-archiver <span class="status">Early stage</span></h3>
       <p>Moves aged MySQL rows to object storage or disk as Parquet or JSONL. By default, rows are deleted only after the copy is verified.</p>
       <p class="more"><a href="tp-archiver/">Explore tp-archiver</a></p>
     </article>
     <article class="mint">
-      <svg viewBox="0 0 280 120" aria-hidden="true">
-        <g stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".3"><path d="M4 20h272M4 60h272M4 100h272"/></g>
-        <g stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M140 20h96M140 60H70M140 100h122"/></g>
-        <g fill="currentColor"><circle cx="236" cy="20" r="14"/><circle cx="70" cy="60" r="14"/><circle cx="262" cy="100" r="14"/></g>
-      </svg>
-      <h3>tp-tuner</h3>
+      <svg viewBox="50 44 240 252" width="114" height="120" fill="currentColor" aria-hidden="true"><path d="M84 48H98A34 34 0 0 1 132 82V94H84ZM54 106H148A14 14 0 0 1 162 120A34 34 0 0 1 128 154H88A34 34 0 0 1 54 120ZM84 166H132V292H84ZM208 48H256V174H208ZM178 186H272A14 14 0 0 1 286 200A34 34 0 0 1 252 234H212A34 34 0 0 1 178 200ZM208 246H256V258A34 34 0 0 1 222 292H208Z"/></svg>
+      <h3>tp-tuner <span class="status">Early stage</span></h3>
       <p>Analyzes PostgreSQL statistics, live or from Prometheus, and recommends settings with supporting evidence.</p>
       <p class="more"><a href="tp-tuner/">Explore tp-tuner</a></p>
     </article>
     <article class="ink">
-      <img src="assets/ghostfleet-mark.svg" alt="" width="150" height="120">
-      <h3>GhostFleet</h3>
-      <p>Designed to manage schema changes across many MySQL databases, with versioning, an audit trail and rollback plans. Pre-alpha.</p>
+      <img src="assets/ghostfleet-mark.svg?v=2" alt="" width="105" height="120">
+      <h3>GhostFleet <span class="status unready">Pre-alpha</span></h3>
+      <p>Designed to manage schema changes across many MySQL databases, with versioning, an audit trail and rollback plans.</p>
       <p class="more"><a href="ghostfleet/">Explore GhostFleet</a></p>
     </article>
   </div>
@@ -78,7 +72,7 @@
       <h2>Built to solve specific engineering problems</h2>
       <p class="lead">Routine database work becomes risky at production scale. Each tool starts from one problem that is difficult to handle safely by hand.</p>
     </div>
-    <ul class="facts">
+    <ul role="list" class="facts">
       <li><b>Archiving can lose data.</b> The copy and the delete are separate steps. By default, tp-archiver verifies the copy before it deletes. <a href="tp-archiver/#why">Why we built tp-archiver</a></li>
       <li><b>Tuning often lacks evidence.</b> PostgreSQL’s counters are running totals, and memory settings multiply. tp-tuner shows the numbers behind each recommendation. <a href="tp-tuner/#why">Why we built tp-tuner</a></li>
       <li><b>Schema changes are hard to coordinate.</b> Across many databases, servers drift and mistakes spread. GhostFleet is designed to track every target and stop when its state is uncertain. <a href="ghostfleet/#why">Why we are building GhostFleet</a></li>
@@ -92,7 +86,7 @@
       <h2>Fits your existing platform</h2>
       <p class="lead">No hosted service and no agent on the database server. Tupora tools work with the schedulers, storage and metrics you already operate.</p>
     </div>
-    <ul class="facts">
+    <ul role="list" class="facts">
       <li><b>Kubernetes and GitOps.</b> tp-archiver includes a Helm chart that creates CronJobs, with examples for Argo CD and Argo Workflows. Helm packaging is planned for GhostFleet.</li>
       <li><b>Object storage.</b> tp-archiver writes to S3 and compatible stores, and supports workload IAM roles.</li>
       <li><b>Prometheus.</b> tp-tuner can base its recommendations on the PostgreSQL metrics you already collect.</li>
@@ -109,22 +103,22 @@
     <thead><tr><th scope="col">Tool</th><th scope="col">Supported</th><th scope="col">Planned</th><th scope="col">Status</th></tr></thead>
     <tbody>
       <tr>
-        <td data-l="Tool"><a href="tp-archiver/">tp-archiver</a></td>
+        <th scope="row" data-l="Tool"><a href="tp-archiver/">tp-archiver</a></th>
         <td data-l="Supported">MySQL to S3 or local disk</td>
         <td data-l="Planned">PostgreSQL, SQL Server, MongoDB; Google Cloud Storage, Azure Blob</td>
-        <td data-l="Status">Early stage</td>
+        <td data-l="Status"><span class="status">Early stage</span></td>
       </tr>
       <tr>
-        <td data-l="Tool"><a href="tp-tuner/">tp-tuner</a></td>
+        <th scope="row" data-l="Tool"><a href="tp-tuner/">tp-tuner</a></th>
         <td data-l="Supported">PostgreSQL</td>
         <td data-l="Planned">MySQL, Elasticsearch, MongoDB, ClickHouse; applying changes</td>
-        <td data-l="Status">Early stage, read-only</td>
+        <td data-l="Status"><span class="status">Early stage</span> Read-only</td>
       </tr>
       <tr>
-        <td data-l="Tool"><a href="ghostfleet/">GhostFleet</a></td>
+        <th scope="row" data-l="Tool"><a href="ghostfleet/">GhostFleet</a></th>
         <td data-l="Supported">None yet</td>
         <td data-l="Planned">MySQL first, with native DDL and gh-ost</td>
-        <td data-l="Status">Pre-alpha</td>
+        <td data-l="Status"><span class="status unready">Pre-alpha</span></td>
       </tr>
     </tbody>
   </table>
@@ -142,6 +136,7 @@
     <a href="tp-archiver/">tp-archiver</a>
     <a href="tp-tuner/">tp-tuner</a>
     <a href="ghostfleet/">GhostFleet</a>
+    <a href="design-system/">Design system</a>
     <a href="https://github.com/tupora">GitHub</a>
   </nav>
 </footer>

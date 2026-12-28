@@ -1,0 +1,454 @@
+/* Tupora website: base styles, layout and components.
+
+   Load order: colors.css, typography.css, motion.css, then this file.
+   Colors and type sizes come from the first two. States that change over time
+   (.live, .on, .packet) and all transitions are in motion.css.
+
+   1 Tokens            6 Cards                 11 Up to 1000px
+   2 Base              7 Tables                12 Up to 860px
+   3 Page frame        8 Code                  13 Up to 480px
+   4 Hero              9 Lists
+   5 Buttons, labels  10 Architecture diagram */
+
+
+/* 1 Tokens ------------------------------------------------------------- */
+:root {
+  /* Spacing: the number is the value divided by 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+
+  /* Page: use --gutter only as inline padding on a full-width element */
+  --page: 1240px;
+  --gutter: max(var(--space-4), 5%, calc((100% - var(--page)) / 2));
+  --band-y: clamp(48px, 7vw, 96px);
+  --hero-y: clamp(40px, 6vw, 80px);
+  --column-gap: clamp(32px, 5vw, 80px);
+
+  /* Radius */
+  --radius-s: 4px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --radius-full: 999px;
+
+  /* Lines and controls */
+  --line-thin: 1px;
+  --line-strong: 2px;
+  --control: 44px;
+}
+
+
+/* 2 Base --------------------------------------------------------------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-sans);
+}
+
+h1, h2, h3 { margin: 0; font-weight: var(--weight-bold); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); text-wrap: balance; }
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { margin-bottom: var(--space-4); font-size: var(--text-h3); line-height: var(--leading-h3); letter-spacing: var(--tracking-h3); }
+
+p { margin: var(--space-4) 0 0; max-width: var(--measure); }
+.lead { font-size: var(--text-lead); color: var(--soft); }
+.note { font-size: var(--text-small); color: var(--soft); }
+
+code, pre { font-family: var(--font-mono); }
+code { font-size: var(--text-code-inline); }
+pre { font-size: var(--text-code); line-height: var(--leading-code); }
+pre code { font-size: inherit; }
+:is(p, li, td) code { overflow-wrap: anywhere; }
+
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* One focus style. A brand surface changes only its color. */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+a:focus-visible { border-radius: var(--radius-s); }
+
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Brand surfaces look the same in light and dark mode. color-scheme makes every role inside
+   them resolve to a value that works there. The values match .on-navy, .on-ghost and .on-mint
+   in colors.css, so that these components need no extra class. */
+.hero, .arch, footer.band {
+  color-scheme: dark;
+  --bg: var(--navy);
+  --tint: var(--navy-800);
+  --ink: var(--white);
+  --link: var(--white);
+  --focus: var(--white);
+  background: var(--bg);
+  color: var(--ink);
+}
+.hero.ghost, .arch.ink, .products .ink {
+  color-scheme: dark;
+  --bg: var(--ghost);
+  --tint: var(--neutral-800);
+  --ink: var(--white);
+  --link: var(--white);
+  --focus: var(--white);
+  --soft: var(--neutral-200);
+  --line: var(--neutral-700);
+  --pill: var(--neutral-700);
+  --node: var(--neutral-800);
+  --chip: var(--neutral-700);
+  --edge: var(--neutral-400);
+  --quiet: var(--neutral-100);
+}
+.products .mint {
+  color-scheme: light;
+  --bg: var(--mint);
+  --tint: var(--mint-100);
+  --soft: var(--navy);
+  --line: var(--mint-400);
+  --edge: var(--navy);
+  --focus: var(--navy);
+}
+
+
+/* 3 Page frame --------------------------------------------------------- */
+.skip {
+  --focus: var(--white);
+  position: absolute;
+  left: -999px;
+  z-index: 2;
+  padding: var(--space-3) var(--space-4);
+  background: var(--white);
+  color: var(--navy);
+}
+.skip:focus { left: var(--space-4); top: var(--space-4); }
+
+.band { padding-block: var(--band-y); padding-inline: var(--gutter); }
+.tint { background: var(--tint); }
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-12) var(--column-gap);
+  margin-top: var(--space-12);
+}
+.band > .split:first-child { margin-top: 0; }
+
+.hero > header, footer.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-8);
+}
+.hero > header { position: relative; z-index: 1; }
+footer.band { padding-block: var(--space-8); }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-heading);
+  text-decoration: none;
+}
+:is(.hero > header, footer.band) nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+:is(.hero > header, footer.band) nav a { padding: var(--space-3) 0; font-size: var(--text-ui); line-height: 1.3; text-decoration: none; }
+:is(.hero > header, footer.band) nav a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .4em;
+}
+
+
+/* 4 Hero --------------------------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(720px, 92vh);
+  padding-top: var(--space-5);
+  overflow: hidden;
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+.hero .actions { margin-top: var(--space-8); font-size: var(--text-body); color: var(--ink); }
+
+/* Home and 404: text over the table-row drawing */
+.intro { position: relative; z-index: 1; width: min(46vw, 560px); margin-block: auto; padding-top: var(--space-12); }
+.intro p, .pair > div p { font-size: var(--text-lead); color: var(--quiet); }
+.home nav a { text-shadow: 0 0 6px var(--bg), 0 0 6px var(--bg); }
+.rows { position: absolute; top: 80px; left: max(54%, calc(50% + 40px)); height: 720px; max-width: none; }
+
+/* Product: text beside a figure */
+.product { min-height: 0; }
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-10) var(--column-gap);
+  margin-top: var(--hero-y);
+}
+.pair > svg, .pair > img { width: 100%; height: auto; }
+.pair > img { max-width: 240px; justify-self: center; }
+.pair strong { color: var(--ink); }
+
+
+/* 5 Buttons and labels ------------------------------------------------- */
+.button {
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: var(--weight-semibold);
+  line-height: 1.5;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+.button:focus-visible { border-radius: var(--radius-full); }
+.hero.ghost .button { background: var(--mint); color: var(--ghost); }
+
+/* Release status, always with its word. A dashed outline means "not usable yet". */
+.status {
+  display: inline-block;
+  margin-inline-end: var(--space-1);
+  padding: 0 var(--space-3);
+  border: 1.5px solid;
+  border-radius: var(--radius-full);
+  background: var(--info-bg);
+  color: var(--info);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-body);
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.status.unready { border-style: dashed; }
+
+
+/* 6 Cards -------------------------------------------------------------- */
+.products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-12); }
+.products article { display: flex; flex-direction: column; padding: var(--space-8); border-radius: var(--radius-l); background: var(--tint); color: var(--ink); }
+.products :is(.mint, .ink) { background: var(--bg); }
+.products svg, .products img { align-self: flex-start; width: auto; max-width: 100%; height: 120px; margin-bottom: var(--space-8); }
+.products h3 { margin: 0; font-size: var(--text-title); }
+.products .more { margin-top: auto; padding-top: var(--space-6); font-weight: var(--weight-semibold); }
+
+
+/* 7 Tables ------------------------------------------------------------- */
+table { width: 100%; margin-top: var(--space-8); border-collapse: collapse; font-size: var(--text-ui); line-height: var(--leading-table); }
+th { text-align: start; }
+thead th { padding: 0 var(--space-5) var(--space-2) 0; border-bottom: var(--line-strong) solid var(--ink); color: var(--soft); font-size: var(--text-small); font-weight: var(--weight-semibold); }
+td, tbody th { padding: var(--space-4) var(--space-5) var(--space-4) 0; border-bottom: var(--line-thin) solid var(--line); vertical-align: top; }
+tbody th { font-weight: var(--weight-bold); }
+#status tbody th { white-space: nowrap; }
+
+.bench { margin-top: 0; font-variant-numeric: tabular-nums; }
+.bench tbody th { font-weight: var(--weight-regular); }
+.bench td:not(:first-child) { width: 31%; font-weight: var(--weight-semibold); }
+.bench i { display: block; width: var(--w); height: 10px; margin-top: var(--space-2); border-radius: var(--radius-full); background: var(--soft); }
+.bench td:nth-child(2) i { background: var(--chart-1); }
+
+@media (min-width: 861px) {
+  .why td { width: 50%; padding-right: var(--space-8); }
+  .compare td { width: 40%; padding-right: var(--space-8); }
+  .compare tr > :first-child { width: 20%; }
+}
+
+
+/* 8 Code --------------------------------------------------------------- */
+pre { margin: 0; padding: var(--space-6); overflow-x: auto; border-radius: var(--radius-m); }
+.code { position: relative; border: var(--line-thin) solid light-dark(transparent, var(--navy-700)); border-radius: var(--radius-m); background: var(--navy); color: var(--navy-50); }
+.code + .code { margin-top: var(--space-4); }
+.code pre { padding-top: var(--space-14); }
+.code button {
+  --focus: var(--white);
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  min-height: var(--control);
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+.code button:hover { text-decoration: underline; }
+.output { background: var(--tint); }
+.tint .output { background: var(--bg); }
+
+
+/* 9 Lists -------------------------------------------------------------- */
+.facts { margin: 0; padding: 0; list-style: none; }
+.facts li { padding: var(--space-4) 0; border-top: var(--line-thin) solid var(--line); }
+.facts li:first-child { padding-top: 0; border-top: 0; }
+
+.phases { margin: var(--space-8) 0 0; padding: 0; list-style: none; counter-reset: phase; }
+.phases[start="0"] { counter-reset: phase -1; }
+.phases li {
+  counter-increment: phase;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 260px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: var(--line-thin) solid var(--line);
+}
+.phases li::before {
+  content: counter(phase);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--pill);
+  font-weight: var(--weight-semibold);
+}
+.phases .now::before { outline: 2px solid var(--ink); background: var(--mint); color: var(--navy); }
+.phases span { color: var(--soft); }
+.phases span b { color: var(--ink); }
+
+
+/* 10 Architecture diagram ---------------------------------------------- */
+/* motion.js plays the steps. motion.css holds the states and transitions. */
+.arch .lead, .arch .after p { color: var(--quiet); }
+.arch-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-12) var(--column-gap);
+  margin-top: var(--space-12);
+}
+
+/* Text sizes in the drawing are SVG units. They scale with the drawing. */
+.arch svg { display: block; width: 100%; max-width: 640px; height: auto; }
+.arch text { fill: var(--ink); font: var(--weight-semibold) 18px var(--font-sans); }
+.arch .small { fill: var(--quiet); font-size: 15px; font-weight: var(--weight-medium); }
+.arch .mid { text-anchor: middle; }
+.arch .end { text-anchor: end; }
+.arch .value { fill: var(--mint); }
+.arch .node { fill: var(--node); stroke: var(--edge); stroke-width: 2; }
+.arch .maybe { stroke-dasharray: 7 6; }
+.arch .chip { fill: var(--chip); stroke: transparent; stroke-width: 2; }
+.arch .edge { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.arch .row { fill: var(--ink); }
+.arch .old, .arch .packet { fill: var(--mint); }
+.arch .empty { fill: none; stroke: var(--edge); stroke-width: 2; stroke-dasharray: 5 4; }
+.arch .tick { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.arch .stop { fill: none; stroke: var(--danger); stroke-width: 5; stroke-linecap: round; }
+
+.stages { margin: 0; padding: 0; list-style: none; counter-reset: stage; }
+.stages li {
+  counter-increment: stage;
+  position: relative;
+  padding: var(--space-4) 0 var(--space-4) var(--space-12);
+  border-top: var(--line-thin) solid var(--chip);
+  color: var(--quiet);
+  font-size: var(--text-ui);
+  line-height: 1.5;
+}
+.stages li:first-child { border-top: 0; }
+.stages li::before {
+  content: counter(stage);
+  position: absolute;
+  left: 0;
+  top: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--chip);
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+.stages .now::before { background: var(--mint); color: var(--navy); }
+.stages .now { color: var(--ink); }
+.stages b, .stages button { display: block; color: var(--ink); font: var(--weight-semibold) var(--text-body)/1.8 var(--font-sans); }
+.stages button { width: 100%; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
+.stages button::after { content: ""; position: absolute; inset: 0; }
+.stages li:hover button { text-decoration: underline; text-underline-offset: .2em; }
+
+.arch .play {
+  min-height: var(--control);
+  margin-top: var(--space-5);
+  padding: 0 var(--space-6);
+  border: var(--line-strong) solid var(--edge);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--ink);
+  font: var(--weight-semibold) var(--text-ui) var(--font-sans);
+  cursor: pointer;
+}
+.arch .play:hover { border-color: var(--ink); }
+
+
+/* 11 Up to 1000px: cards go to one column ------------------------------ */
+@media (max-width: 1000px) {
+  .products { grid-template-columns: minmax(0, 1fr); }
+  .products article { padding: var(--space-6); }
+}
+
+
+/* 12 Up to 860px: one column, stacked tables and phase lists ----------- */
+@media (max-width: 860px) {
+  .split, .pair, .arch-body { grid-template-columns: minmax(0, 1fr); }
+
+  .hero { min-height: 0; }
+  .home { padding-bottom: 0; }
+  .intro { width: 100%; max-width: 620px; padding-top: var(--space-10); }
+  .rows { position: static; width: 128%; height: auto; margin: var(--space-10) 0 0 -14%; aspect-ratio: 2 / 1; object-fit: cover; }
+  .pair > svg { max-width: 560px; }
+  .pair > img { justify-self: start; }
+
+  .arch-body { row-gap: var(--space-6); }
+  .arch svg { margin-inline: auto; }
+  .arch text { font-size: 22px; }
+  .arch .small { font-size: 19px; }
+
+  .stack thead { display: none; }
+  .stack, .stack tbody { display: block; }
+  .stack tr { display: block; padding-block: var(--space-4); border-bottom: var(--line-thin) solid var(--line); }
+  .stack :is(td, tbody th) { display: block; position: relative; padding: var(--space-1) 0 var(--space-1) 120px; border: 0; }
+  .stack :is(td, tbody th)::before { content: attr(data-l); position: absolute; left: 0; color: var(--soft); font-weight: var(--weight-regular); }
+
+  .phases li { grid-template-columns: 36px minmax(0, 1fr); }
+  .phases li::before { grid-row: span 2; }
+  .phases span { grid-column: 2; }
+}
+
+
+/* 13 Up to 480px: phones ----------------------------------------------- */
+@media (max-width: 480px) {
+  :is(.hero > header, footer.band) nav { column-gap: var(--space-3); }
+  td, thead th, tbody th { padding-right: var(--space-3); }
+}
+/* The narrowest screens: long words in a table may break. */
+@media (max-width: 340px) { td, th { overflow-wrap: anywhere; } }
+/* On a tall phone the diagram stays in view while the steps scroll. */
+@media (max-width: 480px) and (min-height: 700px) {
+  .arch-body > div { position: sticky; top: 0; z-index: 1; padding-block: var(--space-3); background: var(--bg); }
+  .arch .play { margin-top: var(--space-3); padding-inline: var(--space-4); }
+}
+
+
+/* High-contrast themes remove backgrounds, so outline the button. */
+@media (forced-colors: active) {
+  .button { outline: 1px solid; }
+  .button:focus-visible { outline-width: 3px; }
+}

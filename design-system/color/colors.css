@@ -1,0 +1,139 @@
+/* Tupora colors. Load before component styles.
+   Scales: 50 to 900 are even steps of OKLCH lightness; 950 is a shorter extra step for dark pages.
+   Components use the roles, not the scale steps. colors.json holds the same values. */
+:root {
+  color-scheme: light dark;
+
+  /* Scales */
+  --white: #ffffff;
+
+  --navy-50: #e9edfb;
+  --navy-100: #cbd3ee;
+  --navy-200: #acb8e0;
+  --navy-300: #8d9ed7;
+  --navy-400: #7084cb;
+  --navy-500: #566bb9;
+  --navy-600: #3e53a3;
+  --navy-700: #2b3e86;
+  --navy-800: #1a2a66;
+  --navy-900: #0b1747;
+  --navy-950: #080e2b;
+
+  --neutral-50: #ebedf2;
+  --neutral-100: #cbd3e1;
+  --neutral-200: #aeb9ce;
+  --neutral-300: #929fba;
+  --neutral-400: #7786a4;
+  --neutral-500: #5e6e8d;
+  --neutral-600: #475776;
+  --neutral-700: #34415b;
+  --neutral-800: #222c40;
+  --neutral-900: #111827;
+  --neutral-950: #090e1a;
+
+  --mint-50: #dcfcf2;
+  --mint-100: #a7edd9;
+  --mint-200: #54e0c0;
+  --mint-300: #43c7aa;
+  --mint-400: #35af94;
+  --mint-500: #2b967f;
+  --mint-600: #217f6b;
+  --mint-700: #196857;
+  --mint-800: #125244;
+  --mint-900: #0a3d32;
+  --mint-950: #093229;
+
+  --amber-100: #fcebc7;
+  --amber-300: #f3bd5c;
+  --amber-600: #8b5502;
+  --amber-900: #432a08;
+
+  --coral-100: #ffe4e1;
+  --coral-300: #ff9d8c;
+  --coral-600: #b3241f;
+  --coral-900: #551918;
+
+  --blue-100: #e0e7ff;
+  --blue-300: #a6bbfc;
+  --blue-600: #2f55e0;
+  --blue-900: #1e3075;
+
+  /* Brand. These do not change with the mode. */
+  --navy: var(--navy-900);
+  --mint: var(--mint-200);
+  --ghost: var(--neutral-900);
+
+  /* Page */
+  --bg: light-dark(var(--white), var(--navy-950));
+  --tint: light-dark(var(--navy-50), var(--navy-900));
+  --ink: light-dark(var(--navy-900), var(--navy-50));
+  --soft: light-dark(var(--neutral-600), var(--navy-200));
+  --line: light-dark(var(--navy-100), var(--navy-700));
+  --pill: light-dark(var(--navy-100), var(--navy-700));
+  --link: light-dark(var(--navy-900), var(--navy-50));
+  --focus: light-dark(var(--blue-600), var(--mint-200));
+
+  /* Diagrams. --edge is also the border for controls. */
+  --node: light-dark(var(--navy-50), var(--navy-800));
+  --chip: light-dark(var(--navy-100), var(--navy-700));
+  --edge: var(--navy-400);
+  --quiet: light-dark(var(--neutral-600), var(--navy-100));
+
+  /* Status: text, icon and border, then background */
+  --success: light-dark(var(--mint-700), var(--mint-200));
+  --success-bg: light-dark(var(--mint-50), var(--mint-900));
+  --warning: light-dark(var(--amber-600), var(--amber-300));
+  --warning-bg: light-dark(var(--amber-100), var(--amber-900));
+  --danger: light-dark(var(--coral-600), var(--coral-300));
+  --danger-bg: light-dark(var(--coral-100), var(--coral-900));
+  --info: light-dark(var(--blue-600), var(--blue-300));
+  --info-bg: light-dark(var(--blue-100), var(--blue-900));
+
+  /* Charts. Use in this order, always with a label or a shape. */
+  --chart-1: light-dark(var(--mint-500), var(--mint-200));
+  --chart-2: light-dark(var(--navy-700), #3d77d7);
+  --chart-3: light-dark(#c3610d, #e1901f);
+  --chart-4: light-dark(#6b1346, #cb4b80);
+  --chart-5: light-dark(#8450d9, #c896ff);
+}
+
+/* Brand surfaces keep one look in both modes. Put the class on the surface,
+   and every role inside it resolves to a value that works there. */
+.on-navy {
+  color-scheme: dark;
+  --bg: var(--navy-900);
+  --tint: var(--navy-800);
+  --ink: var(--white);
+  --link: var(--white);
+  --focus: var(--white);
+  background-color: var(--bg);
+  color: var(--ink);
+}
+.on-ghost {
+  color-scheme: dark;
+  --bg: var(--neutral-900);
+  --tint: var(--neutral-800);
+  --ink: var(--white);
+  --link: var(--white);
+  --focus: var(--white);
+  --soft: var(--neutral-200);
+  --line: var(--neutral-700);
+  --pill: var(--neutral-700);
+  --node: var(--neutral-800);
+  --chip: var(--neutral-700);
+  --edge: var(--neutral-400);
+  --quiet: var(--neutral-100);
+  background-color: var(--bg);
+  color: var(--ink);
+}
+.on-mint {
+  color-scheme: light;
+  --bg: var(--mint-200);
+  --tint: var(--mint-100);
+  --soft: var(--navy-900);
+  --line: var(--mint-400);
+  --edge: var(--navy-900);
+  --focus: var(--navy-900);
+  background-color: var(--bg);
+  color: var(--ink);
+}

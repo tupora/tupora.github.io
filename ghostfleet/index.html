@@ -11,12 +11,16 @@
 <meta property="og:title" content="GhostFleet">
 <meta property="og:description" content="A distributed schema lifecycle manager for versioned, auditable database changes with explicit rollback plans. Pre-alpha.">
 <meta name="theme-color" content="#111827">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/ghostfleet-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=2">
-<script src="../site.js?v=2" defer></script>
+<link rel="stylesheet" href="../design-system/color/colors.css?v=3">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=3">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=3">
+<link rel="stylesheet" href="../design-system/website/components.css?v=3">
+<script src="../site.js?v=3" defer></script>
+<script src="../design-system/motion/motion.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,10 +39,10 @@
     <div>
       <h1>GhostFleet</h1>
       <p>Designed to manage schema changes across many MySQL databases. Every change will be versioned and auditable, and every plan will state how to roll back and what data could be lost.</p>
-      <p><strong>Pre-alpha. Not for production use.</strong> The schema and migration commands are still to be built.</p>
+      <p><span class="status unready">Pre-alpha</span> <strong>Not for production use.</strong> The schema and migration commands are still to be built.</p>
       <p class="actions"><a class="button" href="#roadmap">See the roadmap</a> <a href="https://github.com/tupora/ghostfleet">View on GitHub</a></p>
     </div>
-    <img src="../assets/ghostfleet-mark.svg" alt="" width="460" height="368">
+    <img src="../assets/ghostfleet-mark.svg?v=2" alt="" width="240" height="275">
   </div>
 </div>
 
@@ -73,7 +77,7 @@
   </table>
 </section>
 
-<section class="band arch ink" id="how">
+<section class="band arch ink" id="how" data-scene="How it works">
   <h2>How GhostFleet will work</h2>
   <p class="lead">This is the planned design, not a working feature. You declare the target schema, GhostFleet plans the change, and workers carry it out on each database.</p>
   <div class="arch-body">
@@ -95,12 +99,12 @@
         <g class="fades" data-on="5 6">
           <rect class="node" data-on="3 4" x="41" y="147" width="200" height="86" rx="16"/>
           <text class="mid" x="141" y="183">Worker A</text>
-          <text class="small mid show" data-on="3 4" data-wait="900" x="141" y="213">Holds lease 1</text>
-          <text class="small mid show late" data-on="5 6" data-wait="900" x="141" y="213">Lease 1 expired</text>
+          <text class="small mid show" data-on="3 4" data-wait="arrive" x="141" y="213">Holds lease 1</text>
+          <text class="small mid show late" data-on="5 6" data-wait="arrive" x="141" y="213">Lease 1 expired</text>
         </g>
         <rect class="node" data-on="5 6" x="319" y="147" width="200" height="86" rx="16"/>
         <text class="mid" x="419" y="183">Worker B</text>
-        <text class="small mid show" data-on="5 6" data-wait="900" x="419" y="213">Holds lease 2</text>
+        <text class="small mid show" data-on="5 6" data-wait="arrive" x="419" y="213">Holds lease 2</text>
 
         <rect class="node" data-on="4" x="1" y="318" width="125" height="150" rx="16"/>
         <rect class="node" data-on="6" x="146" y="318" width="125" height="150" rx="16"/>
@@ -116,10 +120,10 @@
           <rect x="311" y="362" width="84" height="14" rx="7"/><rect x="311" y="386" width="60" height="14" rx="7"/><rect x="311" y="410" width="74" height="14" rx="7"/>
           <rect x="455" y="362" width="84" height="14" rx="7"/><rect x="455" y="386" width="60" height="14" rx="7"/><rect x="455" y="410" width="74" height="14" rx="7"/>
         </g>
-        <rect class="old show" data-on="4 5 6" data-wait="900" x="21" y="434" width="84" height="14" rx="7"/>
-        <rect class="old show" data-on="6" data-wait="900" x="166" y="434" width="84" height="14" rx="7"/>
-        <rect class="old show" data-on="6" data-wait="1600" x="311" y="434" width="84" height="14" rx="7"/>
-        <rect class="old show" data-on="6" data-wait="2300" x="455" y="434" width="84" height="14" rx="7"/>
+        <rect class="old show" data-on="4 5 6" data-wait="arrive" x="21" y="434" width="84" height="14" rx="7"/>
+        <rect class="old show" data-on="6" data-wait="arrive" x="166" y="434" width="84" height="14" rx="7"/>
+        <rect class="old show" data-on="6" data-wait="stagger arrive" x="311" y="434" width="84" height="14" rx="7"/>
+        <rect class="old show" data-on="6" data-wait="stagger stagger arrive" x="455" y="434" width="84" height="14" rx="7"/>
         <text class="small mid" x="280" y="502">MySQL databases</text>
         <path class="stop show late" data-on="5" data-wait="2700" d="m131 244 20 20m0-20-20 20"/>
 
@@ -130,17 +134,17 @@
         <circle class="packet" data-on="5" data-path="335,50 335,155" r="9"/>
         <circle class="packet" data-on="5" data-path="141,222 141,254" data-wait="1800" r="9"/>
         <circle class="packet" data-on="6" data-path="419,228 419,272 208,272 208,325" r="9"/>
-        <circle class="packet" data-on="6" data-path="419,228 419,272 353,272 353,325" data-wait="700" r="9"/>
-        <circle class="packet" data-on="6" data-path="419,228 419,272 497,272 497,325" data-wait="1400" r="9"/>
+        <circle class="packet" data-on="6" data-path="419,228 419,272 353,272 353,325" data-wait="stagger" r="9"/>
+        <circle class="packet" data-on="6" data-path="419,228 419,272 497,272 497,325" data-wait="stagger stagger" r="9"/>
       </svg>
     </div>
-    <ol class="stages">
-      <li><b>Request</b>The API is the single public entry point. It authorizes each request by target and operation.</li>
-      <li><b>Plan</b>The controller prepares forward and rollback plans and keeps its state in PostgreSQL. A database that has drifted from its expected schema is blocked.</li>
-      <li><b>Claim</b>One worker takes the task under a numbered lease, and may act only while that lease is current.</li>
-      <li><b>Canary</b>The change runs on one database first, through native DDL or gh&#8209;ost. An unhealthy canary stops the rollout.</li>
-      <li><b>Take over</b>If worker A loses its lease, worker B takes the next one. Anything worker A sends later is rejected.</li>
-      <li><b>Roll out</b>The other databases follow in limited batches. Each keeps a compact history of its own schema.</li>
+    <ol role="list" class="stages">
+      <li data-time="5100"><b>Request</b>The API is the single public entry point. It authorizes each request by target and operation.</li>
+      <li data-time="7500"><b>Plan</b>The controller prepares forward and rollback plans and keeps its state in PostgreSQL. A database that has drifted from its expected schema is blocked.</li>
+      <li data-time="5700"><b>Claim</b>One worker takes the task under a numbered lease, and may act only while that lease is current.</li>
+      <li data-time="5700"><b>Canary</b>The change runs on one database first, through native DDL or gh&#8209;ost. An unhealthy canary stops the rollout.</li>
+      <li data-time="6300"><b>Take over</b>If worker A loses its lease, worker B takes the next one. Anything worker A sends later is rejected.</li>
+      <li data-time="5400"><b>Roll out</b>The other databases follow in limited batches. Each keeps a compact history of its own schema.</li>
     </ol>
   </div>
 </section>
@@ -152,7 +156,7 @@
       <p class="lead">These rules come from the project’s failure model, which requires tests for crashes, network partitions and workers that return late.</p>
       <p><a href="https://github.com/tupora/ghostfleet/blob/main/docs/failure-model.md">Read the failure model</a></p>
     </div>
-    <ul class="facts">
+    <ul role="list" class="facts">
       <li><b>Single ownership.</b> One worker owns a migration at a time. A worker whose lease has been replaced cannot make changes.</li>
       <li><b>Drift protection.</b> If a database does not match its expected schema, the migration is blocked by default.</li>
       <li><b>Explicit plans.</b> Every plan names its starting schema and its resulting schema.</li>
@@ -169,27 +173,27 @@
     <thead><tr><th scope="col">Alternative</th><th scope="col">Suited today to</th><th scope="col">GhostFleet’s planned focus</th></tr></thead>
     <tbody>
       <tr>
-        <td data-l="Alternative"><a href="https://github.com/github/gh-ost">gh&#8209;ost</a>, <a href="https://docs.percona.com/percona-toolkit/pt-online-schema-change.html">pt-online-schema-change</a></td>
+        <th scope="row" data-l="Alternative"><a href="https://github.com/github/gh-ost">gh&#8209;ost</a>, <a href="https://docs.percona.com/percona-toolkit/pt-online-schema-change.html">pt-online-schema-change</a></th>
         <td data-l="Suited to">Changing one large MySQL table while it stays in use.</td>
         <td data-l="GhostFleet">Planning, history and staged rollout across databases. GhostFleet is designed to run gh&#8209;ost, not to replace it.</td>
       </tr>
       <tr>
-        <td data-l="Alternative"><a href="https://www.skeema.io/docs/features/sharding/">Skeema</a></td>
+        <th scope="row" data-l="Alternative"><a href="https://www.skeema.io/docs/features/sharding/">Skeema</a></th>
         <td data-l="Suited to">Declarative MySQL schemas across shards, from the command line.</td>
         <td data-l="GhostFleet">A controller and workers with exclusive task ownership, and rollout batches gated by health checks.</td>
       </tr>
       <tr>
-        <td data-l="Alternative"><a href="https://atlasgo.io/guides/database-per-tenant/rollout">Atlas</a></td>
+        <th scope="row" data-l="Alternative"><a href="https://atlasgo.io/guides/database-per-tenant/rollout">Atlas</a></th>
         <td data-l="Suited to">Staged rollout across many databases, with drift detection. Atlas lists both as Pro features.</td>
         <td data-l="GhostFleet">Similar goals for MySQL. The design centers on rejecting outdated workers and pausing when state is uncertain.</td>
       </tr>
       <tr>
-        <td data-l="Alternative"><a href="https://documentation.red-gate.com/fd">Flyway</a>, <a href="https://docs.liquibase.com/">Liquibase</a></td>
+        <th scope="row" data-l="Alternative"><a href="https://documentation.red-gate.com/fd">Flyway</a>, <a href="https://docs.liquibase.com/">Liquibase</a></th>
         <td data-l="Suited to">Versioned migrations across many database systems.</td>
         <td data-l="GhostFleet">Staged rollout across many MySQL databases, tracked by a controller, with a data-risk label on every rollback plan.</td>
       </tr>
       <tr>
-        <td data-l="Alternative"><a href="https://docs.bytebase.com/change-database/batch-change">Bytebase</a></td>
+        <th scope="row" data-l="Alternative"><a href="https://docs.bytebase.com/change-database/batch-change">Bytebase</a></th>
         <td data-l="Suited to">Reviewing and rolling out changes through a web interface.</td>
         <td data-l="GhostFleet">A MySQL-first design that stops when state is uncertain. The roadmap has no web interface for reviewing changes.</td>
       </tr>
@@ -200,8 +204,8 @@
 <section class="band" id="roadmap">
   <h2>Roadmap</h2>
   <p class="lead">Phases 1 to 4 deliver the first usable version, for one database at a time. Phases 5 to 8 extend it to fleets.</p>
-  <ol class="phases" start="0">
-    <li class="now"><b>Foundation</b><span>Build, storage, API and test groundwork. All of its planned issues are closed.</span></li>
+  <ol role="list" class="phases" start="0">
+    <li class="now" aria-current="step"><b>Foundation</b><span><b>Current.</b> Build, storage, API and test groundwork. All of its planned issues are closed.</span></li>
     <li><b>Schema foundation</b><span>Read a MySQL schema and give it a stable fingerprint. This is next.</span></li>
     <li><b>Diff and versioning</b><span>Compare schemas, track versions and detect drift.</span></li>
     <li><b>Migration planning</b><span>Forward and rollback plans that state their risks.</span></li>
@@ -219,7 +223,7 @@
   <div class="split">
     <div>
       <h2>Contributing</h2>
-      <p class="lead">Development requires Go 1.26 or newer, and Docker with Compose for the integration databases.</p>
+      <p class="lead">Development requires the toolchain listed in the <a href="https://github.com/tupora/ghostfleet#development">README</a>, and Docker with Compose for the integration databases.</p>
       <p>Start with the <a href="https://github.com/tupora/ghostfleet/blob/main/CONTRIBUTING.md">contributing guide</a> and the <a href="https://github.com/tupora/ghostfleet/blob/main/docs/architecture.md">architecture</a>. The repository does not include a license yet, so contact the maintainers before reusing the code.</p>
     </div>
     <pre><code>git clone https://github.com/tupora/ghostfleet
@@ -238,6 +242,7 @@ make dev-up</code></pre>
     <a href="../tp-archiver/">tp-archiver</a>
     <a href="../tp-tuner/">tp-tuner</a>
     <a href="./">GhostFleet</a>
+    <a href="../design-system/">Design system</a>
     <a href="https://github.com/tupora">GitHub</a>
   </nav>
 </footer>

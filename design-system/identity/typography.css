@@ -1,0 +1,66 @@
+/* Tupora typography: tokens and text styles.
+   Loading this file changes nothing on its own. Apply a class, or use the tokens.
+   Sizes are in rem so they follow the reader's browser text size. At the default
+   of 16px they equal the pixel sizes noted beside them. */
+:root {
+  --font-sans: Inter, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-h1: clamp(2.375rem, 5vw, 3.75rem);    /* 38 to 60 */
+  --text-h2: clamp(1.875rem, 3.6vw, 2.75rem);  /* 30 to 44 */
+  --text-title: 1.625rem;                      /* 26 */
+  --text-h3: 1.3125rem;                        /* 21 */
+  --text-lead: clamp(1.125rem, 1.6vw, 1.25rem); /* 18 to 20 */
+  --text-body: 1.0625rem;                      /* 17 */
+  --text-ui: 1rem;                             /* 16 */
+  --text-small: .9375rem;                      /* 15 */
+  --text-code: .875rem;                        /* 14, code blocks */
+  --text-code-inline: .9em;                    /* follows the text around it */
+
+  --leading-heading: 1.1;
+  --leading-h3: 1.25;
+  --leading-table: 1.45;
+  --leading-body: 1.6;
+  --leading-code: 1.75;
+
+  --tracking-heading: -.02em;
+  --tracking-h3: -.01em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --measure: 54ch;                             /* about 70 characters of Inter */
+}
+
+.type-h1, .type-h2, .type-title {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+.type-h1 { font-size: var(--text-h1); }
+.type-h2 { font-size: var(--text-h2); }
+.type-title { font-size: var(--text-title); }
+.type-h3 {
+  font: var(--weight-bold) var(--text-h3)/var(--leading-h3) var(--font-sans);
+  letter-spacing: var(--tracking-h3);
+  text-wrap: balance;
+}
+
+.type-lead { font: var(--weight-regular) var(--text-lead)/var(--leading-body) var(--font-sans); }
+.type-body { font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-sans); }
+.type-lead, .type-body { max-width: var(--measure); }
+
+.type-ui { font: var(--weight-regular) var(--text-ui)/var(--leading-body) var(--font-sans); }
+.type-table { font: var(--weight-regular) var(--text-ui)/var(--leading-table) var(--font-sans); }
+.type-small { font: var(--weight-regular) var(--text-small)/var(--leading-body) var(--font-sans); }
+.type-button { font-weight: var(--weight-semibold); }
+
+.type-code { font: var(--weight-regular) var(--text-code)/var(--leading-code) var(--font-mono); }
+.type-code-inline { font-family: var(--font-mono); font-size: var(--text-code-inline); overflow-wrap: anywhere; }
+
+/* Digits of equal width, for columns of numbers and values that update in place. */
+.type-figures { font-variant-numeric: tabular-nums; }

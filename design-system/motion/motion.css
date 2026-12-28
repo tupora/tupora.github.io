@@ -1,0 +1,125 @@
+/* Tupora motion. Load order: colors.css, typography.css, motion.css, components.css.
+   This is the only place for transitions, the .live state rules and .packet.
+   motion.js reads the tokens from here. */
+
+:root, [data-motion="full"] {
+  /* Durations */
+  --motion-fast: 120ms;    /* a control responds to a press */
+  --motion-state: 350ms;   /* something appears, disappears or changes color */
+  --motion-travel: 1000ms; /* something moves from one place to another */
+  --motion-step: 4200ms;   /* one step of a sequence, including time to read it */
+  --motion-notice: 2000ms; /* a short confirmation, such as "Copied", stays visible */
+
+  /* Delays. data-wait uses them by name: "arrive", "stagger" or "stagger arrive" */
+  --motion-arrive: 900ms;  /* a result appears as its packet arrives */
+  --motion-stagger: 700ms; /* between items of the same kind in one step */
+
+  /* Easings */
+  --ease-state: ease;
+  --ease-travel: ease-in-out;
+
+  /* Amounts */
+  --motion-grow: .6;       /* a check mark starts at this scale */
+  --motion-press: .97;     /* a pressed button shrinks to this scale */
+}
+
+/* Reduced motion: the same states in the same order, with no travel, scaling or delay.
+   data-motion="reduce" shows this version whatever the system setting is. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-state: 120ms;
+    --motion-travel: 0ms;
+    --motion-arrive: 0ms;
+    --motion-stagger: 0ms;
+    --motion-grow: 1;
+    --motion-press: 1;
+  }
+}
+[data-motion="reduce"] {
+  --motion-state: 120ms;
+  --motion-travel: 0ms;
+  --motion-arrive: 0ms;
+  --motion-stagger: 0ms;
+  --motion-grow: 1;
+  --motion-press: 1;
+}
+
+/* motion.js adds .live to the scene and .on to each active part.
+   Without the script nothing is hidden, so the drawing is complete. */
+
+/* State change */
+.live .show, .live .node, .live .chip, .live .edge, .live .fades {
+  transition: opacity var(--motion-state) var(--ease-state), stroke var(--motion-state) var(--ease-state);
+}
+.live .show:not(.on) { opacity: 0; }
+.live .node.on, .live .chip.on, .live .edge.on { stroke: var(--mint); }
+.live .fades.on { opacity: .7; } /* small text on a faded part keeps a contrast of 4.5:1 */
+.arch:not(.live) .late, [data-scene]:not(.live) .late { display: none; }
+
+/* Step sequence */
+.stages li::before {
+  transition: background-color var(--motion-state) var(--ease-state), color var(--motion-state) var(--ease-state);
+}
+.controls { display: flex; flex-wrap: wrap; gap: 0 12px; }
+
+/* Data packet: motion.js moves it along data-path */
+.packet { opacity: 0; }
+
+/* Verify: a check mark or a stop mark */
+.mark { transform-box: fill-box; transform-origin: center; }
+.live .mark {
+  transition: opacity var(--motion-state) var(--ease-state), transform var(--motion-state) var(--ease-state);
+}
+.live .mark:not(.on) { opacity: 0; transform: scale(var(--motion-grow)); }
+
+/* Value on a slider: <span class="slider" style="--to: 79.2"><i></i></span>
+   --to runs from 0 to 100. The current value is always at 50. */
+.slider {
+  --at: var(--to);
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  height: 8px;
+  margin-inline: 11px;
+  border-radius: 999px;
+  background: var(--chip, var(--pill));
+}
+.live .slider:not(.on) { --at: 50; }
+.slider::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 50%;
+  background: var(--mint);
+  transform: scaleX(calc((var(--at) - 50) / 50));
+  transform-origin: left;
+}
+.slider i {
+  position: absolute;
+  left: calc(50% - 11px);
+  top: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--mint);
+  transform: translateX(calc((var(--at) - 50) * 1cqi));
+}
+.slider::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 8px);
+  top: -4px;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--navy);
+}
+.live .slider::before, .live .slider i {
+  transition: transform var(--motion-travel) var(--ease-travel);
+  transition-delay: inherit;
+}
+
+/* Button feedback */
+.press { transition: transform var(--motion-fast) var(--ease-state); }
+.press:active { transform: scale(var(--motion-press)); }
