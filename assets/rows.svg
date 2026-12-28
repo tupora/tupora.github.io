@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 660">
-<!-- A table of tuples in the logo's geometry. The three white rows are the Tupora mark. -->
+<!-- A database table with one row highlighted. -->
 <defs>
 <g id="a"><circle cx="48" r="14"/><rect x="78" y="-14" width="96" height="28" rx="14"/></g>
 <g id="b"><circle cx="48" r="14"/><rect x="78" y="-14" width="68" height="28" rx="14"/><circle cx="174" r="14"/></g>
@@ -9,9 +9,9 @@
 <g id="f"><circle cx="48" r="14"/><rect x="78" y="-14" width="118" height="28" rx="14"/></g>
 </defs>
 <g fill="#22327A">
-<use href="#d" y="30"/><use href="#a" y="90"/><use href="#f" y="150"/><use href="#b" y="210"/><use href="#e" y="270"/><use href="#c" y="330"/><use href="#a" y="390"/><use href="#d" y="450"/><use href="#f" y="510"/><use href="#b" y="570"/><use href="#e" y="630"/>
-<use href="#f" x="210" y="30"/><use href="#e" x="210" y="90"/><use href="#c" x="210" y="150"/><use href="#d" x="210" y="210"/><use href="#f" x="210" y="450"/><use href="#e" x="210" y="510"/><use href="#a" x="210" y="570"/><use href="#d" x="210" y="630"/>
-<use href="#b" x="420" y="30"/><use href="#d" x="420" y="90"/><use href="#a" x="420" y="150"/><use href="#e" x="420" y="210"/><use href="#f" x="420" y="270"/><use href="#d" x="420" y="330"/><use href="#b" x="420" y="390"/><use href="#c" x="420" y="450"/><use href="#a" x="420" y="510"/><use href="#f" x="420" y="570"/><use href="#c" x="420" y="630"/>
+<use href="#d" y="30"/><use href="#a" y="90"/><use href="#f" y="150"/><use href="#b" y="210"/><use href="#e" y="270"/><use href="#a" y="390"/><use href="#d" y="450"/><use href="#f" y="510"/><use href="#b" y="570"/><use href="#e" y="630"/>
+<use href="#f" x="210" y="30"/><use href="#e" x="210" y="90"/><use href="#c" x="210" y="150"/><use href="#d" x="210" y="210"/><use href="#a" x="210" y="270"/><use href="#c" x="210" y="390"/><use href="#f" x="210" y="450"/><use href="#e" x="210" y="510"/><use href="#a" x="210" y="570"/><use href="#d" x="210" y="630"/>
+<use href="#b" x="420" y="30"/><use href="#d" x="420" y="90"/><use href="#a" x="420" y="150"/><use href="#e" x="420" y="210"/><use href="#f" x="420" y="270"/><use href="#b" x="420" y="390"/><use href="#c" x="420" y="450"/><use href="#a" x="420" y="510"/><use href="#f" x="420" y="570"/><use href="#c" x="420" y="630"/>
 </g>
-<g fill="#FFFFFF"><use href="#a" x="210" y="270"/><use href="#b" x="210" y="330"/><use href="#c" x="210" y="390"/></g>
+<g fill="#FFFFFF"><use href="#c" y="330"/><use href="#b" x="210" y="330"/><use href="#d" x="420" y="330"/></g>
 </svg>
