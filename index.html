@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tupora: cloud-native database tools</title>
+<meta name="description" content="Cloud-native database tools for verified data archiving, evidence-based tuning and, in development, controlled schema change.">
+<link rel="canonical" href="https://tupora.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tupora.github.io/">
+<meta property="og:title" content="Tupora: cloud-native database tools">
+<meta property="og:description" content="Verified data archiving, evidence-based tuning and, in development, controlled schema change.">
+<meta name="theme-color" content="#0B1747">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero home band">
+  <header>
+    <a class="brand" href="./" aria-current="page"><img src="assets/tupora-mark-white.svg" alt="" width="40" height="40">Tupora</a>
+    <nav aria-label="Main">
+      <a href="tp-archiver/">tp-archiver</a>
+      <a href="tp-tuner/">tp-tuner</a>
+      <a href="ghostfleet/">GhostFleet</a>
+      <a href="https://github.com/tupora">GitHub</a>
+    </nav>
+  </header>
+  <div class="intro">
+    <h1>Cloud-native database tools</h1>
+    <p>Tupora builds operational tools for databases: verified data archiving, evidence-based tuning and, in development, controlled schema change. Each is designed to fit the infrastructure your team already runs.</p>
+    <p class="actions"><a class="button" href="#tools">Explore the tools</a> <a href="https://github.com/tupora">View on GitHub</a></p>
+  </div>
+  <img class="rows" src="assets/rows.svg" alt="">
+</div>
+
+<main id="main">
+<section class="band" id="tools">
+  <h2>Focused tools for database operations</h2>
+  <div class="products">
+    <article>
+      <svg viewBox="0 0 280 120" aria-hidden="true">
+        <g fill="currentColor"><circle cx="13" cy="20" r="13"/><rect x="38" y="7" width="70" height="26" rx="13"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"><circle cx="13" cy="60" r="11.5"/><rect x="39" y="48" width="50" height="24" rx="12"/><circle cx="13" cy="100" r="11.5"/><rect x="39" y="88" width="66" height="24" rx="12"/></g>
+        <path d="M126 80h30m-11-11 11 11-11 11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="currentColor"><circle cx="187" cy="60" r="13"/><rect x="212" y="47" width="52" height="26" rx="13"/><circle cx="187" cy="100" r="13"/><rect x="212" y="87" width="68" height="26" rx="13"/></g>
+      </svg>
+      <h3>tp-archiver</h3>
+      <p>Moves aged MySQL rows to object storage or disk as Parquet or JSONL. By default, rows are deleted only after the copy is verified.</p>
+      <p class="more"><a href="tp-archiver/">Explore tp-archiver</a></p>
+    </article>
+    <article class="mint">
+      <svg viewBox="0 0 280 120" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".3"><path d="M4 20h272M4 60h272M4 100h272"/></g>
+        <g stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M140 20h96M140 60H70M140 100h122"/></g>
+        <g fill="currentColor"><circle cx="236" cy="20" r="14"/><circle cx="70" cy="60" r="14"/><circle cx="262" cy="100" r="14"/></g>
+      </svg>
+      <h3>tp-tuner</h3>
+      <p>Analyzes PostgreSQL statistics, live or from Prometheus, and recommends settings with supporting evidence.</p>
+      <p class="more"><a href="tp-tuner/">Explore tp-tuner</a></p>
+    </article>
+    <article class="ink">
+      <img src="assets/ghostfleet-mark.svg" alt="" width="150" height="120">
+      <h3>GhostFleet</h3>
+      <p>Designed to manage schema changes across many MySQL databases, with versioning, an audit trail and rollback plans. Pre-alpha.</p>
+      <p class="more"><a href="ghostfleet/">Explore GhostFleet</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="why">
+  <div class="split">
+    <div>
+      <h2>Built to solve specific engineering problems</h2>
+      <p class="lead">Routine database work becomes risky at production scale. Each tool starts from one problem that is difficult to handle safely by hand.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Archiving can lose data.</b> The copy and the delete are separate steps. By default, tp-archiver verifies the copy before it deletes. <a href="tp-archiver/#why">Why we built tp-archiver</a></li>
+      <li><b>Tuning often lacks evidence.</b> PostgreSQL’s counters are running totals, and memory settings multiply. tp-tuner shows the numbers behind each recommendation. <a href="tp-tuner/#why">Why we built tp-tuner</a></li>
+      <li><b>Schema changes are hard to coordinate.</b> Across many databases, servers drift and mistakes spread. GhostFleet is designed to track every target and stop when its state is uncertain. <a href="ghostfleet/#why">Why we are building GhostFleet</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="split">
+    <div>
+      <h2>Fits your existing platform</h2>
+      <p class="lead">No hosted service and no agent on the database server. Tupora tools work with the schedulers, storage and metrics you already operate.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Kubernetes and GitOps.</b> tp-archiver includes a Helm chart that creates CronJobs, with examples for Argo CD and Argo Workflows. Helm packaging is planned for GhostFleet.</li>
+      <li><b>Object storage.</b> tp-archiver writes to S3 and compatible stores, and supports workload IAM roles.</li>
+      <li><b>Prometheus.</b> tp-tuner can base its recommendations on the PostgreSQL metrics you already collect.</li>
+      <li><b>Managed databases.</b> tp-tuner recognizes Amazon RDS and Aurora, Google Cloud SQL and Azure Database for PostgreSQL.</li>
+      <li><b>Secrets.</b> tp-archiver reads connection strings from environment variables. tp-tuner reads passwords and tokens from environment variables or files. Neither stores them in its configuration file.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band tint" id="status">
+  <h2>Availability</h2>
+  <p class="lead">All three projects are at an early stage. Evaluate tp-archiver on a copy of your data first. tp-tuner is read-only, so you can point it at the server you want to tune. GhostFleet is not yet ready for evaluation.</p>
+  <table class="stack">
+    <thead><tr><th scope="col">Tool</th><th scope="col">Supported</th><th scope="col">Planned</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-l="Tool"><a href="tp-archiver/">tp-archiver</a></td>
+        <td data-l="Supported">MySQL to S3 or local disk</td>
+        <td data-l="Planned">PostgreSQL, SQL Server, MongoDB; Google Cloud Storage, Azure Blob</td>
+        <td data-l="Status">Early stage</td>
+      </tr>
+      <tr>
+        <td data-l="Tool"><a href="tp-tuner/">tp-tuner</a></td>
+        <td data-l="Supported">PostgreSQL</td>
+        <td data-l="Planned">MySQL, Elasticsearch, MongoDB, ClickHouse; applying changes</td>
+        <td data-l="Status">Early stage, read-only</td>
+      </tr>
+      <tr>
+        <td data-l="Tool"><a href="ghostfleet/">GhostFleet</a></td>
+        <td data-l="Supported">None yet</td>
+        <td data-l="Planned">MySQL first, with native DDL and gh-ost</td>
+        <td data-l="Status">Pre-alpha</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="band" id="license">
+  <h2>License</h2>
+  <p class="lead">tp-archiver and tp-tuner are source-available under FSL-1.1-ALv2. You may use them for any purpose except offering them to others in a competing commercial product or service. Each release converts to Apache 2.0 two years after publication. GhostFleet does not include a license yet.</p>
+</section>
+</main>
+
+<footer class="band">
+  <a class="brand" href="./"><img src="assets/tupora-mark-white.svg" alt="" width="32" height="32">Tupora</a>
+  <nav aria-label="Footer">
+    <a href="tp-archiver/">tp-archiver</a>
+    <a href="tp-tuner/">tp-tuner</a>
+    <a href="ghostfleet/">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

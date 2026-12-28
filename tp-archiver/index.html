@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tp-archiver: verified MySQL archiving to object storage | Tupora</title>
+<meta name="description" content="Moves old rows out of a live MySQL database into Parquet or JSONL files on S3, in verified chunks. Runs as a Kubernetes CronJob, in Argo, in CI or from cron.">
+<link rel="canonical" href="https://tupora.github.io/tp-archiver/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tupora.github.io/tp-archiver/">
+<meta property="og:title" content="tp-archiver">
+<meta property="og:description" content="Moves old rows out of a live MySQL database into Parquet or JSONL files on S3, in verified chunks.">
+<meta name="theme-color" content="#0B1747">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero product band">
+  <header>
+    <a class="brand" href="../"><img src="../assets/tupora-mark-white.svg" alt="" width="40" height="40">Tupora</a>
+    <nav aria-label="Main">
+      <a href="./" aria-current="page">tp-archiver</a>
+      <a href="../tp-tuner/">tp-tuner</a>
+      <a href="../ghostfleet/">GhostFleet</a>
+      <a href="https://github.com/tupora">GitHub</a>
+    </nav>
+  </header>
+  <div class="pair">
+    <div>
+      <h1>tp-archiver</h1>
+      <p>Moves aged rows from live MySQL databases to Parquet or JSONL files on S3. By default, rows are deleted only after the copy is verified.</p>
+      <p>Early-stage software. Evaluate it on a copy of your data first.</p>
+      <p class="actions"><a class="button" href="#start">Get started</a> <a href="https://github.com/tupora/tp-archiver">View on GitHub</a></p>
+    </div>
+    <svg viewBox="0 0 560 410" role="img" aria-label="An orders table in MySQL keeps its four recent rows. Three rows older than 90 days have moved to Parquet files in S3.">
+      <g font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#fff">
+        <text x="0" y="24">orders in MySQL</text>
+        <text x="330" y="24">Parquet in S3</text>
+      </g>
+      <text x="330" y="224" font-family="Inter, Arial, sans-serif" font-size="22" fill="#d3daf6">Older than 90 days</text>
+      <g fill="#fff">
+        <circle cx="13" cy="70" r="13"/><rect x="42" y="57" width="96" height="26" rx="13"/><rect x="154" y="57" width="70" height="26" rx="13"/>
+        <circle cx="13" cy="120" r="13"/><rect x="42" y="107" width="68" height="26" rx="13"/><rect x="126" y="107" width="98" height="26" rx="13"/>
+        <circle cx="13" cy="170" r="13"/><rect x="42" y="157" width="112" height="26" rx="13"/><circle cx="183" cy="170" r="13"/>
+        <circle cx="13" cy="220" r="13"/><rect x="42" y="207" width="84" height="26" rx="13"/><rect x="142" y="207" width="82" height="26" rx="13"/>
+      </g>
+      <g fill="none" stroke="#7f8fd4" stroke-width="2.5" stroke-dasharray="6 5">
+        <circle cx="13" cy="270" r="11.5"/><rect x="43" y="258" width="94" height="24" rx="12"/><circle cx="167" cy="270" r="11.5"/>
+        <circle cx="13" cy="320" r="11.5"/><rect x="43" y="308" width="66" height="24" rx="12"/><rect x="127" y="308" width="96" height="24" rx="12"/>
+        <circle cx="13" cy="370" r="11.5"/><rect x="43" y="358" width="82" height="24" rx="12"/><circle cx="155" cy="370" r="11.5"/>
+      </g>
+      <path d="M250 320h46m-14-14 14 14-14 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#54E0C0">
+        <circle cx="343" cy="270" r="13"/><rect x="372" y="257" width="96" height="26" rx="13"/><circle cx="497" cy="270" r="13"/>
+        <circle cx="343" cy="320" r="13"/><rect x="372" y="307" width="68" height="26" rx="13"/><rect x="456" y="307" width="98" height="26" rx="13"/>
+        <circle cx="343" cy="370" r="13"/><rect x="372" y="357" width="84" height="26" rx="13"/><circle cx="485" cy="370" r="13"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<main id="main">
+<section class="band" id="why">
+  <h2>Why we built tp-archiver</h2>
+  <p class="lead">Production tables accumulate rows that are no longer needed online but must still be kept. Moving them out is risky, because the copy and the delete are separate steps, and a mistake between them can be permanent.</p>
+  <table class="stack why">
+    <thead><tr><th scope="col">Engineering problem</th><th scope="col">How tp-archiver addresses it</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-l="Problem"><b>Deleting before the copy is proven.</b> If an export is incomplete and the delete runs anyway, the data is lost.</td>
+        <td data-l="Approach">In the default archive mode, reads each file back and compares its checksum before deleting any row in that chunk.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>Export and delete select different rows.</b> A filter such as “older than 90 days” can match more rows by the time the delete runs.</td>
+        <td data-l="Approach">Deletes by the keys it archived, and applies the filter again so that rows that no longer match are kept.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>Large deletes strain production.</b> On a large InnoDB table, a single DELETE of many rows <a href="https://dev.mysql.com/doc/refman/8.4/en/delete.html">can exceed the lock table size</a>.</td>
+        <td data-l="Approach">Works in chunks of 1,000 rows by default, with optional pauses, a run-time limit and a replica lag limit.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>Exports land in the wrong place.</b> In standard MySQL, <code>SELECT ... INTO OUTFILE</code> <a href="https://dev.mysql.com/doc/refman/8.4/en/select-into.html">writes to the database host</a>, so reaching object storage takes another step.</td>
+        <td data-l="Approach">Reads over a normal MySQL connection and writes Parquet or JSONL directly to S3 or a local path.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="band tint">
+  <div class="split">
+    <div>
+      <h2>Verified before deletion</h2>
+      <p class="lead">Rows move in chunks. Each chunk is written, read back and compared before any row is removed from the database.</p>
+      <p>If a step fails, the rows remain in the database, in the archive, or in both. A crash can archive a chunk twice, but it does not lose rows. After a failed run, remove duplicates by key when reading the archive.</p>
+      <p>Choose a filter that selects rows no longer being edited. If a row changes between the read and the delete but still matches, the archive holds the version that was read.</p>
+    </div>
+    <table class="steps">
+      <thead><tr><th scope="col">For each chunk</th><th scope="col">Database</th><th scope="col">Storage</th></tr></thead>
+      <tbody>
+        <tr><td>1. Write the rows to storage</td><td><i>Kept</i></td><td><i>Written</i></td></tr>
+        <tr><td>2. Read the file back and compare checksums</td><td><i>Kept</i></td><td><i class="ok">Verified</i></td></tr>
+        <tr><td>3. Write a manifest with row count and checksum</td><td><i>Kept</i></td><td><i class="ok">Verified</i></td></tr>
+        <tr><td>4. Save the checkpoint</td><td><i>Kept</i></td><td><i class="ok">Verified</i></td></tr>
+        <tr><td>5. Delete those rows by key</td><td><i class="gone">Deleted</i></td><td><i class="ok">Verified</i></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <h2>Choosing the right approach</h2>
+  <p class="lead">Established options remain the better choice for some workloads.</p>
+  <table class="stack compare">
+    <thead><tr><th scope="col">Alternative</th><th scope="col">Better suited to</th><th scope="col">What tp-archiver does differently</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-l="Alternative"><a href="https://docs.percona.com/percona-toolkit/pt-archiver.html">pt-archiver</a></td>
+        <td data-l="Better for">Archiving into another MySQL table, watching several replicas, or teams that need a long-established tool.</td>
+        <td data-l="tp-archiver">Writes Parquet or JSONL directly to object storage, and reads each file back to verify it before deleting.</td>
+      </tr>
+      <tr>
+        <td data-l="Alternative"><a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-range.html">MySQL partitioning</a></td>
+        <td data-l="Better for">Tables already partitioned by date, where whole ranges expire together. Dropping a partition can be much more efficient than deleting rows.</td>
+        <td data-l="tp-archiver">Works without changing the table layout, and creates the archive in the same job.</td>
+      </tr>
+      <tr>
+        <td data-l="Alternative">Custom scripts</td>
+        <td data-l="Better for">Small, one-off clean-ups that can be checked by hand.</td>
+        <td data-l="tp-archiver">Provides verification, checkpoints, dry runs, JSON logs and exit codes as one repeatable job.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="band tint" id="benchmark">
+  <div class="split">
+    <div>
+      <h2>Benchmarked against pt-archiver</h2>
+      <p class="lead">With both tools tuned, one tp-archiver worker took 15 to 29% less time than one pt-archiver process on the same MySQL table.</p>
+      <p>Part of the difference is concurrency: a tp-archiver worker reads ahead on a second connection.</p>
+      <p>Results depend on the workload. pt-archiver was faster in all four tests that walked the date index for spread-out rows, for example 20.7 s against 25.4 s for a purge. With four workers or processes on old rows stored together, there was no clear winner.</p>
+      <p>Both tools were correct in all 118 runs: no row was lost, archived twice or wrongly deleted.</p>
+      <p><a href="https://github.com/tupora/tp-archiver/pull/1">View the method and full results</a></p>
+    </div>
+    <div>
+      <table class="bench">
+        <thead><tr><th scope="col">Job</th><th scope="col">tp-archiver</th><th scope="col">pt-archiver</th></tr></thead>
+        <tbody>
+          <tr><td>Purge the oldest 10%</td><td>12.4 s<i style="--w:69%"></i></td><td>15.1 s<i style="--w:84%"></i></td></tr>
+          <tr><td>Archive the oldest 10%</td><td>14.6 s<i style="--w:81%"></i></td><td>17.1 s<i style="--w:95%"></i></td></tr>
+          <tr><td>Purge 1%, spread out</td><td>9.6 s<i style="--w:53%"></i></td><td>13.2 s<i style="--w:73%"></i></td></tr>
+          <tr><td>Archive 1%, spread out</td><td>10.0 s<i style="--w:56%"></i></td><td>14.2 s<i style="--w:79%"></i></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Tupora’s own benchmark: fastest setup of each tool with one worker or process, median of three runs, 5 million rows, MySQL 8.4 and pt-archiver 3.7.2 on one idle machine. Archives were written to local disk as text. S3 and replication lag were not tested.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <h2>Get started</h2>
+  <div class="split">
+    <div>
+      <h3>1. Define a job</h3>
+      <pre><code># tp-archiver.yaml
+jobs:
+  - name: orders
+    mode: archive
+    source:
+      driver: mysql
+      dsn_env: TP_MYSQL_DSN
+      table: orders
+      key: id
+      where: "created_at &lt; NOW() - INTERVAL 90 DAY"
+      order_by: created_at
+    sink:
+      driver: s3
+      bucket: my-archive
+      region: us-east-1
+    format: parquet</code></pre>
+      <p>Use <code>order_by</code> only when the column is indexed, never NULL and grows with the key, as in an append-only table. Omit it when the old rows are spread out, because it can slow the job down. The <a href="https://github.com/tupora/tp-archiver/blob/main/examples/config.yaml">example config</a> covers replicas, workers, lag limits and local storage.</p>
+    </div>
+    <div>
+      <h3>2. Validate, dry-run, execute</h3>
+      <pre><code>go install github.com/tupora/tp-archiver/cmd/tp-archiver@latest
+
+export TP_MYSQL_DSN='user:password@tcp(localhost:3306)/shop'
+tp-archiver validate
+tp-archiver run -dry-run orders
+tp-archiver run orders
+tp-archiver status</code></pre>
+      <p>Installation requires Go 1.26 or later. S3 credentials come from <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code>, or from the workload’s IAM role. A dry run requires them too, because it reads the job’s state from the bucket. <code>tp-archiver tui</code> opens a terminal dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="kubernetes">
+  <h2>Kubernetes deployment</h2>
+  <p class="lead">The Helm chart creates one CronJob per schedule. The default schedule is a dry run and deletes nothing. If you define your own <code>schedules</code>, set <code>dryRun: true</code> on each one until you are ready to delete rows.</p>
+  <div class="split">
+    <div>
+      <pre><code>git clone https://github.com/tupora/tp-archiver
+cd tp-archiver
+
+docker build -t registry.example.com/tp-archiver:0.1.0 .
+docker push registry.example.com/tp-archiver:0.1.0
+
+helm install tp-archiver charts/tp-archiver \
+  --set image.repository=registry.example.com/tp-archiver \
+  -f values.yaml</code></pre>
+      <p>No container image is published yet, so build your own. Before running <code>helm install</code>, create:</p>
+      <ul>
+        <li>a <code>values.yaml</code> with your <code>jobs</code> list under <code>config</code></li>
+        <li>a Secret named <code>tp-archiver</code> in the same namespace, holding <code>TP_MYSQL_DSN</code> and, unless the pods use an IAM role, the two S3 credentials</li>
+      </ul>
+    </div>
+    <ul class="facts">
+      <li><b>No overlapping runs.</b> Each CronJob uses the Forbid concurrency policy. List a job under one schedule only.</li>
+      <li><b>Hardened pods.</b> Pods run as a non-root user with a read-only root filesystem and no added capabilities.</li>
+      <li><b>Cloud identity.</b> The service account accepts annotations, such as an EKS role.</li>
+      <li><b>Automation-ready.</b> Logs are JSON. The exit code is 0 for success, 1 for a failed job and 2 for an invalid config.</li>
+      <li><b>Other schedulers.</b> Examples are provided for <a href="https://github.com/tupora/tp-archiver/blob/main/examples/argocd-application.yaml">Argo CD</a>, <a href="https://github.com/tupora/tp-archiver/blob/main/examples/argo-cronworkflow.yaml">Argo Workflows</a> and a <a href="https://github.com/tupora/tp-archiver/blob/main/examples/kubernetes-job.yaml">single Job</a>. Standard cron is also supported.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="split">
+    <div>
+      <h2>Operating modes</h2>
+      <table>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Writes a copy</th><th scope="col">Deletes rows</th></tr></thead>
+        <tbody>
+          <tr><td><code>archive</code>, the default</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td><code>copy</code></td><td>Yes</td><td>No</td></tr>
+          <tr><td><code>purge</code></td><td><b>No</b></td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Compatibility</h2>
+      <table>
+        <thead><tr><th scope="col"><span class="hide">Kind</span></th><th scope="col">Today</th><th scope="col">Planned</th></tr></thead>
+        <tbody>
+          <tr><td>Databases</td><td>MySQL and compatible servers</td><td>PostgreSQL, SQL Server, MongoDB</td></tr>
+          <tr><td>Storage</td><td>S3 and compatible stores, local disk or volume</td><td>Google Cloud Storage, Azure Blob</td></tr>
+          <tr><td>Formats</td><td>Parquet, JSONL, gzipped JSONL</td><td>Client-side encryption</td></tr>
+        </tbody>
+      </table>
+      <p>A restore command is not available yet. Archives are standard Parquet or JSONL files that other tools can read.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <h2>License</h2>
+  <p class="lead">tp-archiver is source-available under <a href="https://github.com/tupora/tp-archiver/blob/main/LICENSE.md">FSL-1.1-ALv2</a>. You may use it for any purpose except offering it to others in a competing commercial product or service. Each version converts to Apache 2.0 two years after its release.</p>
+  <p class="note">tp-archiver is an independent project. It contains no code from Percona Toolkit and is not affiliated with or endorsed by Percona.</p>
+</section>
+</main>
+
+<footer class="band">
+  <a class="brand" href="../"><img src="../assets/tupora-mark-white.svg" alt="" width="32" height="32">Tupora</a>
+  <nav aria-label="Footer">
+    <a href="./">tp-archiver</a>
+    <a href="../tp-tuner/">tp-tuner</a>
+    <a href="../ghostfleet/">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

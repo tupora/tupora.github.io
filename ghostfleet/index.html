@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostFleet: schema changes across many databases | Tupora</title>
+<meta name="description" content="A distributed schema lifecycle manager for versioned, auditable database changes with explicit rollback plans. Pre-alpha: MySQL first, with native DDL and gh-ost.">
+<link rel="canonical" href="https://tupora.github.io/ghostfleet/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tupora.github.io/ghostfleet/">
+<meta property="og:title" content="GhostFleet">
+<meta property="og:description" content="A distributed schema lifecycle manager for versioned, auditable database changes with explicit rollback plans. Pre-alpha.">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero product ghost band">
+  <header>
+    <a class="brand" href="../"><img src="../assets/tupora-mark-white.svg" alt="" width="40" height="40">Tupora</a>
+    <nav aria-label="Main">
+      <a href="../tp-archiver/">tp-archiver</a>
+      <a href="../tp-tuner/">tp-tuner</a>
+      <a href="./" aria-current="page">GhostFleet</a>
+      <a href="https://github.com/tupora">GitHub</a>
+    </nav>
+  </header>
+  <div class="pair">
+    <div>
+      <h1>GhostFleet</h1>
+      <p>Designed to manage schema changes across many MySQL databases. Every change will be versioned and auditable, and every plan will state how to roll back and what data could be lost.</p>
+      <p><strong>Pre-alpha. Not for production use.</strong> The schema and migration commands are still to be built.</p>
+      <p class="actions"><a class="button" href="#roadmap">See the roadmap</a> <a href="https://github.com/tupora/ghostfleet">View on GitHub</a></p>
+    </div>
+    <img src="../assets/ghostfleet-mark.svg" alt="" width="460" height="368">
+  </div>
+</div>
+
+<main id="main">
+<section class="band" id="why">
+  <h2>Why we are building GhostFleet</h2>
+  <p class="lead">Good tools already exist for changing one large MySQL table online. The harder problem is coordination: applying a change to many databases, knowing which ones have it, and stopping safely when the state is uncertain.</p>
+  <table class="stack why">
+    <thead><tr><th scope="col">Engineering problem</th><th scope="col">Planned approach</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-l="Problem"><b>No shared record.</b> When a change is run by hand on each server, one can be skipped or changed twice unless the team keeps its own record.</td>
+        <td data-l="Planned">One deployment record per database and version, and an append-only history on each database.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>Schemas drift.</b> The same statement can start from a different table definition on each server.</td>
+        <td data-l="Planned">Compare each database with its expected schema, and block the change if it has drifted or cannot be determined.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>Online DDL cannot be paused.</b> When a large table must be rebuilt, MySQL has <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-limitations.html">no mechanism to pause or throttle it</a>.</td>
+        <td data-l="Planned">Run suitable changes through gh&#8209;ost, with pause, resume, abort and a postponed cutover.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>Schema changes have no undo.</b> <code>ALTER TABLE</code> <a href="https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html">commits implicitly</a>, so <code>ROLLBACK</code> cannot reverse it.</td>
+        <td data-l="Planned">Prepare the rollback plan before execution and label its data risk. A rollback cannot restore dropped data; that still requires a backup.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>One mistake reaches every server.</b> A bad change applied in a single pass affects the whole fleet.</td>
+        <td data-l="Planned">Start with one canary database, continue in limited batches, and halt if the canary is unhealthy.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="band tint">
+  <h2>Architecture</h2>
+  <p class="lead">In the planned design, you declare the target schema, GhostFleet plans the change, and workers carry it out on each database.</p>
+  <ol class="flow">
+    <li><b>API</b><span>The single public entry point. Authorizes requests by target and operation.</span></li>
+    <li><b>Controller</b><span>Plans the work. Its own durable state is held in PostgreSQL.</span></li>
+    <li><b>Workers</b><span>Execute tasks, and may act only while holding the task’s current lease.</span></li>
+    <li><b>MySQL targets</b><span>Changed through native DDL or gh&#8209;ost. Each keeps a compact history of its own schema.</span></li>
+  </ol>
+</section>
+
+<section class="band">
+  <div class="split">
+    <div>
+      <h2>Fail-safe by design</h2>
+      <p class="lead">These rules come from the project’s failure model, which requires tests for crashes, network partitions and workers that return late.</p>
+      <p><a href="https://github.com/tupora/ghostfleet/blob/main/docs/failure-model.md">Read the failure model</a></p>
+    </div>
+    <ul class="facts">
+      <li><b>Single ownership.</b> One worker owns a migration at a time. A worker whose lease has been replaced cannot make changes.</li>
+      <li><b>Drift protection.</b> If a database does not match its expected schema, the migration is blocked by default.</li>
+      <li><b>Explicit plans.</b> Every plan names its starting schema and its resulting schema.</li>
+      <li><b>Accurate rollback labels.</b> A rollback that would destroy data is never labeled safe.</li>
+      <li><b>Immutable history.</b> The record of a completed deployment cannot be changed.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band tint" id="compare">
+  <h2>Choosing the right approach</h2>
+  <p class="lead">GhostFleet is not usable yet. For production changes today, choose one of these established tools.</p>
+  <table class="stack compare">
+    <thead><tr><th scope="col">Alternative</th><th scope="col">Suited today to</th><th scope="col">GhostFleet’s planned focus</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-l="Alternative"><a href="https://github.com/github/gh-ost">gh&#8209;ost</a>, <a href="https://docs.percona.com/percona-toolkit/pt-online-schema-change.html">pt-online-schema-change</a></td>
+        <td data-l="Suited to">Changing one large MySQL table while it stays in use.</td>
+        <td data-l="GhostFleet">Planning, history and staged rollout across databases. GhostFleet is designed to run gh&#8209;ost, not to replace it.</td>
+      </tr>
+      <tr>
+        <td data-l="Alternative"><a href="https://www.skeema.io/docs/features/sharding/">Skeema</a></td>
+        <td data-l="Suited to">Declarative MySQL schemas across shards, from the command line.</td>
+        <td data-l="GhostFleet">A controller and workers with exclusive task ownership, and rollout batches gated by health checks.</td>
+      </tr>
+      <tr>
+        <td data-l="Alternative"><a href="https://atlasgo.io/guides/database-per-tenant/rollout">Atlas</a></td>
+        <td data-l="Suited to">Staged rollout across many databases, with drift detection. Atlas lists both as Pro features.</td>
+        <td data-l="GhostFleet">Similar goals for MySQL. The design centers on rejecting outdated workers and pausing when state is uncertain.</td>
+      </tr>
+      <tr>
+        <td data-l="Alternative"><a href="https://documentation.red-gate.com/fd">Flyway</a>, <a href="https://docs.liquibase.com/">Liquibase</a></td>
+        <td data-l="Suited to">Versioned migrations across many database systems.</td>
+        <td data-l="GhostFleet">Staged rollout across many MySQL databases, tracked by a controller, with a data-risk label on every rollback plan.</td>
+      </tr>
+      <tr>
+        <td data-l="Alternative"><a href="https://docs.bytebase.com/change-database/batch-change">Bytebase</a></td>
+        <td data-l="Suited to">Reviewing and rolling out changes through a web interface.</td>
+        <td data-l="GhostFleet">A MySQL-first design that stops when state is uncertain. The roadmap has no web interface for reviewing changes.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="band" id="roadmap">
+  <h2>Roadmap</h2>
+  <p class="lead">Phases 1 to 4 deliver the first usable version, for one database at a time. Phases 5 to 8 extend it to fleets.</p>
+  <ol class="phases" start="0">
+    <li class="now"><b>Foundation</b><span>Build, storage, API and test groundwork. All of its planned issues are closed.</span></li>
+    <li><b>Schema foundation</b><span>Read a MySQL schema and give it a stable fingerprint. This is next.</span></li>
+    <li><b>Diff and versioning</b><span>Compare schemas, track versions and detect drift.</span></li>
+    <li><b>Migration planning</b><span>Forward and rollback plans that state their risks.</span></li>
+    <li><b>Single-target execution</b><span>Run changes on one database, with pause, resume and recovery.</span></li>
+    <li><b>Distributed execution</b><span>Many workers, with leases and failover.</span></li>
+    <li><b>Rollout and cutover</b><span>Canaries, health checks and manual approval.</span></li>
+    <li><b>Rollback</b><span>Carry out rollbacks, with approval for destructive ones.</span></li>
+    <li><b>Global safety</b><span>Throttle or pause work when the fleet is under pressure.</span></li>
+    <li><b>GitOps and ecosystem</b><span>GitHub Action, Kubernetes and Helm packaging, dashboards.</span></li>
+  </ol>
+  <p><a href="https://github.com/tupora/ghostfleet/blob/main/docs/roadmap.md">View the exit criteria for each phase</a></p>
+</section>
+
+<section class="band tint">
+  <div class="split">
+    <div>
+      <h2>Contributing</h2>
+      <p class="lead">Development requires Go 1.26 or newer, and Docker with Compose for the integration databases.</p>
+      <p>Start with the <a href="https://github.com/tupora/ghostfleet/blob/main/CONTRIBUTING.md">contributing guide</a> and the <a href="https://github.com/tupora/ghostfleet/blob/main/docs/architecture.md">architecture</a>. The repository does not include a license yet, so contact the maintainers before reusing the code.</p>
+    </div>
+    <pre><code>git clone https://github.com/tupora/ghostfleet
+cd ghostfleet
+cp .env.example .env
+make check
+make build
+make dev-up</code></pre>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <a class="brand" href="../"><img src="../assets/tupora-mark-white.svg" alt="" width="32" height="32">Tupora</a>
+  <nav aria-label="Footer">
+    <a href="../tp-archiver/">tp-archiver</a>
+    <a href="../tp-tuner/">tp-tuner</a>
+    <a href="./">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

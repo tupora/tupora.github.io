@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tp-tuner: evidence-based PostgreSQL tuning | Tupora</title>
+<meta name="description" content="Analyzes PostgreSQL statistics, live or from Prometheus, and recommends settings with the evidence, confidence and risk behind each one. Read-only.">
+<link rel="canonical" href="https://tupora.github.io/tp-tuner/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tupora.github.io/tp-tuner/">
+<meta property="og:title" content="tp-tuner">
+<meta property="og:description" content="Analyzes PostgreSQL statistics and recommends settings with the evidence, confidence and risk behind each one.">
+<meta name="theme-color" content="#0B1747">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero product band">
+  <header>
+    <a class="brand" href="../"><img src="../assets/tupora-mark-white.svg" alt="" width="40" height="40">Tupora</a>
+    <nav aria-label="Main">
+      <a href="../tp-archiver/">tp-archiver</a>
+      <a href="./" aria-current="page">tp-tuner</a>
+      <a href="../ghostfleet/">GhostFleet</a>
+      <a href="https://github.com/tupora">GitHub</a>
+    </nav>
+  </header>
+  <div class="pair">
+    <div>
+      <h1>tp-tuner</h1>
+      <p>Analyzes PostgreSQL’s own statistics and recommends settings, with the evidence, confidence and risk behind each one.</p>
+      <p>tp-tuner is read-only and never modifies your server. Applying changes is planned.</p>
+      <p class="actions"><a class="button" href="#start">Get started</a> <a href="https://github.com/tupora/tp-tuner">View on GitHub</a></p>
+    </div>
+    <figure class="knobs">
+      <ul>
+        <li><code>shared_buffers</code><span>128 to <b>256 MB</b></span><i style="--to:100%"></i></li>
+        <li><code>max_wal_size</code><span>1024 to <b>2048 MB</b></span><i style="--to:100%"></i></li>
+        <li><code>checkpoint_completion_target</code><span>0.5 to <b>0.9</b></span><i style="--to:92.4%"></i></li>
+        <li><code>effective_cache_size</code><span>4096 to <b>6144 MB</b></span><i style="--to:79.2%"></i></li>
+        <li><code>random_page_cost</code><span>4 to <b>2</b></span><i style="--to:0%"></i></li>
+      </ul>
+      <p class="scale" aria-hidden="true"><span>Half</span><span>Current value</span><span>Double</span></p>
+      <figcaption>From a sample report for a PostgreSQL 16 server with 8 GB of RAM. No run moves a setting past half or double.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main id="main">
+<section class="band" id="why">
+  <h2>Why we built tp-tuner</h2>
+  <p class="lead">The right PostgreSQL settings depend on the workload as well as the hardware. The evidence is in the server’s own statistics, but turning it into a safe change by hand is slow and easy to get wrong.</p>
+  <table class="stack why">
+    <thead><tr><th scope="col">Engineering problem</th><th scope="col">How tp-tuner addresses it</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-l="Problem"><b>Counters hide recent behavior.</b> PostgreSQL reports running totals since the last reset, so one reading does not show what happened this week.</td>
+        <td data-l="Approach">Analyzes the change over a chosen window, using local snapshots or Prometheus.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>Memory settings multiply.</b> Total use <a href="https://www.postgresql.org/docs/current/runtime-config-resource.html">can be many times <code>work_mem</code></a>, so one reasonable-looking increase can exhaust the server.</td>
+        <td data-l="Approach">Estimates the combined total, counting one <code>work_mem</code> per connection, and scales back its own increases above 75% of RAM by default. Warns if the total is still too high.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>The reasoning gets lost.</b> Months after a manual change, it is hard to establish why a value was chosen.</td>
+        <td data-l="Approach">Reports the current value, the recommended value, the reason, the evidence, the confidence and the risk together.</td>
+      </tr>
+      <tr>
+        <td data-l="Problem"><b>Large changes are hard to assess.</b> A big jump in a setting is harder to evaluate than a small step.</td>
+        <td data-l="Approach">Limits each numeric change to between half and double the current value per run.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="band tint">
+  <div class="split">
+    <div>
+      <h2>Evidence behind every recommendation</h2>
+      <p class="lead">Each report names the statistic, its value and the period it covers, so your team can verify the reasoning.</p>
+      <p>Every recommendation also states its confidence, its risk and whether it requires a restart. With less than 24 hours of data, confidence is reduced to low and the report includes a warning.</p>
+      <p>tp-tuner makes no recommendations for settings that trade durability for speed, such as <code>fsync</code>.</p>
+    </div>
+    <pre class="output"><code>max_wal_size: checkpoints are requested before
+checkpoint_timeout, so WAL fills up too fast
+  evidence: pg_stat_checkpointer.num_requested = 40
+            (since server start 72h0m0s ago)
+  evidence: pg_stat_checkpointer.num_timed = 60
+            (since server start 72h0m0s ago)
+  evidence: pg_stat_wal.wal_bytes = 21474836480
+            (since server start 72h0m0s ago)</code></pre>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <h2>Choosing the right approach</h2>
+  <p class="lead">tp-tuner covers PostgreSQL settings only. Other tools are the better choice for a new server, a broad health check or continuous monitoring.</p>
+  <table class="stack compare">
+    <thead><tr><th scope="col">Alternative</th><th scope="col">Better suited to</th><th scope="col">What tp-tuner does differently</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-l="Alternative"><a href="https://github.com/le0pard/pgtune">PGTune</a></td>
+        <td data-l="Better for">New servers with no workload yet, or a complete starting configuration with nothing to install.</td>
+        <td data-l="tp-tuner">Also reads the running server’s settings and activity. You still supply the storage type, plus RAM and CPU count for remote servers, and some rules depend only on those values.</td>
+      </tr>
+      <tr>
+        <td data-l="Alternative"><a href="https://github.com/jfcoz/postgresqltuner">postgresqltuner.pl</a></td>
+        <td data-l="Better for">A broad health check that also covers the operating system, indexes and users.</td>
+        <td data-l="tp-tuner">Recommends a specific value for each setting, and can analyze a chosen time window.</td>
+      </tr>
+      <tr>
+        <td data-l="Alternative"><a href="https://pganalyze.com/docs">pganalyze</a></td>
+        <td data-l="Better for">Continuous monitoring with stored history and alerts, as a paid product.</td>
+        <td data-l="tp-tuner">Runs on demand from the command line and keeps its snapshots in a local file. It has no web interface or alerts.</td>
+      </tr>
+      <tr>
+        <td data-l="Alternative"><a href="https://www.postgresql.org/docs/current/runtime-config.html">Manual tuning</a></td>
+        <td data-l="Better for">Settings tp-tuner has no rule for, or workloads you can benchmark.</td>
+        <td data-l="tp-tuner">Applies rule-of-thumb targets to your server’s own numbers, and shows the numbers it used.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="band tint" id="start">
+  <h2>Get started</h2>
+  <div class="split">
+    <div>
+      <h3>1. Define a target</h3>
+      <pre><code># ~/.config/tp-tuner/config.yaml
+targets:
+  prod:
+    engine: postgres
+    host: db1.example.com
+    port: 5432
+    user: tuner
+    database: postgres
+    password_env: TUNER_PASSWORD</code></pre>
+      <p>Passwords come from an environment variable or a file, never from the config itself. Grant the user <code>pg_monitor</code> so it can read statistics.</p>
+    </div>
+    <div>
+      <h3>2. Inspect and recommend</h3>
+      <pre><code>go install github.com/tupora/tp-tuner/cmd/tp-tuner@latest
+
+export TUNER_PASSWORD='...'
+tp-tuner inspect prod
+tp-tuner recommend prod --ram 8GB --cpus 4 --storage ssd</code></pre>
+      <p>Installation requires Go 1.26 or later. PostgreSQL does not report the host’s RAM or CPU count, so remote targets require <code>--ram</code> and <code>--cpus</code>. Use <code>--format json</code> or <code>--format md</code> to pass the report to other tools or a pull request.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="history">
+  <h2>Built on your existing metrics</h2>
+  <p class="lead">A live read covers the period since the last statistics reset. A history source covers the window you specify.</p>
+  <div class="split">
+    <div>
+      <h3>From Prometheus</h3>
+      <pre><code># add under targets.prod in config.yaml, indented as shown
+    prometheus:
+      url: https://prometheus.example.com
+      selector: instance="db1:9187"</code></pre>
+      <pre><code>tp-tuner recommend prod --source prometheus --window 7d \
+  --ram 8GB --cpus 4 --storage ssd</code></pre>
+      <p>Uses <a href="https://github.com/prometheus-community/postgres_exporter">postgres_exporter</a> metrics. The <a href="https://github.com/tupora/tp-tuner#prometheus">README</a> lists the required collectors and the authentication options.</p>
+    </div>
+    <div>
+      <h3>From local snapshots</h3>
+      <pre><code>tp-tuner collect prod --interval 60s --duration 7d
+tp-tuner snapshots prod --window 7d
+tp-tuner recommend prod --source snapshots --window 7d \
+  --ram 8GB --cpus 4 --storage ssd</code></pre>
+      <p>Snapshots are stored in a local SQLite file. It holds metric values, target names and server identity, never user names or passwords.</p>
+      <p>Restarts and counter resets are skipped and reported, so they do not distort the results.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="split">
+    <div>
+      <h2>Managed databases</h2>
+      <p class="lead">tp-tuner recognizes Amazon RDS and Aurora, Google Cloud SQL and Azure Database for PostgreSQL.</p>
+      <p>On these services every recommendation is marked as advice only, because settings are changed through the provider.</p>
+    </div>
+    <div>
+      <h2>Compatibility</h2>
+      <table>
+        <thead><tr><th scope="col"><span class="hide">Kind</span></th><th scope="col">Today</th><th scope="col">Planned</th></tr></thead>
+        <tbody>
+          <tr><td>Engines</td><td>PostgreSQL 13 and later</td><td>MySQL, Elasticsearch, MongoDB, ClickHouse</td></tr>
+          <tr><td>Commands</td><td><code>inspect</code>, <code>recommend</code>, <code>collect</code>, <code>snapshots</code>, <code>knobs list</code></td><td><code>diff</code>, <code>apply</code>, <code>rollback</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>License</h2>
+  <p class="lead">tp-tuner is source-available under <a href="https://github.com/tupora/tp-tuner/blob/main/LICENSE">FSL-1.1-ALv2</a>. You may use it for any purpose except offering it to others in a competing commercial product or service. Each release converts to Apache 2.0 two years after publication.</p>
+</section>
+</main>
+
+<footer class="band">
+  <a class="brand" href="../"><img src="../assets/tupora-mark-white.svg" alt="" width="32" height="32">Tupora</a>
+  <nav aria-label="Footer">
+    <a href="../tp-archiver/">tp-archiver</a>
+    <a href="./">tp-tuner</a>
+    <a href="../ghostfleet/">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>
