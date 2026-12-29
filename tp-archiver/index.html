@@ -23,6 +23,16 @@
   /* The label beside the return track of the route */
   .return-label { position: absolute; top: .875rem; left: calc(var(--unit) * .33 - 25px); font-size: 1rem; font-weight: var(--weight-bold); line-height: 1.5; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); }
   .return-arrow { position: absolute; top: 7.375rem; left: 0; width: var(--unit); height: var(--unit); }
+  /* A screen of the terminal dashboard, in the colors that the tool sets. It is 83 characters wide. */
+  .screen { --main: 50rem; --aside: 21rem; margin: var(--space-5) 0 0; }
+  @media (width < 76.5em) { .screen { --aside: 38.75rem; } } /* the caption is below the screen */
+  .screen pre { outline-offset: -6px; print-color-adjust: exact; } /* the white focus outline stays on the navy */
+  @media (43.75em < width < 55em) { .screen pre { font-size: .8125rem; } } /* so all its columns fit on a tablet */
+  .screen h4 + p { margin-top: var(--space-1); }
+  .screen .faint { color: var(--navy-300); }
+  .screen .running { color: var(--info); }
+  .screen .completed { color: var(--success); }
+  .screen .failed { color: var(--danger); }
 </style>
 <script src="../site.js?v=4" defer></script>
 <script src="../design-system/motion/motion.js?v=4" defer></script>
@@ -474,7 +484,62 @@ jobs:
   <div class="commands inner">
     <div class="command cols">
       <pre><code><span>tp-archiver status</span><i class="leader" aria-hidden="true"></i></code></pre>
-      <p class="aside"><code>tp-archiver tui</code> opens a terminal dashboard.</p>
+      <p class="aside">Prints the state of each job and exits.</p>
+    </div>
+    <div class="ruled" id="dashboard">
+      <h3>Terminal dashboard</h3>
+      <div class="command cols">
+        <pre><code><span>tp-archiver tui</span><i class="leader" aria-hidden="true"></i></code></pre>
+        <div class="aside">
+          <p>Lists the jobs in the file with their status, row counts and average rows per second, and refreshes every two seconds by default. It only reads the job state stored with the archive, so it cannot start or stop a job.</p>
+          <p>The up and down arrows, or <code>k</code> and <code>j</code>, select a job. <code>q</code> or <code>Esc</code> closes the dashboard.</p>
+        </div>
+      </div>
+      <!-- Both screens are copied from real runs of the tool. Capture them again when internal/tui changes. -->
+      <figure class="screen cols">
+        <pre class="output on-navy" data-name="Dashboard during a run, sample data"><code aria-hidden="true"><b>tp-archiver</b>
+
+  <span class="faint">JOB                      MODE     STATUS         THIS RUN        TOTAL     ROWS/S</span>
+&gt; <span class="running">orders                   archive  running           18000        18000       2065</span>
+  events                   copy     never run             0            0          0
+
+<b>orders</b>
+Started   2026-12-29 14:20:44
+Updated   2026-12-29 14:20:53
+Chunks    18
+Deleted   18000
+Cursor    [2026-03-16 19:20:39 18000]
+
+<span class="faint">up/down select  q quit</span></code></pre>
+        <figcaption class="aside">
+          <h4>During a run</h4>
+          <p><code>orders</code> is running, and <code>events</code> has never run. The selected job has its details below the list. Its cursor is the last row that was read.</p>
+          <p class="hide">The screen lists two jobs. The selected job, orders, is in archive mode and running, with 18,000 rows in this run, 18,000 in total and 2,065 rows per second. The job events is in copy mode and has never run. Details of orders: started 2026-12-29 14:20:44, updated 14:20:53, 18 chunks, 18,000 rows deleted, cursor at the row created 2026-03-16 19:20:39 with key 18000. The last line names the keys: up and down select, q quits.</p>
+        </figcaption>
+      </figure>
+      <figure class="screen cols">
+        <pre class="output on-navy" data-name="Dashboard after an interrupted run, sample data"><code aria-hidden="true"><b>tp-archiver</b>
+
+  <span class="faint">JOB                      MODE     STATUS         THIS RUN        TOTAL     ROWS/S</span>
+&gt; <span class="failed">orders                   archive  failed            29000        29000       2017</span>
+  <span class="completed">events                   copy     completed          5000         5000       1968</span>
+
+<b>orders</b>
+Started   2026-12-29 14:20:44
+Updated   2026-12-29 14:20:59
+Chunks    29
+Deleted   29000
+Cursor    [2026-05-24 13:20:39 29000]
+Error     context canceled
+
+<span class="faint">up/down select  q quit</span></code></pre>
+        <figcaption class="aside">
+          <h4>After an interrupted run</h4>
+          <p>The run of <code>orders</code> was stopped before it finished, so its status is failed and the details end with the error. <code>events</code> has completed.</p>
+          <p class="hide">The screen lists the same two jobs. The selected job, orders, has failed, with 29,000 rows in this run, 29,000 in total and 2,017 rows per second. The job events has completed, with 5,000 rows in this run, 5,000 in total and 1,968 rows per second. Details of orders: started 2026-12-29 14:20:44, updated 14:20:59, 29 chunks, 29,000 rows deleted, cursor at the row created 2026-05-24 13:20:39 with key 29000, error: context canceled. The last line names the keys: up and down select, q quits.</p>
+        </figcaption>
+      </figure>
+      <p class="note">Both screens show sample data from a local test with two jobs. It wrote to local disk and paused for half a second between chunks, so the rows per second are not a benchmark.</p>
     </div>
   </div>
 </section>
