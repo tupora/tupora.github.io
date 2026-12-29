@@ -3,22 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Color | Tupora design system</title>
-<meta name="description" content="Tupora color palette: brand colors and surfaces, scales, light and dark roles, line, status and chart colors, with measured contrast.">
+<title>Color palette and contrast | Tupora design system</title>
+<meta name="description" content="The Tupora color palette: brand colors and surfaces, scales, light and dark roles, line, status and chart colors, with measured contrast.">
 <link rel="canonical" href="https://tupora.dev/design-system/color/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Tupora">
 <meta property="og:url" content="https://tupora.dev/design-system/color/">
-<meta property="og:title" content="Tupora color">
+<meta property="og:title" content="Tupora color palette">
 <meta property="og:description" content="Brand colors and surfaces, scales, light and dark roles, line, status and chart colors, with measured contrast.">
+<meta property="og:image" content="https://tupora.dev/assets/og/design-system.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tupora design system. The colors, type, icons, motion and components behind the Tupora website.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="colors.css?v=4">
-<link rel="stylesheet" href="../identity/typography.css?v=4">
-<link rel="stylesheet" href="../motion/motion.css?v=4">
-<link rel="stylesheet" href="../website/components.css?v=4">
+<link rel="stylesheet" href="colors.css?v=5">
+<link rel="stylesheet" href="../identity/typography.css?v=5">
+<link rel="stylesheet" href="../motion/motion.css?v=5">
+<link rel="stylesheet" href="../website/components.css?v=5">
 <style>
   /* Only this page: swatches, samples and the tables that measure them. */
   .num { font-variant-numeric: tabular-nums; }
@@ -309,7 +316,7 @@ for (const input of document.querySelectorAll('[name=mode]')) input.addEventList
 // colors.json holds a set for each selector of colors.css. The names and the values must be the same.
 const summary = `<b>${passed} of ${total}</b> pairs pass. The closest chart colors are <b>${closest.toFixed(1)}</b> apart.`;
 $('#summary').innerHTML = summary;
-const json = await (await fetch('colors.json?v=4')).json();
+const json = await (await fetch('colors.json?v=5')).json();
 const both = (light, dark) => set => [[set?.light, light], [set?.dark, dark]];
 const sets = {
   palette: [steps, set => [[set, 'light']]], brand: [brand, set => [[set, 'light']]],
@@ -327,7 +334,37 @@ for (const name of new Set([...Object.keys(sets), ...Object.keys(json)])) {
 }
 $('#summary').innerHTML = `${summary} <b>${same} of ${all}</b> values are the same in <code>colors.css</code> and <code>colors.json</code>.`;
 </script>
-<script src="../../site.js?v=4" defer></script>
+<script src="../../site.js?v=5" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tupora",
+     "item": "https://tupora.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Design system",
+     "item": "https://tupora.dev/design-system/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Color",
+     "item": "https://tupora.dev/design-system/color/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="on-navy line-archiver">
 <a class="skip" href="#main">Skip to content</a>

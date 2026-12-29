@@ -7,18 +7,25 @@
 <meta name="description" content="Layout, spacing and components of the Tupora website, with live examples, HTML to copy and a template for a new tool page.">
 <link rel="canonical" href="https://tupora.dev/design-system/website/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Tupora">
 <meta property="og:url" content="https://tupora.dev/design-system/website/">
 <meta property="og:title" content="Tupora website layout and components">
-<meta property="og:description" content="Layout, spacing and components of the Tupora website, with live examples, HTML to copy and a template for a new tool page.">
+<meta property="og:description" content="Layout, spacing and components of the Tupora website, with live examples and HTML to copy.">
+<meta property="og:image" content="https://tupora.dev/assets/og/design-system.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tupora design system. The colors, type, icons, motion and components behind the Tupora website.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../color/colors.css?v=4">
-<link rel="stylesheet" href="../identity/typography.css?v=4">
-<link rel="stylesheet" href="../motion/motion.css?v=4">
-<link rel="stylesheet" href="components.css?v=4">
+<link rel="stylesheet" href="../color/colors.css?v=5">
+<link rel="stylesheet" href="../identity/typography.css?v=5">
+<link rel="stylesheet" href="../motion/motion.css?v=5">
+<link rel="stylesheet" href="components.css?v=5">
 <style>
   /* Only this page. A new page of the site needs none of it. */
 
@@ -62,7 +69,37 @@
     .ds-wide > .ds-frame, .ds-wide > .ds-frame:not(.sized) { max-width: none; margin-inline: calc(-1 * var(--gutter)); border-inline: 0; border-radius: 0; }
   }
 </style>
-<script src="../../site.js?v=4" defer></script>
+<script src="../../site.js?v=5" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tupora",
+     "item": "https://tupora.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Design system",
+     "item": "https://tupora.dev/design-system/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Website",
+     "item": "https://tupora.dev/design-system/website/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="on-navy line-archiver">
 <a class="skip" href="#main">Skip to content</a>
@@ -83,7 +120,7 @@
   <h1>Website layout and components</h1>
   <div class="aside">
     <p>The parts the Tupora website is built from. Each has its rules, a live example and the HTML to copy.</p>
-    <p class="actions"><a class="button" href="#template">See the template</a> <a href="components.css?v=4">View components.css</a></p>
+    <p class="actions"><a class="button" href="#template">See the template</a> <a href="components.css?v=5">View components.css</a></p>
   </div>
 </section>
 
@@ -1129,6 +1166,7 @@
         <li><b>Copy.</b> The button reads “Copied” for two seconds. If the browser blocks copying, the text is selected and the button reads “Selected”.</li>
         <li><b>True.</b> Show only files, commands and output that are real. Run them before publishing.</li>
         <li><b>In a sentence</b> a command, setting or file name is a <code>code</code>.</li>
+        <li><b>Terminal screen.</b> A <code>figure.screen</code> holds a screen copied from a real run, on navy in both modes. When its columns make no sense read aloud, hide the <code>code</code> from screen readers and describe it in a <code>.hide</code> paragraph. Say that the data is sample data.</li>
       </ul>
     </div>
     <div class="ds-demo" data-title="Files and output" data-in="light">
@@ -1145,6 +1183,15 @@
   <pre class="output"><code><span><b>max_wal_size:</b> checkpoints are requested before</span><i class="leader" aria-hidden="true"></i></code><code>checkpoint_timeout, so WAL fills up too fast</code></pre>
   <p class="aside">A setting, and the reason to change it.</p>
 </div>
+
+<figure class="screen cols">
+  <figcaption class="aside">
+    <h4>The details</h4>
+    <p>The reason for one setting, from a run on sample data.</p>
+  </figcaption>
+  <pre class="output on-navy" data-name="Part of a report"><code>max_parallel_workers: parallel query workers should match the CPU count (profile: oltp)
+  evidence: host.cpus = 4 (current)</code></pre>
+</figure>
       </script>
     </div>
   </div>
@@ -1161,7 +1208,7 @@
       <li><b>Optional.</b> Evidence or a benchmark beside the alternatives, and deployment after Get started. For a tool that cannot be used yet, a roadmap takes the place of Get started.</li>
       <li><b>Line.</b> The template uses the white line of <span class="nowrap">tp-archiver</span>. A new tool needs its own <code>.line-</code> class in <code>components.css</code>.</li>
       <li><b>Drawing.</b> Start each wire 12px after its line of the file. Make the highlight wider than its text by 12px on each side, or by 10px in the medium arrangement.</li>
-      <li><b>Then</b> add the tool to the header and footer of every page, and on the home page to the map, the lines of the tools and the table of what is supported.</li>
+      <li><b>Then</b> add the tool to the header and footer of every page, to <code>sitemap.xml</code>, and on the home page to the map, the lines of the tools and the table of what is supported.</li>
       <li><b>Version.</b> Use the same <code>?v=</code> number as the other pages.</li>
     </ul>
   </div>
@@ -1176,21 +1223,29 @@
 <meta name="description" content="[What it does, and with which database. Say so if it is pre-alpha.]">
 <link rel="canonical" href="https://tupora.dev/[tool]/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Tupora">
 <meta property="og:url" content="https://tupora.dev/[tool]/">
-<meta property="og:title" content="[tool]">
+<meta property="og:title" content="[tool]: [what it does in a few words]">
 <meta property="og:description" content="[One sentence]">
+<!-- A PNG of 1200 by 630 pixels, shown when someone shares the page -->
+<meta property="og:image" content="https://tupora.dev/assets/og/[tool].png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[The name and the sentence in the image]">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1747">
 <!-- Replace with the icon of the tool -->
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../design-system/color/colors.css?v=4">
-<link rel="stylesheet" href="../design-system/identity/typography.css?v=4">
-<link rel="stylesheet" href="../design-system/motion/motion.css?v=4">
-<link rel="stylesheet" href="../design-system/website/components.css?v=4">
-<script src="../site.js?v=4" defer><\/script>
-<script src="../design-system/motion/motion.js?v=4" defer><\/script>
+<link rel="stylesheet" href="../design-system/color/colors.css?v=5">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=5">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=5">
+<link rel="stylesheet" href="../design-system/website/components.css?v=5">
+<script src="../site.js?v=5" defer><\/script>
+<script src="../design-system/motion/motion.js?v=5" defer><\/script>
+<!-- Copy the application/ld+json script of tp-archiver/index.html here, and change its values -->
 </head>
 <body class="on-navy line-archiver">
 <a class="skip" href="#main">Skip to content</a>
@@ -1568,9 +1623,9 @@ for (const demo of document.querySelectorAll('.ds-demo')) {
   const page = complete ? html.replace('<head>', `<head>\n${base}`) : `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>${base}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
-${styles.map(path => `<link rel="stylesheet" href="${url(path)}?v=4">`).join('')}
+${styles.map(path => `<link rel="stylesheet" href="${url(path)}?v=5">`).join('')}
 <style>.band{padding-block:28px}${css}</style>
-${scripts.map(path => `<script src="${url(path)}?v=4" defer><\/script>`).join('')}
+${scripts.map(path => `<script src="${url(path)}?v=5" defer><\/script>`).join('')}
 </head><body class="${body}">${band ? `<div class="${band}">${html}</div>` : html}</body></html>`;
   examples.push(() => new Promise(done => {
     frame.addEventListener('load', () => { ready(); done(); }, { once: true });

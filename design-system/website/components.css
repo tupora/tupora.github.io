@@ -673,6 +673,16 @@ h3 + .command { margin-top: 6px; }
 .command .output .leader { margin-right: 0; } /* an output has no button */
 .commands > .narrow { margin-bottom: var(--space-5); }
 
+/* A terminal screen, copied from a real run: figure.screen.cols with a pre.output.on-navy and a figcaption.aside.
+   A page sets --main to the width that its screen needs. The colors are for a tool that prints in color. */
+.screen { margin: var(--space-5) 0 0; }
+.screen pre { outline-offset: -6px; print-color-adjust: exact; } /* the white focus outline stays on the navy */
+.screen h4 + p { margin-top: var(--space-1); }
+.screen .faint { color: var(--navy-300); }
+.screen .running { color: var(--info); }
+.screen .completed { color: var(--success); }
+.screen .failed { color: var(--danger); }
+
 /* The command that does the work, across the page */
 .run { padding: var(--space-5) var(--gutter); }
 .run pre { font-size: var(--text-run); font-weight: var(--weight-bold); }

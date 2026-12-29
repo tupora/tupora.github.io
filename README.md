@@ -16,8 +16,8 @@ the certificate.
 The site and the design system share four stylesheets, `site.js` and `motion.js`, so a change to one of them
 can change every page. What only one page has is in the `<style>` block of that page.
 
-It is plain HTML, CSS and JavaScript with no build step. Push to `main` and GitHub Pages publishes the
-branch root. To preview it locally:
+It is plain HTML, CSS and JavaScript with no build step. Merge a pull request into `main` and GitHub Pages
+publishes the branch root. To preview it locally:
 
 ```bash
 python3 -m http.server 8000
@@ -30,6 +30,19 @@ arrangements (`.map`, `.line-lists` and `.short-lines`).
 Each product page has a drawing with wires above its route, once for each of three window widths.
 `design-system/motion/motion.js` plays it and explains the attributes that drive it. For a new tool,
 start from the template on the Website page of the design system.
+
+## Search engines and shared links
+
+The `<head>` of each page holds its title, its description, the `og:` tags that shared links use, and an
+`application/ld+json` script that describes the page to search engines. When what a tool does changes, update all of
+them together. They follow the same rule as the page: nothing planned is described as if it works today.
+
+- `sitemap.xml` lists every page. Add a new page there.
+- `robots.txt` lets every search engine in and names the sitemap.
+- `assets/og/` holds the images of shared links, 1200 by 630 pixels: one for the home page, one for each tool and
+  one for the design system. `og:image:alt` repeats the name and the sentence in the image.
+
+## Shared files
 
 When you change a file in `design-system/`, update the page beside it too: it documents that file.
 `design-system/color/colors.json` holds the same values as `colors.css`, and the Color page compares them.
