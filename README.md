@@ -1,6 +1,8 @@
 # tupora.github.io
 
-The Tupora website, served by GitHub Pages at <https://tupora.github.io/>.
+The Tupora website, served by GitHub Pages at <https://tupora.dev/>. The `CNAME` file sets that
+address, so keep it. The domain's DNS records are in Cloudflare, set to "DNS only" so that GitHub can renew
+the certificate.
 
 | Page | File |
 |---|---|
