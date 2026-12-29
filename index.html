@@ -3,22 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tupora: cloud-native database tools</title>
-<meta name="description" content="Cloud-native database tools for verified data archiving, evidence-based tuning and, in development, controlled schema change.">
+<title>Tupora: cloud-native database tools for MySQL and PostgreSQL</title>
+<meta name="description" content="Database tools for verified MySQL archiving, evidence-based PostgreSQL tuning and, in development, controlled MySQL schema change across many databases.">
 <link rel="canonical" href="https://tupora.dev/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Tupora">
 <meta property="og:url" content="https://tupora.dev/">
 <meta property="og:title" content="Tupora: cloud-native database tools">
-<meta property="og:description" content="Verified data archiving, evidence-based tuning and, in development, controlled schema change.">
+<meta property="og:description" content="Verified MySQL archiving, evidence-based PostgreSQL tuning and, in development, controlled schema change.">
+<meta property="og:image" content="https://tupora.dev/assets/og/tupora.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tupora. Cloud-native database tools: tp-archiver, tp-tuner and, in development, GhostFleet.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="design-system/color/colors.css?v=4">
-<link rel="stylesheet" href="design-system/identity/typography.css?v=4">
-<link rel="stylesheet" href="design-system/motion/motion.css?v=4">
-<link rel="stylesheet" href="design-system/website/components.css?v=4">
+<link rel="stylesheet" href="design-system/color/colors.css?v=5">
+<link rel="stylesheet" href="design-system/identity/typography.css?v=5">
+<link rel="stylesheet" href="design-system/motion/motion.css?v=5">
+<link rel="stylesheet" href="design-system/website/components.css?v=5">
 <style>
   /* Only this page: the map, the line of each tool, and the table of connections.
      --line-x is the centre of a tool's line and --text-x the left edge of its text, from the edge of the content. */
@@ -266,7 +273,35 @@
     .lamp-box { background: var(--navy); }
   }
 </style>
-<script src="site.js?v=4" defer></script>
+<script src="site.js?v=5" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://tupora.dev/#organization",
+   "name": "Tupora",
+   "url": "https://tupora.dev/",
+   "description": "Database tools for verified MySQL archiving, evidence-based PostgreSQL tuning and, in development, controlled MySQL schema change across many databases.",
+   "logo": "https://tupora.dev/assets/apple-touch-icon.png",
+   "sameAs": [
+    "https://github.com/tupora"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://tupora.dev/#website",
+   "name": "Tupora",
+   "url": "https://tupora.dev/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://tupora.dev/#organization"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body class="on-navy home">
 <a class="skip" href="#main">Skip to content</a>

@@ -3,39 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tp-archiver: verified MySQL archiving to object storage | Tupora</title>
-<meta name="description" content="Moves old rows out of a live MySQL database into Parquet or JSONL files on S3, in verified chunks. Runs as a Kubernetes CronJob, in Argo, in CI or from cron.">
+<title>tp-archiver: archive old MySQL rows to S3, verified | Tupora</title>
+<meta name="description" content="Moves old rows from a live MySQL database to Parquet or JSONL files on S3, in verified chunks. Runs as a Kubernetes CronJob, in Argo, in CI or from cron.">
 <link rel="canonical" href="https://tupora.dev/tp-archiver/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Tupora">
 <meta property="og:url" content="https://tupora.dev/tp-archiver/">
-<meta property="og:title" content="tp-archiver">
-<meta property="og:description" content="Moves old rows out of a live MySQL database into Parquet or JSONL files on S3, in verified chunks.">
+<meta property="og:title" content="tp-archiver: archive old MySQL rows to S3, verified">
+<meta property="og:description" content="Moves old rows from a live MySQL database to Parquet or JSONL files on S3. By default, rows are deleted only after the copy is verified.">
+<meta property="og:image" content="https://tupora.dev/assets/og/tp-archiver.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="tp-archiver. Archive old MySQL rows to S3. By default, rows are deleted only after the copy is verified.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="../assets/tp-archiver-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../design-system/color/colors.css?v=4">
-<link rel="stylesheet" href="../design-system/identity/typography.css?v=4">
-<link rel="stylesheet" href="../design-system/motion/motion.css?v=4">
-<link rel="stylesheet" href="../design-system/website/components.css?v=4">
+<link rel="stylesheet" href="../design-system/color/colors.css?v=5">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=5">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=5">
+<link rel="stylesheet" href="../design-system/website/components.css?v=5">
 <style>
   /* The label beside the return track of the route */
   .return-label { position: absolute; top: .875rem; left: calc(var(--unit) * .33 - 25px); font-size: 1rem; font-weight: var(--weight-bold); line-height: 1.5; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); }
   .return-arrow { position: absolute; top: 7.375rem; left: 0; width: var(--unit); height: var(--unit); }
-  /* A screen of the terminal dashboard, in the colors that the tool sets. It is 83 characters wide. */
-  .screen { --main: 50rem; --aside: 21rem; margin: var(--space-5) 0 0; }
+  /* The dashboard is 83 characters wide */
+  .screen { --main: 50rem; --aside: 21rem; }
   @media (width < 76.5em) { .screen { --aside: 38.75rem; } } /* the caption is below the screen */
-  .screen pre { outline-offset: -6px; print-color-adjust: exact; } /* the white focus outline stays on the navy */
   @media (43.75em < width < 55em) { .screen pre { font-size: .8125rem; } } /* so all its columns fit on a tablet */
-  .screen h4 + p { margin-top: var(--space-1); }
-  .screen .faint { color: var(--navy-300); }
-  .screen .running { color: var(--info); }
-  .screen .completed { color: var(--success); }
-  .screen .failed { color: var(--danger); }
 </style>
-<script src="../site.js?v=4" defer></script>
-<script src="../design-system/motion/motion.js?v=4" defer></script>
+<script src="../site.js?v=5" defer></script>
+<script src="../design-system/motion/motion.js?v=5" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://tupora.dev/tp-archiver/#software",
+   "name": "tp-archiver",
+   "description": "Moves old rows from a live MySQL database to Parquet or JSONL files on S3, in verified chunks. Runs as a Kubernetes CronJob, in Argo, in CI or from cron.",
+   "url": "https://tupora.dev/tp-archiver/",
+   "image": "https://tupora.dev/assets/og/tp-archiver.png",
+   "codeRepository": "https://github.com/tupora/tp-archiver",
+   "creativeWorkStatus": "Early stage",
+   "license": "https://github.com/tupora/tp-archiver/blob/main/LICENSE.md",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://tupora.dev/#organization",
+    "name": "Tupora",
+    "url": "https://tupora.dev/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tupora",
+     "item": "https://tupora.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "tp-archiver",
+     "item": "https://tupora.dev/tp-archiver/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="on-navy line-archiver">
 <a class="skip" href="#main">Skip to content</a>

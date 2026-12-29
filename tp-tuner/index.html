@@ -3,23 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tp-tuner: evidence-based PostgreSQL tuning | Tupora</title>
-<meta name="description" content="Analyzes PostgreSQL statistics, live or from Prometheus, and recommends settings with the evidence, confidence and risk behind each one. Read-only.">
+<title>tp-tuner: evidence-based PostgreSQL tuning tool | Tupora</title>
+<meta name="description" content="A read-only command-line tool that analyzes PostgreSQL statistics and recommends settings, with the evidence, confidence and risk behind each one.">
 <link rel="canonical" href="https://tupora.dev/tp-tuner/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Tupora">
 <meta property="og:url" content="https://tupora.dev/tp-tuner/">
-<meta property="og:title" content="tp-tuner">
-<meta property="og:description" content="Analyzes PostgreSQL statistics and recommends settings with the evidence, confidence and risk behind each one.">
+<meta property="og:title" content="tp-tuner: evidence-based PostgreSQL tuning tool">
+<meta property="og:description" content="Analyzes PostgreSQL statistics and recommends settings, with the evidence, confidence and risk behind each one. Read-only.">
+<meta property="og:image" content="https://tupora.dev/assets/og/tp-tuner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="tp-tuner. PostgreSQL settings, recommended with the evidence, confidence and risk behind each one.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="../assets/tp-tuner-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../design-system/color/colors.css?v=4">
-<link rel="stylesheet" href="../design-system/identity/typography.css?v=4">
-<link rel="stylesheet" href="../design-system/motion/motion.css?v=4">
-<link rel="stylesheet" href="../design-system/website/components.css?v=4">
+<link rel="stylesheet" href="../design-system/color/colors.css?v=5">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=5">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=5">
+<link rel="stylesheet" href="../design-system/website/components.css?v=5">
 <style>
+  /* The report is 103 characters wide, so its captions are above it. */
+  .screen { --main: 100%; --aside: 38.75rem; row-gap: var(--space-4); }
+  @media (43.75em < width < 68em) { .screen pre { font-size: .8125rem; } } /* so all its columns fit from 960px */
+
   /* The value of random_page_cost, as a plate on the line. --rim is the ground around it. */
   .plate { position: absolute; border-radius: var(--radius-s); background: var(--mint); box-shadow: 0 0 0 var(--rim, 5px) var(--bg); color: var(--navy); font-family: var(--font-mono); font-weight: var(--weight-bold); text-align: center; }
   .plate[data-value]::before { content: attr(data-value); }
@@ -161,8 +172,49 @@
   @media print { .plate, .range { print-color-adjust: exact; } }
   @media (forced-colors: active) { .plate, .range, .range::before, .range::after, .stop-list .dashed { forced-color-adjust: none; } }
 </style>
-<script src="../site.js?v=4" defer></script>
-<script src="../design-system/motion/motion.js?v=4" defer></script>
+<script src="../site.js?v=5" defer></script>
+<script src="../design-system/motion/motion.js?v=5" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://tupora.dev/tp-tuner/#software",
+   "name": "tp-tuner",
+   "description": "A read-only command-line tool that analyzes PostgreSQL statistics and recommends settings, with the evidence, confidence and risk behind each one.",
+   "url": "https://tupora.dev/tp-tuner/",
+   "image": "https://tupora.dev/assets/og/tp-tuner.png",
+   "codeRepository": "https://github.com/tupora/tp-tuner",
+   "creativeWorkStatus": "Early stage",
+   "license": "https://github.com/tupora/tp-tuner/blob/main/LICENSE",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://tupora.dev/#organization",
+    "name": "Tupora",
+    "url": "https://tupora.dev/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tupora",
+     "item": "https://tupora.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "tp-tuner",
+     "item": "https://tupora.dev/tp-tuner/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="on-navy line-tuner">
 <a class="skip" href="#main">Skip to content</a>
@@ -508,7 +560,7 @@
     <div class="command cols">
       <pre class="output"><code class="item"><span>evidence: pg_stat_checkpointer.<wbr>num_requested <span class="nowrap">= 40</span></span><i class="leader" aria-hidden="true"></i></code><code class="since">(since server start 72h0m0s ago)</code><code class="item"><span>evidence: pg_stat_checkpointer.<wbr>num_timed <span class="nowrap">= 60</span></span></code><code class="since">(since server start 72h0m0s ago)</code><code class="item"><span>evidence: pg_stat_wal.wal_bytes <span class="nowrap">= 21474836480</span></span></code><code class="since">(since server start 72h0m0s ago)</code></pre>
       <div class="aside">
-        <p>Each statistic, its value and the period it covers, so your team can verify the reasoning.</p>
+        <p>Each statistic, its value and the period it covers, so your team can verify the reasoning. <a href="#output">See the report of a real run</a>.</p>
         <p>Every recommendation also states its confidence, its risk and whether it requires a restart.</p>
       </div>
     </div>
@@ -590,6 +642,57 @@
     <div class="command cols">
       <pre class="output"><code><span>--format json</span><i class="leader" aria-hidden="true"></i></code><code>--format md</code></pre>
       <p class="aside">Add either one to pass the report to other tools or a pull request.</p>
+    </div>
+    <div class="ruled" id="output">
+      <h3>What the report looks like</h3>
+      <!-- Both screens are copied from one real run of the command above. Capture them again when internal/report or the rules change. -->
+      <figure class="screen cols">
+        <figcaption class="aside">
+          <h4>The recommendations</h4>
+          <p>One line for each setting to change. This test server had been running for three minutes, so the report warns about it and every confidence is low.</p>
+          <p class="hide">The report names the target, prod, on PostgreSQL 16.16, and warns that a server uptime of 2 minutes 57 seconds, under 24 hours, lowers the confidence to low. It recommends ten changes. autovacuum_analyze_scale_factor from 0.1 to 0.05. autovacuum_vacuum_cost_limit from 200 to 400, risk caution. autovacuum_vacuum_scale_factor from 0.2 to 0.1. effective_cache_size from 4096 to 6144 MB. maintenance_work_mem from 64 to 128 MB. shared_buffers from 128 to 256 MB, risk caution, requires a restart. work_mem from 4096 to 8192 kB, risk caution. max_parallel_workers from 8 to 4. effective_io_concurrency from 1 to 2. random_page_cost from 4 to 2. The other risks are safe, no other change requires a restart, and each one can be applied with ALTER SYSTEM.</p>
+        </figcaption>
+        <pre class="output on-navy" data-name="Report of tp-tuner, the recommendations"><code aria-hidden="true">Target: prod (postgres 16.16)
+Generated: 2026-12-29T12:41:24Z
+
+Warnings:
+  - server uptime is 2m57s, under 24h: confidence lowered to low
+
+KNOB                             CURRENT  RECOMMENDED  UNIT  CONFIDENCE  RISK     RESTART  APPLY
+autovacuum_analyze_scale_factor  0.1      0.05         -     low         safe     no       alter-system
+autovacuum_vacuum_cost_limit     200      400          -     low         caution  no       alter-system
+autovacuum_vacuum_scale_factor   0.2      0.1          -     low         safe     no       alter-system
+effective_cache_size             4096     6144         MB    low         safe     no       alter-system
+maintenance_work_mem             64       128          MB    low         safe     no       alter-system
+shared_buffers                   128      256          MB    low         caution  yes      alter-system
+work_mem                         4096     8192         kB    low         caution  no       alter-system
+max_parallel_workers             8        4            -     low         safe     no       alter-system
+effective_io_concurrency         1        2            -     low         safe     no       alter-system
+random_page_cost                 4        2            -     low         safe     no       alter-system</code></pre>
+      </figure>
+      <figure class="screen cols">
+        <figcaption class="aside">
+          <h4>The details</h4>
+          <p>Below the table, each setting has its reason, its evidence and any limit that held it back. These are the last five of the ten.</p>
+        </figcaption>
+        <pre class="output on-navy" data-name="Report of tp-tuner, the details"><code>shared_buffers: shared_buffers should be about 25% of RAM; the buffer cache hit ratio is below 99%
+  evidence: host.ram_mb = 8192 (current)
+  evidence: cache_hit_ratio = 0.8122 (since statistics reset 3m0s ago)
+  note: capped to 2x per run; the target is 2048, run again after applying
+work_mem: queries spill sorts or hashes to temporary files
+  evidence: pg_stat_database.temp_files = 10 (since statistics reset 3m0s ago)
+  evidence: pg_stat_database.temp_bytes = 906412032 (since statistics reset 3m0s ago)
+  note: capped to 2x per run; the target is 20971, run again after applying
+max_parallel_workers: parallel query workers should match the CPU count (profile: oltp)
+  evidence: host.cpus = 4 (current)
+effective_io_concurrency: effective_io_concurrency should match the parallel reads ssd storage can serve
+  evidence: host.storage = ssd (current)
+  note: capped to 2x per run; the target is 200, run again after applying
+random_page_cost: random_page_cost should match the cost of random reads on ssd storage
+  evidence: host.storage = ssd (current)
+  note: capped to 2x per run; the target is 1.1, run again after applying</code></pre>
+      </figure>
+      <p class="note">Output of one real run on a local PostgreSQL 16 test server, with sample data and a generated load. The RAM, CPU count and storage type are the values given in the command.</p>
     </div>
   </div>
 </section>

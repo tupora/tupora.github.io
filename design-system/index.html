@@ -4,21 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design system | Tupora</title>
-<meta name="description" content="The Tupora design system: color, logo, icons, typography, motion and website components.">
+<meta name="description" content="The Tupora design system: color, logo, icons, typography, motion and website components, with the files and rules for using them.">
 <link rel="canonical" href="https://tupora.dev/design-system/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Tupora">
 <meta property="og:url" content="https://tupora.dev/design-system/">
 <meta property="og:title" content="Tupora design system">
 <meta property="og:description" content="Color, logo, icons, typography, motion and website components.">
+<meta property="og:image" content="https://tupora.dev/assets/og/design-system.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tupora design system. The colors, type, icons, motion and components behind the Tupora website.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="color/colors.css?v=4">
-<link rel="stylesheet" href="identity/typography.css?v=4">
-<link rel="stylesheet" href="motion/motion.css?v=4">
-<link rel="stylesheet" href="website/components.css?v=4">
+<link rel="stylesheet" href="color/colors.css?v=5">
+<link rel="stylesheet" href="identity/typography.css?v=5">
+<link rel="stylesheet" href="motion/motion.css?v=5">
+<link rel="stylesheet" href="website/components.css?v=5">
 <style>
   /* The route starts closer to the opener than on a product page, where a drawing is between them. */
   .route { padding-top: clamp(36px, 3.6vw, 52px); }
@@ -31,7 +38,31 @@
   #use .code { margin-top: var(--space-4); }
   @media (width <= 43.75em) { .code > pre { padding-top: var(--space-12); } } /* below the Copy button */
 </style>
-<script src="../site.js?v=4" defer></script>
+<script src="../site.js?v=5" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tupora",
+     "item": "https://tupora.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Design system",
+     "item": "https://tupora.dev/design-system/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="on-navy line-archiver">
 <a class="skip" href="#main">Skip to content</a>
@@ -125,12 +156,12 @@
   <pre data-name="Stylesheets and scripts for the head"><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
 &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&amp;family=Overpass+Mono:wght@400;600;700&amp;display=swap"&gt;
-&lt;link rel="stylesheet" href="../design-system/color/colors.css?v=4"&gt;
-&lt;link rel="stylesheet" href="../design-system/identity/typography.css?v=4"&gt;
-&lt;link rel="stylesheet" href="../design-system/motion/motion.css?v=4"&gt;
-&lt;link rel="stylesheet" href="../design-system/website/components.css?v=4"&gt;
-&lt;script src="../site.js?v=4" defer&gt;&lt;/script&gt;
-&lt;script src="../design-system/motion/motion.js?v=4" defer&gt;&lt;/script&gt;</code></pre>
+&lt;link rel="stylesheet" href="../design-system/color/colors.css?v=5"&gt;
+&lt;link rel="stylesheet" href="../design-system/identity/typography.css?v=5"&gt;
+&lt;link rel="stylesheet" href="../design-system/motion/motion.css?v=5"&gt;
+&lt;link rel="stylesheet" href="../design-system/website/components.css?v=5"&gt;
+&lt;script src="../site.js?v=5" defer&gt;&lt;/script&gt;
+&lt;script src="../design-system/motion/motion.js?v=5" defer&gt;&lt;/script&gt;</code></pre>
   <ul class="facts ruled" role="list">
     <li><b>On every page</b><code>site.js</code> adds the Copy buttons and lets the keyboard reach code and tables that scroll.</li>
     <li><b>Only with an animated drawing</b><code>motion.js</code> plays it. Leave the line out on any other page.</li>

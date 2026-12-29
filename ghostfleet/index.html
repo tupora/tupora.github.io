@@ -3,22 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GhostFleet: schema changes across many databases | Tupora</title>
-<meta name="description" content="A distributed schema lifecycle manager for versioned, auditable database changes with explicit rollback plans. Pre-alpha: MySQL first, with native DDL and gh-ost.">
+<title>GhostFleet: MySQL schema changes across many databases | Tupora</title>
+<meta name="description" content="In development: versioned, auditable schema changes across many MySQL databases, with staged rollouts and explicit rollback plans. Pre-alpha, not for production.">
 <link rel="canonical" href="https://tupora.dev/ghostfleet/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Tupora">
 <meta property="og:url" content="https://tupora.dev/ghostfleet/">
-<meta property="og:title" content="GhostFleet">
-<meta property="og:description" content="A distributed schema lifecycle manager for versioned, auditable database changes with explicit rollback plans. Pre-alpha.">
+<meta property="og:title" content="GhostFleet: MySQL schema changes across many databases">
+<meta property="og:description" content="In development: versioned, auditable schema changes with staged rollouts and explicit rollback plans. Pre-alpha, not for production use.">
+<meta property="og:image" content="https://tupora.dev/assets/og/ghostfleet.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GhostFleet. Schema changes across many MySQL databases. Pre-alpha: not for production use.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111827">
 <link rel="icon" href="../assets/ghostfleet-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../design-system/color/colors.css?v=4">
-<link rel="stylesheet" href="../design-system/identity/typography.css?v=4">
-<link rel="stylesheet" href="../design-system/motion/motion.css?v=4">
-<link rel="stylesheet" href="../design-system/website/components.css?v=4">
+<link rel="stylesheet" href="../design-system/color/colors.css?v=5">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=5">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=5">
+<link rel="stylesheet" href="../design-system/website/components.css?v=5">
 <style>
   /* Column widths. The notes on this page are wider than on the other pages. */
   .command, .band-head, #fail-safe { --aside-wide: 35rem; }
@@ -172,8 +179,48 @@
   }
   @media (forced-colors: active) { .branch::before, .branch::after, .capsule, .roadmap::before, .phase.current::before { forced-color-adjust: none; } }
 </style>
-<script src="../site.js?v=4" defer></script>
-<script src="../design-system/motion/motion.js?v=4" defer></script>
+<script src="../site.js?v=5" defer></script>
+<script src="../design-system/motion/motion.js?v=5" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://tupora.dev/ghostfleet/#software",
+   "name": "GhostFleet",
+   "description": "In development: versioned, auditable schema changes across many MySQL databases, with staged rollouts and explicit rollback plans. Pre-alpha, not for production.",
+   "url": "https://tupora.dev/ghostfleet/",
+   "image": "https://tupora.dev/assets/og/ghostfleet.png",
+   "codeRepository": "https://github.com/tupora/ghostfleet",
+   "creativeWorkStatus": "Pre-alpha",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://tupora.dev/#organization",
+    "name": "Tupora",
+    "url": "https://tupora.dev/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tupora",
+     "item": "https://tupora.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "GhostFleet",
+     "item": "https://tupora.dev/ghostfleet/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="on-ghost line-ghostfleet">
 <a class="skip" href="#main">Skip to content</a>
