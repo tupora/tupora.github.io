@@ -1,9 +1,8 @@
 /* Tupora colors. Load before component styles.
-   Scales: 50 to 900 are even steps of OKLCH lightness; 950 is a shorter extra step for dark pages.
+   Scales: in navy, neutral and mint, 50 to 900 are even steps of OKLCH lightness, and 950 is a shorter extra step
+   for dark pages. Amber, coral and blue have four steps each.
    Components use the roles, not the scale steps. colors.json holds the same values. */
 :root {
-  color-scheme: light dark;
-
   /* Scales */
   --white: #ffffff;
 
@@ -62,6 +61,12 @@
   --navy: var(--navy-900);
   --mint: var(--mint-200);
   --ghost: var(--neutral-900);
+}
+
+/* The roles of a page. .light brings them back for a white section on a page whose
+   ground is a brand surface. The section is then dark in dark mode, like any other page. */
+:root, .light {
+  color-scheme: light dark;
 
   /* Page */
   --bg: light-dark(var(--white), var(--navy-950));
@@ -69,15 +74,10 @@
   --ink: light-dark(var(--navy-900), var(--navy-50));
   --soft: light-dark(var(--neutral-600), var(--navy-200));
   --line: light-dark(var(--navy-100), var(--navy-700));
-  --pill: light-dark(var(--navy-100), var(--navy-700));
+  --edge: var(--navy-400); /* the border of a control */
+  --quiet: light-dark(var(--neutral-600), var(--navy-100));
   --link: light-dark(var(--navy-900), var(--navy-50));
   --focus: light-dark(var(--blue-600), var(--mint-200));
-
-  /* Diagrams. --edge is also the border for controls. */
-  --node: light-dark(var(--navy-50), var(--navy-800));
-  --chip: light-dark(var(--navy-100), var(--navy-700));
-  --edge: var(--navy-400);
-  --quiet: light-dark(var(--neutral-600), var(--navy-100));
 
   /* Status: text, icon and border, then background */
   --success: light-dark(var(--mint-700), var(--mint-200));
@@ -96,6 +96,7 @@
   --chart-4: light-dark(#6b1346, #cb4b80);
   --chart-5: light-dark(#8450d9, #c896ff);
 }
+.light { background-color: var(--bg); color: var(--ink); }
 
 /* Brand surfaces keep one look in both modes. Put the class on the surface,
    and every role inside it resolves to a value that works there. */
@@ -109,6 +110,8 @@
   background-color: var(--bg);
   color: var(--ink);
 }
+/* In dark mode the usual tint is the navy of the page itself, so a white section takes the next step. */
+.on-navy .light { --tint: light-dark(var(--navy-50), var(--navy-800)); }
 .on-ghost {
   color-scheme: dark;
   --bg: var(--neutral-900);
@@ -118,11 +121,30 @@
   --focus: var(--white);
   --soft: var(--neutral-200);
   --line: var(--neutral-700);
-  --pill: var(--neutral-700);
-  --node: var(--neutral-800);
-  --chip: var(--neutral-700);
   --edge: var(--neutral-400);
   --quiet: var(--neutral-100);
+  background-color: var(--bg);
+  color: var(--ink);
+}
+/* A white section inside a GhostFleet page uses the grays instead of the navies. */
+.on-ghost .light {
+  --bg: light-dark(var(--white), var(--neutral-950));
+  --tint: light-dark(var(--navy-50), var(--neutral-800));
+  --ink: light-dark(var(--neutral-900), var(--neutral-50));
+  --link: var(--ink);
+  --soft: light-dark(var(--neutral-600), var(--neutral-200));
+  --line: light-dark(var(--navy-100), var(--neutral-700));
+  background-color: var(--bg);
+  color: var(--ink);
+}
+/* White that stays white, for a band or a plate in tp-archiver's color. */
+.on-white {
+  color-scheme: light;
+  --bg: var(--white);
+  --ink: var(--navy-900);
+  --link: var(--navy-900);
+  --focus: var(--navy-900);
+  --edge: var(--navy-900);
   background-color: var(--bg);
   color: var(--ink);
 }
@@ -134,6 +156,9 @@
   --line: var(--mint-400);
   --edge: var(--navy-900);
   --focus: var(--navy-900);
+  --ink: var(--navy-900);
+  --link: var(--navy-900);
+  --quiet: var(--navy-900);
   background-color: var(--bg);
   color: var(--ink);
 }

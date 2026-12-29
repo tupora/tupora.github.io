@@ -14,234 +14,660 @@
 <link rel="icon" href="../assets/ghostfleet-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../design-system/color/colors.css?v=3">
-<link rel="stylesheet" href="../design-system/identity/typography.css?v=3">
-<link rel="stylesheet" href="../design-system/motion/motion.css?v=3">
-<link rel="stylesheet" href="../design-system/website/components.css?v=3">
-<script src="../site.js?v=3" defer></script>
-<script src="../design-system/motion/motion.js?v=3" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../design-system/color/colors.css?v=4">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=4">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=4">
+<link rel="stylesheet" href="../design-system/website/components.css?v=4">
+<style>
+  /* Column widths. The notes on this page are wider than on the other pages. */
+  .command, .band-head, #fail-safe { --aside-wide: 35rem; }
+  .status { max-width: 36em; }
+  #fail-safe p { max-width: 30em; }
+  /* The second name starts its own line before it breaks, so a narrow table gives the room to the sentences.
+     Its target grows only downward, so it does not cover the name above it. */
+  :is(#compare th, .table-cards h3) a + a { margin-block: 0 -18px; padding-block: 0 18px; white-space: normal; }
+  span.nowrap { white-space: nowrap; } /* gh-ost stays whole at every width */
+  @media (width < 79em) { .route-head.cols { --aside: 21.875rem; } }
+  @media (width < 60em) { .route-head.cols { --aside: 38.75rem; } }
+
+  /* Wired drawing: the change is an outlined square and never filled, because none of this works yet.
+     .trace is its mark on a stop that it has reached. */
+  .change rect:first-child { fill: var(--bg); }
+  .change rect:last-child, .trace { stroke: var(--track); }
+  .scene > h2 { text-wrap: wrap; } /* only its second sentence is balanced */
+  .scene > h2 b { color: var(--ink); font-weight: inherit; }
+  .scene > h2 span { display: inline-block; text-wrap: balance; }
+  .scene > .narrow:last-child { margin-top: 22px; color: var(--quiet); font-size: var(--text-ui); }
+  .stages .fault { display: block; }
+  .stop-list li > .fault { margin-top: .5625rem; }
+
+  /* The phases, left of the route */
+  .plan > path { stroke: var(--unlit); }
+  .plan .stop.hollow { stroke-width: 4; }
+  .figure h3 { position: absolute; top: 2px; font-size: 22px; line-height: 30px; white-space: nowrap; }
+  .figure > p { position: absolute; left: 44px; margin: 0; color: var(--quiet); font-size: 17px; line-height: 24px; white-space: nowrap; }
+  .phase-list { font-size: 20px; font-weight: var(--weight-bold); line-height: 28px; white-space: nowrap; }
+  .phase-list li { position: absolute; left: 44px; }
+  .phase-list .unwired { color: var(--quiet); font-weight: var(--weight-semibold); }
+  .phase-list small { display: block; color: var(--quiet); font-size: 17px; font-weight: var(--weight-regular); line-height: 24px; }
+  .number { color: var(--track); }
+  .phase-list .number { display: inline-block; width: 24px; margin-right: -.25em; } /* less the space after it */
+  .figure .stages .db { color: var(--ink); font-size: 20px; font-weight: var(--weight-heading); line-height: 28px; }
+
+  /* The same drawing as a list: the phase of each stop, and the split at the end */
+  .stop-list { --track-left: 2.1875rem; --text-x: 4.75rem; --size: 5.25rem; }
+  .stop-list > li { padding-bottom: 1.25rem; }
+  .stop-list svg .track { stroke-width: 10; }
+  .stop-list > li > .track { top: 1.6875rem; bottom: -.3125rem; }
+  .stop-list li > .phase { position: relative; margin-top: 3px; padding-left: .625rem; font-size: var(--text-ui); font-weight: var(--weight-regular); line-height: 1.75rem; }
+  .phase .line { display: block; }
+  .phase .bracket { left: -.1875rem; top: .75rem; width: .5rem; }
+  .stop-list li > .phase.current { display: flex; align-items: center; gap: 9px; padding-left: 0; }
+  .phase.current::before { content: ""; flex: none; width: 18px; height: 18px; margin: -4px 0 0 -8px; border-radius: 50%; background: var(--track); }
+  .stop-list > li:last-child { padding-bottom: 6.0625rem; }
+  .stop-list > li > .split-end { top: auto; bottom: 0; width: 18.75rem; }
+  .stop-list > li:last-child > svg.packet { height: calc(100% - 2.1144rem); }
+  .stop-list .db { position: absolute; bottom: 4px; white-space: nowrap; font-weight: var(--weight-heading); line-height: 1.625rem; }
+  /* A phone with very large text has no room for the split: the names of the databases follow as words. */
+  @media (width < 19em) {
+    .stop-list > li:last-child { padding-bottom: 0; }
+    .stop-list > li:last-child > :is(.track, .split-end, .packet) { display: none; }
+    .stop-list .db { position: static; margin-right: .5em; }
+    .stop-list { --text-x: 3.5rem; }
+    .stop-list .stop-line button { font-size: 1.1875rem; }
+    /* Canary: the red words come before the phase, so they stay beside the red stop. They reach its bar, so the bar goes. */
+    .stop-list > li:has(> .fault) { display: flex; flex-direction: column; }
+    .stop-list .phase:has(~ .fault) { order: 1; }
+    .stop-list li > .fault { font-size: 1rem; }
+    .stop-list .signal ~ .bar { display: none; }
+  }
+
+  /* Replay scrolls up to the first stop. Where the window has room, the words that say this is planned stay in view. */
+  @media (width >= 62.5em) and (height >= 46.125em) { .stages li:first-child { scroll-margin-top: 74px; } }
+  @media (width >= 62.5em) and (height >= 49.375em) { .stages li:first-child { scroll-margin-top: 128px; } }
+  @media (width < 62.5em) and (height >= 44.375em) { .stages li:first-child { scroll-margin-top: 60px; } }
+  @media (width <= 43.75em) and (height >= 48.125em) { .stages li:first-child { scroll-margin-top: 120px; } }
+
+  /* The route. A rail starts below one hollow stop and ends above the next, so it holds whole dashes. */
+  @media (width <= 43.75em) { .route { --text-x: calc(var(--unit) * 2.9); } }
+  .rail.between { top: calc(var(--unit) * 1.09 + var(--drop)); bottom: calc(var(--unit) * -.31 - var(--drop)); }
+  .station { width: calc(var(--text-x) - var(--unit) * .1); } /* the proportions of its viewBox */
+  .stop-body > .setting { padding-top: 2px; }
+  :is(.setting, .roadmap) .leader { margin-top: calc(1lh / 2 - 3px); } /* level with the end of the wire, or with the stop */
+  :where(.stop-body) .setting { font-size: var(--text-body); }
+  .gate .setting { font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
+  .cols.even { position: relative; }
+  .even > .rail { left: calc(var(--line-x) - var(--unit) * .17 - var(--text-x)); top: calc(var(--unit) * .41 - 3.875rem); bottom: calc(var(--unit) * -.28 - 3.9375rem - var(--drop)); }
+  @media (width >= 60em) { .cols > .panel:only-child { max-width: calc(100% - var(--aside) - var(--space-6)); } }
+
+  /* A line of text that a branch of the route leads to. --from is where the branch leaves the track.
+     Both parts are level with the middle of the first line. */
+  .branch { position: relative; margin-top: 10px; font-weight: var(--weight-bold); line-height: 1.875rem; }
+  .branch + .branch { margin-top: 14px; }
+  .branch::before, .branch.fault::after { content: ""; position: absolute; background: var(--c, var(--track)); }
+  .branch::before { left: calc(var(--from) - var(--text-x)); right: calc(100% + var(--unit) * .15); top: .6875rem; height: 3px; }
+  .drift { --from: calc(var(--unit) * 1.77); }
+  .drift::before { right: calc(100% + var(--unit) * .45); top: calc(.8125rem - var(--unit) * .1); height: calc(var(--unit) * .2); background: linear-gradient(90deg, var(--c) 62%, transparent 62%) 0 0 / calc(var(--unit) * .3) 100% round; }
+  .branch.drift::after { left: calc(var(--unit) * -.45); top: calc(.8125rem - var(--unit) * .25); width: calc(var(--unit) * .2); height: calc(var(--unit) * .5); }
+
+  /* Take over: worker A and worker B are two stops in one capsule. The line of A ends, and the line of B crosses to its place. */
+  .takeover { padding-bottom: 0; }
+  .capsule { position: absolute; left: 0; top: calc(var(--unit) * .29 + var(--drop)); width: calc(var(--unit) * 2.02); height: calc(var(--unit) * .82); border: 3px dashed var(--ink); border-radius: calc(var(--unit) * .41); background: var(--bg); }
+  .capsule::before, .capsule::after { content: ""; position: absolute; left: calc(var(--unit) * .19 - 3px); top: calc(var(--unit) * .18 - 3px); width: calc(var(--unit) * .46); height: calc(var(--unit) * .46); border: calc(var(--unit) * .11) solid var(--track); border-radius: 50%; }
+  .capsule::after { left: calc(var(--unit) * 1.37 - 3px); }
+  .rail.worker-a { top: calc(var(--unit) * 1.12 + var(--drop)); bottom: calc(var(--unit) * .13 + 3.8125rem); }
+  .rail.worker-b { left: calc(var(--unit) * .25); top: calc(var(--unit) * 1.12 + var(--drop)); bottom: 0; }
+  .lost { --from: calc(var(--unit) * 2.05); }
+  .branch.lost::after { left: calc(var(--unit) * 1.15 - var(--text-x)); top: calc(.8125rem - var(--unit) * .13); width: calc(var(--unit) * .9); height: calc(var(--unit) * .26); }
+  .next { --from: calc(var(--unit) * .59); }
+  .crossing { position: relative; height: calc(var(--unit) * 1.235); margin-left: calc(var(--text-x) * -1); }
+  .crossing svg, .fan svg { position: absolute; left: 0; top: 0; fill: none; stroke-linejoin: round; }
+  .crossing svg { width: calc(var(--unit) * 2.2); height: calc(var(--unit) * 1.6); }
+  .crossing .track, .fan .track { stroke-width: 34; }
+
+  /* Roll out: the line splits to the other databases. */
+  .roll-out { padding-bottom: clamp(20px, 2vw, 26px); }
+  .roll-out .rail { top: calc(var(--unit) * 1.09 + var(--drop)); bottom: 0; }
+  .roll-out .even { margin-top: 14px; }
+  .fan { position: relative; height: calc(var(--unit) * 2.55); font-size: var(--text-end); font-weight: var(--weight-heading); line-height: 1.875rem; }
+  .fan svg { width: calc(var(--unit) * 8.8); height: 100%; }
+  .fan .stop.hollow { stroke-width: 13; }
+  .fan li { position: absolute; left: calc(var(--unit) * var(--at)); top: calc(var(--unit) * 2.03 - .8125rem); white-space: nowrap; }
+
+  @media (width < 19em) { /* as in the list above */
+    .fan { height: auto; margin-left: var(--text-x); }
+    .fan svg { display: none; }
+    .fan li { position: static; }
+    .stop-name { font-size: 1.75rem; }
+  }
+
+  /* The roadmap: a dashed line with the ten phases. Its ground is the tint of the band. */
+  .roadmap { --track: var(--ink); --bg: var(--tint); position: relative; }
+  .roadmap::before { content: ""; position: absolute; left: 11px; top: 22px; bottom: 0; width: 4px; background: repeating-linear-gradient(var(--edge) 0 6px, transparent 6px 11px); }
+  .roadmap li { --main: 25rem; --aside-wide: 35rem; --pad: 6px; position: relative; gap: 0 var(--space-6); padding: var(--pad) 0 var(--pad) 3rem; line-height: var(--leading-code); }
+  .roadmap li > :is(h3, h4) { display: flex; padding-top: 2px; font-size: var(--text-h4); line-height: inherit; }
+  .roadmap li > p { padding-top: 2px; }
+  .roadmap li b { font-weight: var(--weight-heading); }
+  .roadmap .number { flex: none; width: 1.625rem; color: var(--soft); }
+  .roadmap .dot { left: 0; top: calc(var(--pad) + .875rem - 13px); }
+  .roadmap .dot.hollow { left: 2px; top: calc(var(--pad) + .875rem - 11px); width: 22px; height: 22px; box-shadow: 0 0 0 4px var(--bg); }
+  .roadmap > h3 { margin: 12px 0 4px 3rem; padding-top: 14px; border-top: var(--line-thin) solid var(--leader); color: var(--soft); font-size: var(--text-ui); font-weight: var(--weight-bold); line-height: 1.625rem; }
+  .roadmap .now { --pad: 8px; }
+  .roadmap .last { --pad: 14px; margin: 12px 0 0 3rem; padding: var(--pad) 0 0; border-top: var(--line-thin) solid var(--leader); }
+  .roadmap .last .dot { left: calc(2px - 3rem); }
+  .roadmap .last::before { content: ""; position: absolute; left: calc(6px - 3rem); top: 28px; bottom: -2px; width: 14px; background: var(--bg); } /* the line ends at this stop */
+  @media (width < 19em) {
+    .roadmap li:not(.last) { padding-left: 2rem; }
+    .roadmap > h3 { margin-left: 2rem; }
+    .roadmap .last { margin-left: 2rem; }
+    .roadmap .last .dot { left: calc(2px - 2rem); }
+    .roadmap .last::before { left: calc(6px - 2rem); }
+    .roadmap li > :is(h3, h4) { display: block; overflow-wrap: anywhere; }
+  }
+
+  @media print {
+    .number { color: var(--soft); } /* the track color is too light for text on paper */
+    .branch, .capsule, .roadmap, .phase.current { print-color-adjust: exact; }
+  }
+  @media (forced-colors: active) { .branch::before, .branch::after, .capsule, .roadmap::before, .phase.current::before { forced-color-adjust: none; } }
+</style>
+<script src="../site.js?v=4" defer></script>
+<script src="../design-system/motion/motion.js?v=4" defer></script>
 </head>
-<body>
+<body class="on-ghost line-ghostfleet">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero product ghost band">
-  <header>
-    <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Main">
-      <a href="../tp-archiver/">tp-archiver</a>
-      <a href="../tp-tuner/">tp-tuner</a>
-      <a href="./" aria-current="page">GhostFleet</a>
-      <a href="https://github.com/tupora">GitHub</a>
-    </nav>
-  </header>
-  <div class="pair">
-    <div>
-      <h1>GhostFleet</h1>
-      <p>Designed to manage schema changes across many MySQL databases. Every change will be versioned and auditable, and every plan will state how to roll back and what data could be lost.</p>
-      <p><span class="status unready">Pre-alpha</span> <strong>Not for production use.</strong> The schema and migration commands are still to be built.</p>
-      <p class="actions"><a class="button" href="#roadmap">See the roadmap</a> <a href="https://github.com/tupora/ghostfleet">View on GitHub</a></p>
-    </div>
-    <img src="../assets/ghostfleet-mark.svg?v=2" alt="" width="240" height="275">
-  </div>
-</div>
+<header class="masthead">
+  <a class="brand" href="../"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Main">
+    <a href="../tp-archiver/">tp-archiver</a>
+    <a href="../tp-tuner/">tp-tuner</a>
+    <a href="./" aria-current="page">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</header>
 
 <main id="main">
-<section class="band" id="why">
-  <h2>Why we are building GhostFleet</h2>
-  <p class="lead">Good tools already exist for changing one large MySQL table online. The harder problem is coordination: applying a change to many databases, knowing which ones have it, and stopping safely when the state is uncertain.</p>
-  <table class="stack why">
-    <thead><tr><th scope="col">Engineering problem</th><th scope="col">Planned approach</th></tr></thead>
-    <tbody>
-      <tr>
-        <td data-l="Problem"><b>No shared record.</b> When a change is run by hand on each server, one can be skipped or changed twice unless the team keeps its own record.</td>
-        <td data-l="Planned">One deployment record per database and version, and an append-only history on each database.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>Schemas drift.</b> The same statement can start from a different table definition on each server.</td>
-        <td data-l="Planned">Compare each database with its expected schema, and block the change if it has drifted or cannot be determined.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>Online DDL cannot be paused.</b> When a large table must be rebuilt, MySQL has <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-limitations.html">no mechanism to pause or throttle it</a>.</td>
-        <td data-l="Planned">Run suitable changes through gh&#8209;ost, with pause, resume, abort and a postponed cutover.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>Schema changes have no undo.</b> <code>ALTER TABLE</code> <a href="https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html">commits implicitly</a>, so <code>ROLLBACK</code> cannot reverse it.</td>
-        <td data-l="Planned">Prepare the rollback plan before execution and label its data risk. A rollback cannot restore dropped data; that still requires a backup.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>One mistake reaches every server.</b> A bad change applied in a single pass affects the whole fleet.</td>
-        <td data-l="Planned">Start with one canary database, continue in limited batches, and halt if the canary is unhealthy.</td>
-      </tr>
-    </tbody>
-  </table>
+<section class="opener cols">
+  <div>
+    <div class="tool-name" style="--mark:clamp(48px,5.9vw,84px)">
+      <svg viewBox="60 44 220 252" width="84" height="96" aria-hidden="true"><path fill="#54e0c0" d="M64 144A96 96 0 0 1 160 48H180A96 96 0 0 1 276 144V214H64ZM148 114V168H176V114ZM210 114V168H238V114ZM64 232H124V262A30 30 0 0 1 94 292H64ZM140 232H200V262A30 30 0 0 1 170 292H140ZM216 232H276V262A30 30 0 0 1 246 292H216Z"/></svg>
+      <h1>GhostFleet</h1>
+    </div>
+    <p class="status"><b>Pre-alpha. Not for production use.</b> The schema and migration commands are still to be built. For production changes today, <a href="#compare">choose an established tool</a>.</p>
+  </div>
+  <div class="aside">
+    <p>Designed to manage schema changes across many MySQL databases. Every change will be versioned and auditable, and every plan will state how to roll back and what data could be lost.</p>
+    <p class="actions"><a class="button" href="#roadmap">See the roadmap</a> <a href="https://github.com/tupora/ghostfleet">View on GitHub</a></p>
+  </div>
 </section>
 
-<section class="band arch ink" id="how" data-scene="How it works">
-  <h2>How GhostFleet will work</h2>
-  <p class="lead">This is the planned design, not a working feature. You declare the target schema, GhostFleet plans the change, and workers carry it out on each database.</p>
-  <div class="arch-body">
-    <div>
-      <svg viewBox="0 0 560 512" role="img" aria-label="Planned architecture: the API passes a request to the controller, which keeps its state in PostgreSQL and works with two workers. Worker A changes the canary database. When worker A loses its lease, worker B takes over and changes the other three databases.">
-        <path class="edge" data-on="1" d="M137 29h36m-8-8 8 8-8 8"/>
-        <path class="edge" data-on="2" d="M359 29h36m-8-8 8 8-8 8m-20 0-8-8 8-8"/>
-        <path class="edge" data-on="3" d="M210 63v76m-8-8 8 8 8-8"/>
-        <path class="edge" data-on="5" d="M335 63v76m-8-8 8 8 8-8"/>
-        <path class="edge" d="M63 272h434M141 237v35M419 237v35M63 272v38m-8-8 8 8 8-8M208 272v38m-8-8 8 8 8-8M353 272v38m-8-8 8 8 8-8M497 272v38m-8-8 8 8 8-8"/>
+<!-- The roadmap phases, wired to the route that they will build, in three arrangements: 1200px wide from 1264, 932px wide
+     from 1000, and a list below that. Bends of the thick track fall in the middle of a dash. Phases 5 and 6 sit level with
+     or just below the stops they feed, which leaves one crossing: phase 6 to Canary over phase 5 to Take over.
+     No packet runs along a wire: a wire says which phase will build a stop, and the change does not come from a phase.
+     The wires of phases 5 and 6 feed two stops each. They have no data-on, so the .late copy lights one branch alone.
+     Worker A loses its lease, worker B takes the next one, and only then is the late attempt of worker A stopped. The mark
+     of worker A is a packet that stays in its place, because A holds the change only for a moment. The stopped attempt
+     then rests against the buffer until the step ends. -->
+<section class="scene" data-scene="Planned design, route of one change" data-play="once" data-rest="drawing">
+  <h2><b>The roadmap phases that will build each stop on the route.</b> <span>Solid is the current phase. Hollow means planned: it does not work yet.</span></h2>
+  <svg class="hide" aria-hidden="true">
+    <g id="change" class="change" stroke-width="4"><rect x="-14" y="-14" width="28" height="28" rx="6"/><rect x="-9" y="-9" width="18" height="18" rx="3"/></g>
+    <g id="change-small" class="change" stroke-width="3.5"><rect x="-12" y="-12" width="24" height="24" rx="5.5"/><rect x="-7" y="-7" width="14" height="14" rx="2.5"/></g>
+    <g id="change-tiny" class="change" stroke-width="3"><rect x="-9.5" y="-9.5" width="19" height="19" rx="4.5"/><rect x="-5.5" y="-5.5" width="11" height="11" rx="2"/></g>
+  </svg>
 
-        <rect class="node" data-on="1" x="1" y="1" width="130" height="56" rx="16"/>
-        <text class="mid" x="66" y="36">API</text>
-        <rect class="node" data-on="1 2 3 5" x="181" y="1" width="172" height="56" rx="16"/>
-        <text class="mid" x="267" y="36">Controller</text>
-        <rect class="node" data-on="2" x="403" y="1" width="156" height="56" rx="16"/>
-        <text class="mid" x="481" y="36">PostgreSQL</text>
+  <div class="figure wide" role="group" aria-label="Phase 0 builds towards Request. Phases 2 and 3 build Plan. Phase 5 builds Claim and Take over. Phase 6 builds Canary and Roll out." style="height:728px">
+    <svg viewBox="0 0 1200 728" width="1200" height="728" aria-hidden="true">
+      <g class="plan">
+        <path stroke-width="4" stroke-dasharray="6 5" d="M14 84V702"/><path stroke-width="2" d="M44 658H264"/>
+        <g class="halo"><circle cx="14" cy="84" r="18"/><circle cx="14" cy="222" r="14"/><circle cx="14" cy="270" r="14"/><circle cx="14" cy="318" r="14"/><circle cx="14" cy="366" r="14"/><circle cx="14" cy="470" r="14"/><circle cx="14" cy="518" r="14"/><circle cx="14" cy="566" r="14"/><circle cx="14" cy="614" r="14"/><circle cx="14" cy="702" r="14"/></g>
+        <circle class="stop" cx="14" cy="84" r="13"/>
+        <g class="stop hollow"><circle cx="14" cy="222" r="7"/><circle cx="14" cy="270" r="7"/><circle cx="14" cy="318" r="7"/><circle cx="14" cy="366" r="7"/><circle cx="14" cy="470" r="7"/><circle cx="14" cy="518" r="7"/><circle cx="14" cy="566" r="7"/><circle cx="14" cy="614" r="7"/><circle cx="14" cy="702" r="7"/></g>
+      </g>
+      <path class="track" d="M824 104.19V115.81M824 123.19V134.81M824 142.19V153.81M824 194.19V205.81M824 213.19V224.81M824 232.19V243.81M824 283.68V293.66M824 300.01V309.99M824 316.34V326.32M824 433V444M824 495.5V506.5M824 603.81V614.19M824 620.81V631.19M824 637.81V648.19M824 654.81V665.19M824 671.81V682.19"/>
+      <path class="track unlit" stroke-dasharray="0 26 11 7 11 7 11 7 11 7 11 99" d="M785.8 470V519.5L824 557.7V563.2"/><path class="track show" data-on="5 6" data-wait="1500" stroke-dasharray="0 26 11 7 11 7 11 7 11 7 11 99" d="M785.8 470V519.5L824 557.7V563.2"/>
+      <path class="track" stroke-dasharray="0 24 11 7 11 7 11 7 11 7 11 7 11 7 11 99" d="M824 584L942 702"/><path class="track" stroke-dasharray="5.5 7 11 7 11 7 11 7 11 7 11 7 11 7 11 7 11 7 11 7 11 7 11 99" d="M883 643H1027L1086 702"/>
+      <use class="packet" href="#change" data-on="2" data-wait="state" data-path="824,84 824,174"/>
+      <use class="packet" href="#change" data-on="3" data-wait="state" data-path="824,174 824,264"/>
+      <use class="packet" href="#change" data-on="4" data-wait="state" data-path="824,264 824,354"/>
+      <use class="packet" href="#change" data-on="5" data-path="824,405 824,470"/>
+      <use class="packet" href="#change-small" data-on="5" data-wait="2100" data-for="800" data-path="824,470 824,497.5"/><use class="late" href="#change-small" data-on="5" data-wait="2650" data-leave="0" x="824" y="497.5"/>
+      <use class="packet" href="#change" data-on="6" data-path="785.8,470 785.8,519.5 824,557.7 824,584"/>
+      <use class="packet" href="#change" data-on="6" data-wait="arrive" data-path="824,584 824,702"/>
+      <use class="packet" href="#change" data-on="6" data-wait="stagger arrive" data-path="824,584 942,702"/>
+      <use class="packet" href="#change" data-on="6" data-wait="stagger stagger arrive" data-path="824,584 883,643 1027,643 1086,702"/>
+      <g class="halo"><circle cx="824" cy="84" r="19"/><circle cx="824" cy="174" r="19"/><circle cx="824" cy="264" r="19"/><circle cx="824" cy="584" r="19"/><circle cx="824" cy="702" r="19"/><circle cx="942" cy="702" r="19"/><circle cx="1086" cy="702" r="19"/></g>
+      <path class="bar fault" d="M811 511.5H837"/><path class="bar fault late" data-on="5" data-wait="2800" data-leave="0" style="stroke-width:11" d="M811 511.5H837"/>
+      <path class="bar fault" stroke-dasharray="7 4" d="M845 405H867"/><path class="bar fault" d="M871 394V416"/>
+      <path class="wire" data-on="1" d="M186 84H813"/>
+      <path class="wire" data-on="2" d="M263 270H272V318H263M272 294H588L600 282V186L612 174H813"/>
+      <path class="wire" d="M282 470H766.8M636 470L648 458V276L660 264H813"/><path class="wire late" data-on="3" d="M282 470H636L648 458V276L660 264H813"/><path class="wire late" data-on="5" d="M282 470H766.8"/>
+      <path class="casing" stroke-width="17" d="M720 455V485"/>
+      <path class="wire" d="M264 518H708L720 506V366L732 354H804M708 518L720 530V572L732 584H813"/><path class="wire late" data-on="4" d="M264 518H708L720 506V366L732 354H804"/><path class="wire late" data-on="6" d="M264 518H708L720 530V572L732 584H813"/>
+      <rect class="signal" stroke-dasharray="8 4.92" x="805" y="335" width="38" height="89" rx="5"/><rect class="signal" stroke-dasharray="8 5.09" x="768.8" y="453" width="72.2" height="34" rx="17"/>
+      <g class="stop hollow"><circle cx="824" cy="84" r="10.5"/><circle cx="824" cy="174" r="10.5"/><circle cx="824" cy="264" r="10.5"/><circle cx="824" cy="584" r="10.5"/><circle cx="824" cy="702" r="10.5"/><circle cx="942" cy="702" r="10.5"/><circle cx="1086" cy="702" r="10.5"/><circle cx="824" cy="354" r="8"/><circle cx="785.8" cy="470" r="8"/><circle cx="824" cy="470" r="8"/></g>
+      <circle class="stop hollow fault" cx="824" cy="405" r="8"/>
+      <g class="trace" stroke-width="2.5">
+        <rect class="late mark" data-on="1" data-wait="stagger" data-leave="state" x="820.5" y="80.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="2" data-wait="state arrive" data-leave="state" x="820.5" y="170.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="3" data-wait="state arrive" data-leave="state" x="820.5" y="260.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="6" data-wait="arrive" x="820.5" y="580.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="6" data-wait="arrive arrive" x="820.5" y="698.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="6" data-wait="stagger arrive arrive" x="938.5" y="698.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="6" data-wait="stagger stagger arrive arrive" x="1082.5" y="698.5" width="7" height="7" rx="1"/>
+      </g>
+      <g class="trace" stroke-width="2">
+        <rect class="late mark" data-on="4 5 6" data-wait="state arrive" x="821.5" y="351.5" width="5" height="5" rx="1"/>
+        <rect class="packet" data-on="5" data-wait="arrive" data-for="1700" data-path="824,470 824,470.01" x="-2.5" y="-2.5" width="5" height="5" rx="1"/>
+        <rect class="late mark" data-on="5" data-wait="1500" data-leave="0" x="783.3" y="467.5" width="5" height="5" rx="1"/>
+      </g>
+    </svg>
+    <h3 style="left:0">Roadmap phases</h3>
+    <p class="line" style="top:164px">Phases 1 to 4: first usable version, one database at a time</p>
+    <p class="line" style="top:410px">Phases 5 to 8: extend it to fleets</p>
+    <ol role="list" class="phase-list" start="0" aria-label="Roadmap phases">
+      <li class="line" data-on="1" aria-current="step" style="top:71px"><span class="number">0</span> <b>Foundation</b><small>The current phase</small></li>
+      <li class="line unwired" style="top:209px"><span class="number">1</span> Schema foundation</li>
+      <li class="line" data-on="2" style="top:257px"><span class="number">2</span> Diff and versioning</li>
+      <li class="line" data-on="2" style="top:305px"><span class="number">3</span> Migration planning</li>
+      <li class="line unwired" style="top:353px"><span class="number">4</span> Single-target execution</li>
+      <li class="line" data-on="3 5" style="top:457px"><span class="number">5</span> Distributed execution</li>
+      <li class="line" data-on="4 6" style="top:505px"><span class="number">6</span> Rollout and cutover</li>
+      <li class="line unwired" style="top:553px"><span class="number">7</span> Rollback</li>
+      <li class="line unwired" style="top:601px"><span class="number">8</span> Global safety</li>
+      <li class="line unwired" style="top:689px"><span class="number">9</span> GitOps and ecosystem</li>
+    </ol>
+    <h3 style="left:811px">Planned route of one change</h3>
+    <ol role="list" class="stages" aria-label="The planned route of one change" style="--x:886px">
+      <li class="line" data-on="1" data-time="2400" style="top:66px"><b>Request</b>One public entry point</li>
+      <li class="line" data-on="2" data-time="2600" style="top:156px"><b>Plan</b>Forward and rollback</li>
+      <li class="line" data-on="3" data-time="2600" style="top:246px"><b>Claim</b>One worker, one lease</li>
+      <li class="line" data-on="4" data-time="2600" style="top:336px"><b>Canary</b>DB 1 first<span class="fault">Unhealthy: the rollout stops</span></li>
+      <li class="line" data-on="5" data-time="3800" style="top:452px"><b>Take over</b>If the worker loses its lease</li>
+      <li class="line" data-on="6" data-time="4000" style="top:566px"><b>Roll out</b>In limited batches</li>
+      <li class="line db" data-on="6" data-wait="arrive arrive" style="--x:850px;top:689px">DB 2</li>
+      <li class="line db" data-on="6" data-wait="stagger arrive arrive" style="--x:968px;top:689px">DB 3</li>
+      <li class="line db" data-on="6" data-wait="stagger stagger arrive arrive" style="--x:1112px;top:689px">DB 4</li>
+    </ol>
+  </div>
 
-        <g class="fades" data-on="5 6">
-          <rect class="node" data-on="3 4" x="41" y="147" width="200" height="86" rx="16"/>
-          <text class="mid" x="141" y="183">Worker A</text>
-          <text class="small mid show" data-on="3 4" data-wait="arrive" x="141" y="213">Holds lease 1</text>
-          <text class="small mid show late" data-on="5 6" data-wait="arrive" x="141" y="213">Lease 1 expired</text>
-        </g>
-        <rect class="node" data-on="5 6" x="319" y="147" width="200" height="86" rx="16"/>
-        <text class="mid" x="419" y="183">Worker B</text>
-        <text class="small mid show" data-on="5 6" data-wait="arrive" x="419" y="213">Holds lease 2</text>
+  <div class="figure medium" role="group" aria-label="Phase 0 builds towards Request. Phases 2 and 3 build Plan. Phase 5 builds Claim and Take over. Phase 6 builds Canary and Roll out." style="height:728px">
+    <svg viewBox="0 0 932 728" width="932" height="728" aria-hidden="true">
+      <g class="plan">
+        <path stroke-width="4" stroke-dasharray="6 5" d="M14 84V702"/><path stroke-width="2" d="M44 658H264"/>
+        <g class="halo"><circle cx="14" cy="84" r="18"/><circle cx="14" cy="222" r="14"/><circle cx="14" cy="270" r="14"/><circle cx="14" cy="318" r="14"/><circle cx="14" cy="366" r="14"/><circle cx="14" cy="470" r="14"/><circle cx="14" cy="518" r="14"/><circle cx="14" cy="566" r="14"/><circle cx="14" cy="614" r="14"/><circle cx="14" cy="702" r="14"/></g>
+        <circle class="stop" cx="14" cy="84" r="13"/>
+        <g class="stop hollow"><circle cx="14" cy="222" r="7"/><circle cx="14" cy="270" r="7"/><circle cx="14" cy="318" r="7"/><circle cx="14" cy="366" r="7"/><circle cx="14" cy="470" r="7"/><circle cx="14" cy="518" r="7"/><circle cx="14" cy="566" r="7"/><circle cx="14" cy="614" r="7"/><circle cx="14" cy="702" r="7"/></g>
+      </g>
+      <path class="track" d="M632 104.19V115.81M632 123.19V134.81M632 142.19V153.81M632 194.19V205.81M632 213.19V224.81M632 232.19V243.81M632 283.68V293.66M632 300.01V309.99M632 316.34V326.32M632 433V444M632 495.5V506.5M632 603.81V614.19M632 620.81V631.19M632 637.81V648.19M632 654.81V665.19M632 671.81V682.19"/>
+      <path class="track unlit" stroke-dasharray="0 26 11 7 11 7 11 7 11 7 11 99" d="M593.8 470V519.5L632 557.7V563.2"/><path class="track show" data-on="5 6" data-wait="1500" stroke-dasharray="0 26 11 7 11 7 11 7 11 7 11 99" d="M593.8 470V519.5L632 557.7V563.2"/>
+      <path class="track" stroke-dasharray="0 24 11 7 11 7 11 7 11 7 11 7 11 7 11 99" d="M632 584L750 702"/><path class="track" stroke-dasharray="5.5 7 11 7 11 7 11 7 11 7 11 7 11 7 11 7 11 7 11 99" d="M691 643H799L858 702"/>
+      <use class="packet" href="#change" data-on="2" data-wait="state" data-path="632,84 632,174"/>
+      <use class="packet" href="#change" data-on="3" data-wait="state" data-path="632,174 632,264"/>
+      <use class="packet" href="#change" data-on="4" data-wait="state" data-path="632,264 632,354"/>
+      <use class="packet" href="#change" data-on="5" data-path="632,405 632,470"/>
+      <use class="packet" href="#change-small" data-on="5" data-wait="2100" data-for="800" data-path="632,470 632,497.5"/><use class="late" href="#change-small" data-on="5" data-wait="2650" data-leave="0" x="632" y="497.5"/>
+      <use class="packet" href="#change" data-on="6" data-path="593.8,470 593.8,519.5 632,557.7 632,584"/>
+      <use class="packet" href="#change" data-on="6" data-wait="arrive" data-path="632,584 632,702"/>
+      <use class="packet" href="#change" data-on="6" data-wait="stagger arrive" data-path="632,584 750,702"/>
+      <use class="packet" href="#change" data-on="6" data-wait="stagger stagger arrive" data-path="632,584 691,643 799,643 858,702"/>
+      <g class="halo"><circle cx="632" cy="84" r="19"/><circle cx="632" cy="174" r="19"/><circle cx="632" cy="264" r="19"/><circle cx="632" cy="584" r="19"/><circle cx="632" cy="702" r="19"/><circle cx="750" cy="702" r="19"/><circle cx="858" cy="702" r="19"/></g>
+      <path class="bar fault" d="M619 511.5H645"/><path class="bar fault late" data-on="5" data-wait="2800" data-leave="0" style="stroke-width:11" d="M619 511.5H645"/>
+      <path class="bar fault" stroke-dasharray="7 4" d="M653 405H660"/><path class="bar fault" d="M669 394V416"/>
+      <path class="wire" data-on="1" d="M186 84H621"/>
+      <path class="wire" data-on="2" d="M263 270H272V318H263M272 294H428L440 282V186L452 174H621"/>
+      <path class="wire" d="M282 470H574.8M476 470L488 458V276L500 264H621"/><path class="wire late" data-on="3" d="M282 470H476L488 458V276L500 264H621"/><path class="wire late" data-on="5" d="M282 470H574.8"/>
+      <path class="casing" stroke-width="17" d="M536 455V485"/>
+      <path class="wire" d="M264 518H524L536 506V366L548 354H612M524 518L536 530V572L548 584H621"/><path class="wire late" data-on="4" d="M264 518H524L536 506V366L548 354H612"/><path class="wire late" data-on="6" d="M264 518H524L536 530V572L548 584H621"/>
+      <rect class="signal" stroke-dasharray="8 4.92" x="613" y="335" width="38" height="89" rx="5"/><rect class="signal" stroke-dasharray="8 5.09" x="576.8" y="453" width="72.2" height="34" rx="17"/>
+      <g class="stop hollow"><circle cx="632" cy="84" r="10.5"/><circle cx="632" cy="174" r="10.5"/><circle cx="632" cy="264" r="10.5"/><circle cx="632" cy="584" r="10.5"/><circle cx="632" cy="702" r="10.5"/><circle cx="750" cy="702" r="10.5"/><circle cx="858" cy="702" r="10.5"/><circle cx="632" cy="354" r="8"/><circle cx="593.8" cy="470" r="8"/><circle cx="632" cy="470" r="8"/></g>
+      <circle class="stop hollow fault" cx="632" cy="405" r="8"/>
+      <g class="trace" stroke-width="2.5">
+        <rect class="late mark" data-on="1" data-wait="stagger" data-leave="state" x="628.5" y="80.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="2" data-wait="state arrive" data-leave="state" x="628.5" y="170.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="3" data-wait="state arrive" data-leave="state" x="628.5" y="260.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="6" data-wait="arrive" x="628.5" y="580.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="6" data-wait="arrive arrive" x="628.5" y="698.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="6" data-wait="stagger arrive arrive" x="746.5" y="698.5" width="7" height="7" rx="1"/>
+        <rect class="late mark" data-on="6" data-wait="stagger stagger arrive arrive" x="854.5" y="698.5" width="7" height="7" rx="1"/>
+      </g>
+      <g class="trace" stroke-width="2">
+        <rect class="late mark" data-on="4 5 6" data-wait="state arrive" x="629.5" y="351.5" width="5" height="5" rx="1"/>
+        <rect class="packet" data-on="5" data-wait="arrive" data-for="1700" data-path="632,470 632,470.01" x="-2.5" y="-2.5" width="5" height="5" rx="1"/>
+        <rect class="late mark" data-on="5" data-wait="1500" data-leave="0" x="591.3" y="467.5" width="5" height="5" rx="1"/>
+      </g>
+    </svg>
+    <h3 style="left:0">Roadmap phases</h3>
+    <p class="line" style="top:148px">Phases 1 to 4: first usable version,<br>one database at a time</p>
+    <p class="line" style="top:410px">Phases 5 to 8: extend it to fleets</p>
+    <ol role="list" class="phase-list" start="0" aria-label="Roadmap phases">
+      <li class="line" data-on="1" aria-current="step" style="top:71px"><span class="number">0</span> <b>Foundation</b><small>The current phase</small></li>
+      <li class="line unwired" style="top:209px"><span class="number">1</span> Schema foundation</li>
+      <li class="line" data-on="2" style="top:257px"><span class="number">2</span> Diff and versioning</li>
+      <li class="line" data-on="2" style="top:305px"><span class="number">3</span> Migration planning</li>
+      <li class="line unwired" style="top:353px"><span class="number">4</span> Single-target execution</li>
+      <li class="line" data-on="3 5" style="top:457px"><span class="number">5</span> Distributed execution</li>
+      <li class="line" data-on="4 6" style="top:505px"><span class="number">6</span> Rollout and cutover</li>
+      <li class="line unwired" style="top:553px"><span class="number">7</span> Rollback</li>
+      <li class="line unwired" style="top:601px"><span class="number">8</span> Global safety</li>
+      <li class="line unwired" style="top:689px"><span class="number">9</span> GitOps and ecosystem</li>
+    </ol>
+    <h3 style="left:619px">Planned route of one change</h3>
+    <ol role="list" class="stages" aria-label="The planned route of one change" style="--x:684px">
+      <li class="line" data-on="1" data-time="2400" style="top:66px"><b>Request</b>One public entry point</li>
+      <li class="line" data-on="2" data-time="2600" style="top:156px"><b>Plan</b>Forward and rollback</li>
+      <li class="line" data-on="3" data-time="2600" style="top:246px"><b>Claim</b>One worker, one lease</li>
+      <li class="line" data-on="4" data-time="2600" style="top:336px"><b>Canary</b>DB 1 first<span class="fault">Unhealthy: the rollout stops</span></li>
+      <li class="line" data-on="5" data-time="3800" style="top:452px"><b>Take over</b>If the worker loses its lease</li>
+      <li class="line" data-on="6" data-time="4000" style="top:566px"><b>Roll out</b>In limited batches</li>
+      <li class="line db" data-on="6" data-wait="arrive arrive" style="--x:656px;top:689px">DB 2</li>
+      <li class="line db" data-on="6" data-wait="stagger arrive arrive" style="--x:774px;top:689px">DB 3</li>
+      <li class="line db" data-on="6" data-wait="stagger stagger arrive arrive" style="--x:882px;top:689px">DB 4</li>
+    </ol>
+  </div>
 
-        <rect class="node" data-on="4" x="1" y="318" width="125" height="150" rx="16"/>
-        <rect class="node" data-on="6" x="146" y="318" width="125" height="150" rx="16"/>
-        <rect class="node" data-on="6" x="291" y="318" width="125" height="150" rx="16"/>
-        <rect class="node" data-on="6" x="434" y="318" width="125" height="150" rx="16"/>
-        <text class="small mid" x="63" y="347">Canary</text>
-        <text class="small mid" x="208" y="347">DB 2</text>
-        <text class="small mid" x="353" y="347">DB 3</text>
-        <text class="small mid" x="497" y="347">DB 4</text>
-        <g class="row">
-          <rect x="21" y="362" width="84" height="14" rx="7"/><rect x="21" y="386" width="60" height="14" rx="7"/><rect x="21" y="410" width="74" height="14" rx="7"/>
-          <rect x="166" y="362" width="84" height="14" rx="7"/><rect x="166" y="386" width="60" height="14" rx="7"/><rect x="166" y="410" width="74" height="14" rx="7"/>
-          <rect x="311" y="362" width="84" height="14" rx="7"/><rect x="311" y="386" width="60" height="14" rx="7"/><rect x="311" y="410" width="74" height="14" rx="7"/>
-          <rect x="455" y="362" width="84" height="14" rx="7"/><rect x="455" y="386" width="60" height="14" rx="7"/><rect x="455" y="410" width="74" height="14" rx="7"/>
-        </g>
-        <rect class="old show" data-on="4 5 6" data-wait="arrive" x="21" y="434" width="84" height="14" rx="7"/>
-        <rect class="old show" data-on="6" data-wait="arrive" x="166" y="434" width="84" height="14" rx="7"/>
-        <rect class="old show" data-on="6" data-wait="stagger arrive" x="311" y="434" width="84" height="14" rx="7"/>
-        <rect class="old show" data-on="6" data-wait="stagger stagger arrive" x="455" y="434" width="84" height="14" rx="7"/>
-        <text class="small mid" x="280" y="502">MySQL databases</text>
-        <path class="stop show late" data-on="5" data-wait="2700" d="m131 244 20 20m0-20-20 20"/>
+  <ol role="list" class="figure narrow stages stop-list" aria-label="The planned route of one change, with the roadmap phases that will build each stop">
+    <li data-time="2400">
+      <span class="track" aria-hidden="true"></span>
+      <svg class="packet" data-on="2" data-wait="state" data-path="0,0 0,100%" aria-hidden="true"><use href="#change-small" x="14"/></svg>
+      <svg viewBox="0 0 84 60" width="84" height="60" overflow="visible" aria-hidden="true"><circle class="halo" cx="40" cy="16" r="13"/><path class="wire" data-on="1" d="M40 16L74 50"/><circle class="stop hollow" cx="40" cy="16" r="9"/><g class="trace" stroke-width="2.2"><rect class="late mark" data-on="1" data-wait="stagger" data-leave="state" x="37" y="13" width="6" height="6" rx="1"/></g></svg>
+      <div class="stop-line line" data-on="1"><b>Request</b><span>One entry point</span></div>
+      <p class="phase current"><span class="line" data-on="1"><span class="number">Phase 0</span>&nbsp; Foundation (current)</span></p>
+    </li>
+    <li data-time="2600">
+      <span class="track" aria-hidden="true"></span>
+      <svg class="packet" data-on="3" data-wait="state" data-path="0,0 0,100%" aria-hidden="true"><use href="#change-small" x="14"/></svg>
+      <svg viewBox="0 0 84 60" width="84" height="60" overflow="visible" aria-hidden="true"><circle class="halo" cx="40" cy="16" r="13"/><path class="wire" data-on="2" d="M40 16L74 50"/><circle class="stop hollow" cx="40" cy="16" r="9"/><g class="trace" stroke-width="2.2"><rect class="late mark" data-on="2" data-wait="state arrive" data-leave="state" x="37" y="13" width="6" height="6" rx="1"/></g></svg>
+      <div class="stop-line line" data-on="2"><b>Plan</b><span>Forward and rollback</span></div>
+      <p class="phase"><span class="bracket wire" data-on="2" aria-hidden="true"></span><span class="line" data-on="2"><span class="number">Phase 2</span>&nbsp; Diff and versioning</span><span class="line" data-on="2"><span class="number">Phase 3</span>&nbsp; Migration planning</span></p>
+    </li>
+    <li data-time="2600">
+      <span class="track" aria-hidden="true" style="bottom:0"></span>
+      <svg class="packet" data-on="4" data-wait="state" data-path="0,0 0,100%" aria-hidden="true"><use href="#change-small" x="14"/></svg>
+      <svg viewBox="0 0 84 60" width="84" height="60" overflow="visible" aria-hidden="true"><circle class="halo" cx="40" cy="16" r="13"/><path class="wire" data-on="3" d="M40 16L74 50H80"/><circle class="stop hollow" cx="40" cy="16" r="9"/><g class="trace" stroke-width="2.2"><rect class="late mark" data-on="3" data-wait="state arrive" data-leave="state" x="37" y="13" width="6" height="6" rx="1"/></g></svg>
+      <div class="stop-line line" data-on="3"><b>Claim</b><span>One worker, one lease</span></div>
+      <p class="phase line" data-on="3"><span class="number">Phase 5</span>&nbsp; Distributed execution</p>
+    </li>
+    <li data-time="2600">
+      <span class="track" aria-hidden="true" style="top:6.25rem;bottom:-2px"></span>
+      <svg class="packet" data-on="5" data-path="0,68 0,100%" aria-hidden="true"><use href="#change-small" x="14"/></svg>
+      <svg viewBox="0 0 84 110" width="84" height="110" overflow="visible" aria-hidden="true"><path class="wire" data-on="4" d="M40 16L74 50H80"/><rect class="signal" stroke-dasharray="7 4.02" x="27.5" y="1.5" width="25" height="97" rx="5"/><path class="bar fault" stroke-dasharray="5 3" d="M54 84H67"/><path class="bar fault" d="M69 73V95"/><circle class="stop hollow" cx="40" cy="16" r="6.5"/><g class="trace" stroke-width="1.8"><rect class="late mark" data-on="4 5 6" data-wait="state arrive" x="37.9" y="13.9" width="4.2" height="4.2" rx="1"/></g><circle class="stop hollow fault" cx="40" cy="84" r="6.5"/></svg>
+      <div class="stop-line line" data-on="4"><b>Canary</b><span>DB 1 first</span></div>
+      <p class="phase line" data-on="4"><span class="number">Phase 6</span>&nbsp; Rollout and cutover</p>
+      <p class="fault line" data-on="4">Unhealthy: the rollout stops</p>
+    </li>
+    <li data-time="3800">
+      <span class="track" aria-hidden="true" style="top:5.625rem"></span>
+      <svg viewBox="0 0 84 90" width="84" height="90" overflow="visible" aria-hidden="true"><path class="track" d="M40 34V42"/><path class="track unlit" stroke-dasharray="0 18 8 5 8 5 8 5 8 5 8 99" d="M12.4 16V51L40 78.6V82.6"/><path class="track show" data-on="5 6" data-wait="1500" stroke-dasharray="0 18 8 5 8 5 8 5 8 5 8 99" d="M12.4 16V51L40 78.6V82.6"/><use class="late" href="#change-tiny" data-on="5" data-wait="2650" data-leave="0" x="40" y="36"/></svg>
+      <svg class="packet" data-on="5" data-wait="2100" data-for="800" data-path="0,0 0,20" aria-hidden="true"><use href="#change-tiny" x="14"/></svg>
+      <svg class="packet" data-on="6" data-path="-27.6,0 -27.6,35 0,62.6 0,100%" aria-hidden="true"><use href="#change-small" x="14"/></svg>
+      <svg viewBox="0 0 84 90" width="84" height="90" overflow="visible" aria-hidden="true"><path class="wire" data-on="5" d="M40 16L74 50H80"/><path class="bar fault" d="M30 47H50"/><path class="bar fault late" data-on="5" data-wait="2800" data-leave="0" style="stroke-width:9" d="M30 47H50"/><rect class="signal" stroke-dasharray="7 4.15" x="-.1" y="3.5" width="52.6" height="25" rx="12.5"/><circle class="stop hollow" cx="12.4" cy="16" r="6"/><circle class="stop hollow" cx="40" cy="16" r="6"/><g class="trace" stroke-width="1.8"><rect class="late mark" data-on="5" data-wait="1500" data-leave="0" x="10.4" y="14" width="4" height="4" rx="1"/><rect class="packet" data-on="5" data-wait="arrive" data-for="1700" data-path="40,16 40,16.01" x="-2" y="-2" width="4" height="4" rx="1"/></g></svg>
+      <div class="stop-line line" data-on="5"><b>Take over</b><span>If a lease is lost</span></div>
+      <p class="phase line" data-on="5"><span class="number">Phase 5</span>&nbsp; Distributed execution</p>
+    </li>
+    <li data-time="4000">
+      <span class="track" aria-hidden="true" style="bottom:6.0625rem"></span>
+      <svg class="split-end" viewBox="0 0 300 97" width="300" height="97" aria-hidden="true"><path class="track" d="M40 2.6V10.4M40 15.6V23.4M40 28.6V36.4M40 41.6V49.4M40 54.6V62.4"/><path class="track" stroke-dasharray="14.04 5.19 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 999" d="M40 19.5L65.54 45.05H195.55L229.67 79.17"/><path class="track" stroke-dasharray="16.89 5.23 7.8 999" d="M104.54 45.05L138.67 79.17"/></svg>
+      <svg class="packet" data-on="6" data-wait="arrive" data-path="0,-100% 0,0" aria-hidden="true"><svg y="100%" overflow="visible"><use href="#change-small" x="14"/></svg></svg>
+      <svg class="packet" data-on="6" data-wait="stagger arrive" data-path="0,-100% 0,-59.67 25.54,-34.12 64.54,-34.12 98.67,0" aria-hidden="true"><svg y="100%" overflow="visible"><use href="#change-small" x="14"/></svg></svg>
+      <svg class="packet" data-on="6" data-wait="stagger stagger arrive" data-path="0,-100% 0,-59.67 25.54,-34.12 155.55,-34.12 189.67,0" aria-hidden="true"><svg y="100%" overflow="visible"><use href="#change-small" x="14"/></svg></svg>
+      <svg viewBox="0 0 84 60" width="84" height="60" overflow="visible" aria-hidden="true"><circle class="halo" cx="40" cy="16" r="13"/><path class="wire" data-on="6" d="M40 16L74 50H80"/><circle class="stop hollow" cx="40" cy="16" r="9"/><g class="trace" stroke-width="2.2"><rect class="late mark" data-on="6" data-wait="arrive" x="37" y="13" width="6" height="6" rx="1"/></g></svg>
+      <div class="stop-line line" data-on="6"><b>Roll out</b><span>In limited batches</span></div>
+      <p class="phase line" data-on="6"><span class="number">Phase 6</span>&nbsp; Rollout and cutover</p>
+      <svg class="split-end" viewBox="0 0 300 97" width="300" height="97" aria-hidden="true"><g class="halo"><circle cx="40" cy="79.17" r="14"/><circle cx="138.67" cy="79.17" r="14"/><circle cx="229.67" cy="79.17" r="14"/></g><g class="stop hollow"><circle cx="40" cy="79.17" r="9"/><circle cx="138.67" cy="79.17" r="9"/><circle cx="229.67" cy="79.17" r="9"/></g><g class="trace" stroke-width="2.2"><rect class="late mark" data-on="6" data-wait="arrive arrive" x="37" y="76.17" width="6" height="6" rx="1"/><rect class="late mark" data-on="6" data-wait="stagger arrive arrive" x="135.67" y="76.17" width="6" height="6" rx="1"/><rect class="late mark" data-on="6" data-wait="stagger stagger arrive arrive" x="226.67" y="76.17" width="6" height="6" rx="1"/></g></svg>
+      <span class="db line" data-on="6" data-wait="arrive arrive" style="left:3.75rem">DB 2</span> <span class="db line" data-on="6" data-wait="stagger arrive arrive" style="left:9.9169rem">DB 3</span> <span class="db line" data-on="6" data-wait="stagger stagger arrive arrive" style="left:15.6044rem">DB 4</span>
+    </li>
+  </ol>
 
-        <circle class="packet" data-on="1" data-path="122,29 190,29" r="9"/>
-        <circle class="packet" data-on="2" data-path="344,29 412,29" r="9"/>
-        <circle class="packet" data-on="3" data-path="210,50 210,155" r="9"/>
-        <circle class="packet" data-on="4" data-path="141,228 141,272 63,272 63,325" r="9"/>
-        <circle class="packet" data-on="5" data-path="335,50 335,155" r="9"/>
-        <circle class="packet" data-on="5" data-path="141,222 141,254" data-wait="1800" r="9"/>
-        <circle class="packet" data-on="6" data-path="419,228 419,272 208,272 208,325" r="9"/>
-        <circle class="packet" data-on="6" data-path="419,228 419,272 353,272 353,325" data-wait="stagger" r="9"/>
-        <circle class="packet" data-on="6" data-path="419,228 419,272 497,272 497,325" data-wait="stagger stagger" r="9"/>
-      </svg>
+  <div class="controls"></div>
+  <p class="narrow">Also on the roadmap: phase 1&nbsp;Schema foundation, 4&nbsp;Single-target execution, 7&nbsp;Rollback, 8&nbsp;Global safety and 9&nbsp;GitOps and ecosystem. <a href="#roadmap">See all ten phases</a></p>
+</section>
+
+<section class="route" id="how">
+  <div class="route-head cols">
+    <h2 id="why">Why we are building&nbsp;it, and how it will work</h2>
+    <div class="aside">
+      <p>Good tools already exist for changing one large MySQL table online. The harder problem is coordination: applying a change to many databases, knowing which ones have it, and stopping safely when the state is uncertain.</p>
+      <p>This is the planned design and none of it works yet. Follow one change down the route. The panels hold the five engineering problems and the planned approach to each.</p>
     </div>
-    <ol role="list" class="stages">
-      <li data-time="5100"><b>Request</b>The API is the single public entry point. It authorizes each request by target and operation.</li>
-      <li data-time="7500"><b>Plan</b>The controller prepares forward and rollback plans and keeps its state in PostgreSQL. A database that has drifted from its expected schema is blocked.</li>
-      <li data-time="5700"><b>Claim</b>One worker takes the task under a numbered lease, and may act only while that lease is current.</li>
-      <li data-time="5700"><b>Canary</b>The change runs on one database first, through native DDL or gh&#8209;ost. An unhealthy canary stops the rollout.</li>
-      <li data-time="6300"><b>Take over</b>If worker A loses its lease, worker B takes the next one. Anything worker A sends later is rejected.</li>
-      <li data-time="5400"><b>Roll out</b>The other databases follow in limited batches. Each keeps a compact history of its own schema.</li>
+  </div>
+
+  <ol role="list" class="stops">
+    <li>
+      <div class="stretch">
+        <span class="rail between" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 340 200" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><path class="wire" d="M160 70L275 185H335"/><circle class="stop hollow" cx="160" cy="70" r="22.5"/></svg>
+        <h3 class="stop-name">Request</h3>
+        <div class="stop-body cols">
+          <p class="setting"><a href="#roadmap">Phase 0</a><i class="leader" aria-hidden="true"></i></p>
+          <p class="aside">You will declare the target schema. The API will be the single public entry point, and will authorize each request by target and operation.</p>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch">
+        <span class="rail between" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 340 200" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><path class="wire" d="M160 70L275 185H335"/><circle class="stop hollow" cx="160" cy="70" r="22.5"/></svg>
+        <h3 class="stop-name">Plan</h3>
+        <div class="stop-body cols">
+          <p class="setting"><a href="#roadmap">Phases 2 and 3</a><i class="leader" aria-hidden="true"></i></p>
+          <p class="aside">The controller will prepare forward and rollback plans and keep its state in PostgreSQL.</p>
+        </div>
+        <p class="branch drift fault">Drift will block the change</p>
+        <div class="cols even">
+          <div class="panel">
+            <h4>Schemas drift</h4>
+            <p>The same statement can start from a different table definition on each server. Each database will be compared with its expected schema, and the change will be blocked if it has drifted or cannot be determined.</p>
+          </div>
+          <div class="panel aside">
+            <h4>Schema changes have no undo</h4>
+            <p><code>ALTER TABLE</code> <a href="https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html">commits implicitly</a>, so <code>ROLLBACK</code> cannot reverse it. The rollback plan will be prepared before execution and labeled with its data risk, but restoring dropped data will still require a backup.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch">
+        <span class="rail between" aria-hidden="true" style="bottom:calc(var(--unit)*-.29 - 26px - var(--drop))"></span>
+        <svg class="station" viewBox="0 0 340 200" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><path class="wire" d="M160 70L275 185H335"/><circle class="stop hollow" cx="160" cy="70" r="22.5"/></svg>
+        <h3 class="stop-name">Claim</h3>
+        <div class="stop-body cols">
+          <p class="setting"><a href="#roadmap">Phase 5</a><i class="leader" aria-hidden="true"></i></p>
+          <p class="aside">One worker will take the task under a numbered lease, and may act only while that lease is current.</p>
+        </div>
+      </div>
+    </li>
+
+    <li class="gate hollow">
+      <div class="stretch">
+        <div class="from-end">
+          <span class="lamps" aria-hidden="true"></span>
+          <svg class="station" viewBox="0 0 340 200" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><path class="wire" d="M203 113L275 185H335"/></svg>
+          <span class="siding" aria-hidden="true"></span>
+          <h3 class="stop-name">Canary</h3>
+          <div class="stop-body cols">
+            <p class="setting"><a href="#roadmap">Phase 6</a><i class="leader" aria-hidden="true"></i></p>
+            <p class="aside">The change will run on one database first, DB&nbsp;1, through native DDL or <span class="nowrap">gh-ost</span>.</p>
+          </div>
+          <p class="outcome fault">Unhealthy</p>
+          <p>The rollout will stop.</p>
+        </div>
+        <div class="cols even">
+          <span class="rail" aria-hidden="true"></span>
+          <div class="panel">
+            <h4>One mistake reaches every server</h4>
+            <p>A bad change applied in a single pass affects the whole fleet. The rollout will start with one canary database and continue in limited batches.</p>
+          </div>
+          <div class="panel aside">
+            <h4>Online DDL cannot be paused</h4>
+            <p>When a large table must be rebuilt, MySQL has <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-limitations.html">no mechanism to pause or throttle it</a>. Suitable changes will run through <span class="nowrap">gh-ost</span>, with pause, resume, abort and a postponed cutover.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch after-gate takeover">
+        <div class="from-end">
+          <span class="rail worker-a" aria-hidden="true"></span>
+          <span class="rail worker-b" aria-hidden="true"></span>
+          <svg class="station" viewBox="0 0 340 200" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><path class="wire" d="M190 100L275 185H335"/></svg>
+          <span class="capsule" aria-hidden="true"></span>
+          <h3 class="stop-name">Take over</h3>
+          <div class="stop-body cols">
+            <p class="setting"><a href="#roadmap">Phase 5</a><i class="leader" aria-hidden="true"></i></p>
+            <p class="aside">If worker A loses its lease, worker B will take the next one. Anything worker A sends later will be rejected.</p>
+          </div>
+          <p class="branch lost fault">Worker A: lease lost</p>
+          <p class="branch next">Worker B: next lease</p>
+        </div>
+        <div class="crossing" aria-hidden="true"><svg viewBox="0 0 220 160"><path class="track" stroke-dasharray="20 13.33" d="M42.2 6.67V16.67L160 134.5V144.5"/></svg></div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch roll-out">
+        <span class="rail" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 340 200" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><path class="wire" d="M160 70L275 185H335"/><circle class="stop hollow" cx="160" cy="70" r="22.5"/></svg>
+        <h3 class="stop-name">Roll out</h3>
+        <div class="stop-body cols">
+          <p class="setting"><a href="#roadmap">Phase 6</a><i class="leader" aria-hidden="true"></i></p>
+          <p class="aside">The other databases will follow in limited batches. Each will keep a compact history of its own schema.</p>
+        </div>
+        <div class="cols even">
+          <div class="panel">
+            <h4>No shared record</h4>
+            <p>When a change is run by hand on each server, one can be skipped or changed twice unless the team keeps its own record. One deployment record per database and version is planned, with an append-only history on each database.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="route-end">
+    <div class="fan">
+      <svg viewBox="0 0 880 255" aria-hidden="true"><path class="track" d="M160 6.67V26.67M160 40V60M160 73.33V93.33M160 106.67V126.67M160 140V160"/><path class="track" stroke-dasharray="36 13.3 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 13.33 20 999" d="M160 50L225.5 115.5H725.5L813 203"/><path class="track" stroke-dasharray="43.3 13.4 20 999" d="M392.17 115.5L479.67 203"/><g class="halo"><circle cx="160" cy="203" r="34"/><circle cx="479.67" cy="203" r="34"/><circle cx="813" cy="203" r="34"/></g><g class="stop hollow"><circle cx="160" cy="203" r="22.5"/><circle cx="479.67" cy="203" r="22.5"/><circle cx="813" cy="203" r="22.5"/></g></svg>
+      <ul role="list" aria-label="The other databases"><li style="--at:2.15">DB 2</li><li style="--at:5.35">DB 3</li><li style="--at:8.68">DB 4</li></ul>
+    </div>
+    <div class="cols ruled" id="fail-safe">
+      <div>
+        <h2>Fail-safe by design</h2>
+        <p>These are rules for the planned design. They come from the project’s <a href="https://github.com/tupora/ghostfleet/blob/main/docs/failure-model.md">failure model</a>, which requires tests for crashes, network partitions and workers that return late.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Single ownership.</b> One worker owns a migration at a time. A worker whose lease has been replaced cannot make changes.</li>
+        <li><b>Drift protection.</b> If a database does not match its expected schema, the migration is blocked by default.</li>
+        <li><b>Explicit plans.</b> Every plan names its starting schema and its resulting schema.</li>
+        <li><b>Accurate rollback labels.</b> A rollback that would destroy data is never labeled safe.</li>
+        <li><b>Immutable history.</b> The record of a completed deployment cannot be changed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="compare">
+  <h2>What to use today</h2>
+  <p class="lead">GhostFleet is not usable yet. For production changes today, choose one of these established tools.</p>
+  <div class="table-scroll" data-name="Comparison of alternatives">
+    <table>
+      <thead><tr><th scope="col" style="width:26%">Alternative</th><th scope="col" style="width:33%">Suited today to</th><th scope="col" style="width:41%">GhostFleet’s planned focus</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a class="nowrap" href="https://github.com/github/gh-ost">gh-ost</a>, <a class="nowrap" href="https://docs.percona.com/percona-toolkit/pt-online-schema-change.html">pt-online-schema-change</a></th><td>Changing one large MySQL table while it stays in use.</td><td>Planning, history and staged rollout across databases. GhostFleet is designed to run <span class="nowrap">gh-ost</span> and does not aim to replace it.</td></tr>
+        <tr><th scope="row"><a href="https://www.skeema.io/docs/features/sharding/">Skeema</a></th><td>Declarative MySQL schemas across shards, from the command line.</td><td>A controller and workers with exclusive task ownership, and rollout batches gated by health checks.</td></tr>
+        <tr><th scope="row"><a href="https://atlasgo.io/guides/database-per-tenant/rollout">Atlas</a></th><td>Staged rollout across many databases, with drift detection. Atlas lists both as Pro features.</td><td>Similar goals for MySQL. The design centers on rejecting outdated workers and pausing when state is uncertain.</td></tr>
+        <tr><th scope="row"><a href="https://documentation.red-gate.com/fd">Flyway</a>, <a href="https://docs.liquibase.com/">Liquibase</a></th><td>Versioned migrations across many database systems.</td><td>Staged rollout across many MySQL databases, tracked by a controller, with a data-risk label on every rollback plan.</td></tr>
+        <tr><th scope="row"><a href="https://docs.bytebase.com/change-database/batch-change">Bytebase</a></th><td>Reviewing and rolling out changes through a web interface.</td><td>A MySQL-first design that stops when state is uncertain. The roadmap has no web interface for reviewing changes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-cards">
+    <div>
+      <h3><a class="nowrap" href="https://github.com/github/gh-ost">gh-ost</a>, <a class="nowrap" href="https://docs.percona.com/percona-toolkit/pt-online-schema-change.html">pt-online-schema-change</a></h3>
+      <p><b>Suited today to</b>Changing one large MySQL table while it stays in use.</p>
+      <p><b>GhostFleet’s planned focus</b>Planning, history and staged rollout across databases. GhostFleet is designed to run <span class="nowrap">gh-ost</span> and does not aim to replace it.</p>
+    </div>
+    <div>
+      <h3><a href="https://www.skeema.io/docs/features/sharding/">Skeema</a></h3>
+      <p><b>Suited today to</b>Declarative MySQL schemas across shards, from the command line.</p>
+      <p><b>GhostFleet’s planned focus</b>A controller and workers with exclusive task ownership, and rollout batches gated by health checks.</p>
+    </div>
+    <div>
+      <h3><a href="https://atlasgo.io/guides/database-per-tenant/rollout">Atlas</a></h3>
+      <p><b>Suited today to</b>Staged rollout across many databases, with drift detection. Atlas lists both as Pro features.</p>
+      <p><b>GhostFleet’s planned focus</b>Similar goals for MySQL. The design centers on rejecting outdated workers and pausing when state is uncertain.</p>
+    </div>
+    <div>
+      <h3><a href="https://documentation.red-gate.com/fd">Flyway</a>, <a href="https://docs.liquibase.com/">Liquibase</a></h3>
+      <p><b>Suited today to</b>Versioned migrations across many database systems.</p>
+      <p><b>GhostFleet’s planned focus</b>Staged rollout across many MySQL databases, tracked by a controller, with a data-risk label on every rollback plan.</p>
+    </div>
+    <div>
+      <h3><a href="https://docs.bytebase.com/change-database/batch-change">Bytebase</a></h3>
+      <p><b>Suited today to</b>Reviewing and rolling out changes through a web interface.</p>
+      <p><b>GhostFleet’s planned focus</b>A MySQL-first design that stops when state is uncertain. The roadmap has no web interface for reviewing changes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band light tint" id="roadmap">
+  <div class="band-head cols">
+    <h2>Roadmap: what each phase delivers</h2>
+    <p class="aside"><a href="https://github.com/tupora/ghostfleet/blob/main/docs/roadmap.md">View the exit criteria for each phase</a></p>
+  </div>
+  <div class="roadmap">
+    <ol role="list" start="0">
+      <li class="cols now" aria-current="step"><span class="dot" aria-hidden="true"></span><h3><span class="number">0</span> Foundation<i class="leader" aria-hidden="true"></i></h3><p class="aside"><b>Current.</b> Build, storage, API and test groundwork. All of its planned issues are closed.</p></li>
+    </ol>
+    <h3>Phases 1 to 4: the first usable version, for one database at a time</h3>
+    <ol role="list" start="1">
+      <li class="cols"><span class="dot hollow" aria-hidden="true"></span><h4><span class="number">1</span> Schema foundation<i class="leader" aria-hidden="true"></i></h4><p class="aside">Read a MySQL schema and give it a stable fingerprint. This is next.</p></li>
+      <li class="cols"><span class="dot hollow" aria-hidden="true"></span><h4><span class="number">2</span> Diff and versioning<i class="leader" aria-hidden="true"></i></h4><p class="aside">Compare schemas, track versions and detect drift.</p></li>
+      <li class="cols"><span class="dot hollow" aria-hidden="true"></span><h4><span class="number">3</span> Migration planning<i class="leader" aria-hidden="true"></i></h4><p class="aside">Forward and rollback plans that state their risks.</p></li>
+      <li class="cols"><span class="dot hollow" aria-hidden="true"></span><h4><span class="number">4</span> Single-target execution<i class="leader" aria-hidden="true"></i></h4><p class="aside">Run changes on one database, with pause, resume and recovery.</p></li>
+    </ol>
+    <h3>Phases 5 to 8: extend it to fleets</h3>
+    <ol role="list" start="5">
+      <li class="cols"><span class="dot hollow" aria-hidden="true"></span><h4><span class="number">5</span> Distributed execution<i class="leader" aria-hidden="true"></i></h4><p class="aside">Many workers, with leases and failover.</p></li>
+      <li class="cols"><span class="dot hollow" aria-hidden="true"></span><h4><span class="number">6</span> Rollout and cutover<i class="leader" aria-hidden="true"></i></h4><p class="aside">Canaries, health checks and manual approval.</p></li>
+      <li class="cols"><span class="dot hollow" aria-hidden="true"></span><h4><span class="number">7</span> Rollback<i class="leader" aria-hidden="true"></i></h4><p class="aside">Carry out rollbacks, with approval for destructive ones.</p></li>
+      <li class="cols"><span class="dot hollow" aria-hidden="true"></span><h4><span class="number">8</span> Global safety<i class="leader" aria-hidden="true"></i></h4><p class="aside">Throttle or pause work when the fleet is under pressure.</p></li>
+    </ol>
+    <ol role="list" start="9">
+      <li class="cols last"><span class="dot hollow" aria-hidden="true"></span><h3><span class="number">9</span> GitOps and ecosystem<i class="leader" aria-hidden="true"></i></h3><p class="aside">GitHub Action, Kubernetes and Helm packaging, dashboards.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="band">
-  <div class="split">
-    <div>
-      <h2>Fail-safe by design</h2>
-      <p class="lead">These rules come from the project’s failure model, which requires tests for crashes, network partitions and workers that return late.</p>
-      <p><a href="https://github.com/tupora/ghostfleet/blob/main/docs/failure-model.md">Read the failure model</a></p>
+<section class="band light" id="contributing">
+  <h2 class="band-head">Contributing</h2>
+  <div class="commands">
+    <div class="command cols">
+      <pre><code><span>git clone https://github.com/tupora/<wbr>ghostfleet</span><i class="leader" aria-hidden="true"></i></code><code>cd ghostfleet</code></pre>
+      <p class="aside">Start with the <a href="https://github.com/tupora/ghostfleet/blob/main/CONTRIBUTING.md">contributing guide</a> and the <a href="https://github.com/tupora/ghostfleet/blob/main/docs/architecture.md">architecture</a>.</p>
     </div>
-    <ul role="list" class="facts">
-      <li><b>Single ownership.</b> One worker owns a migration at a time. A worker whose lease has been replaced cannot make changes.</li>
-      <li><b>Drift protection.</b> If a database does not match its expected schema, the migration is blocked by default.</li>
-      <li><b>Explicit plans.</b> Every plan names its starting schema and its resulting schema.</li>
-      <li><b>Accurate rollback labels.</b> A rollback that would destroy data is never labeled safe.</li>
-      <li><b>Immutable history.</b> The record of a completed deployment cannot be changed.</li>
-    </ul>
+    <div class="command cols">
+      <pre><code><span>cp .env.example .env</span><i class="leader" aria-hidden="true"></i></code><code>make check</code><code>make build</code><code>make dev-up</code></pre>
+      <p class="aside">Development requires the toolchain listed in the <a href="https://github.com/tupora/ghostfleet#development">README</a>, and Docker with Compose for the integration databases.</p>
+    </div>
   </div>
-</section>
-
-<section class="band tint" id="compare">
-  <h2>Choosing the right approach</h2>
-  <p class="lead">GhostFleet is not usable yet. For production changes today, choose one of these established tools.</p>
-  <table class="stack compare">
-    <thead><tr><th scope="col">Alternative</th><th scope="col">Suited today to</th><th scope="col">GhostFleet’s planned focus</th></tr></thead>
-    <tbody>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://github.com/github/gh-ost">gh&#8209;ost</a>, <a href="https://docs.percona.com/percona-toolkit/pt-online-schema-change.html">pt-online-schema-change</a></th>
-        <td data-l="Suited to">Changing one large MySQL table while it stays in use.</td>
-        <td data-l="GhostFleet">Planning, history and staged rollout across databases. GhostFleet is designed to run gh&#8209;ost, not to replace it.</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://www.skeema.io/docs/features/sharding/">Skeema</a></th>
-        <td data-l="Suited to">Declarative MySQL schemas across shards, from the command line.</td>
-        <td data-l="GhostFleet">A controller and workers with exclusive task ownership, and rollout batches gated by health checks.</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://atlasgo.io/guides/database-per-tenant/rollout">Atlas</a></th>
-        <td data-l="Suited to">Staged rollout across many databases, with drift detection. Atlas lists both as Pro features.</td>
-        <td data-l="GhostFleet">Similar goals for MySQL. The design centers on rejecting outdated workers and pausing when state is uncertain.</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://documentation.red-gate.com/fd">Flyway</a>, <a href="https://docs.liquibase.com/">Liquibase</a></th>
-        <td data-l="Suited to">Versioned migrations across many database systems.</td>
-        <td data-l="GhostFleet">Staged rollout across many MySQL databases, tracked by a controller, with a data-risk label on every rollback plan.</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://docs.bytebase.com/change-database/batch-change">Bytebase</a></th>
-        <td data-l="Suited to">Reviewing and rolling out changes through a web interface.</td>
-        <td data-l="GhostFleet">A MySQL-first design that stops when state is uncertain. The roadmap has no web interface for reviewing changes.</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<section class="band" id="roadmap">
-  <h2>Roadmap</h2>
-  <p class="lead">Phases 1 to 4 deliver the first usable version, for one database at a time. Phases 5 to 8 extend it to fleets.</p>
-  <ol role="list" class="phases" start="0">
-    <li class="now" aria-current="step"><b>Foundation</b><span><b>Current.</b> Build, storage, API and test groundwork. All of its planned issues are closed.</span></li>
-    <li><b>Schema foundation</b><span>Read a MySQL schema and give it a stable fingerprint. This is next.</span></li>
-    <li><b>Diff and versioning</b><span>Compare schemas, track versions and detect drift.</span></li>
-    <li><b>Migration planning</b><span>Forward and rollback plans that state their risks.</span></li>
-    <li><b>Single-target execution</b><span>Run changes on one database, with pause, resume and recovery.</span></li>
-    <li><b>Distributed execution</b><span>Many workers, with leases and failover.</span></li>
-    <li><b>Rollout and cutover</b><span>Canaries, health checks and manual approval.</span></li>
-    <li><b>Rollback</b><span>Carry out rollbacks, with approval for destructive ones.</span></li>
-    <li><b>Global safety</b><span>Throttle or pause work when the fleet is under pressure.</span></li>
-    <li><b>GitOps and ecosystem</b><span>GitHub Action, Kubernetes and Helm packaging, dashboards.</span></li>
-  </ol>
-  <p><a href="https://github.com/tupora/ghostfleet/blob/main/docs/roadmap.md">View the exit criteria for each phase</a></p>
-</section>
-
-<section class="band tint">
-  <div class="split">
-    <div>
-      <h2>Contributing</h2>
-      <p class="lead">Development requires the toolchain listed in the <a href="https://github.com/tupora/ghostfleet#development">README</a>, and Docker with Compose for the integration databases.</p>
-      <p>Start with the <a href="https://github.com/tupora/ghostfleet/blob/main/CONTRIBUTING.md">contributing guide</a> and the <a href="https://github.com/tupora/ghostfleet/blob/main/docs/architecture.md">architecture</a>. The repository does not include a license yet, so contact the maintainers before reusing the code.</p>
-    </div>
-    <pre><code>git clone https://github.com/tupora/ghostfleet
-cd ghostfleet
-cp .env.example .env
-make check
-make build
-make dev-up</code></pre>
+  <div class="band-head cols ruled" id="license">
+    <h2>No license yet</h2>
+    <p class="aside">The repository does not include a license yet, so contact the maintainers before reusing the code.</p>
   </div>
 </section>
 </main>
 
-<footer class="band">
-  <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+<footer class="footer">
+  <a class="brand" href="../"><svg viewBox="126 99 208 262" width="27" height="34" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
   <nav aria-label="Footer">
     <a href="../tp-archiver/">tp-archiver</a>
     <a href="../tp-tuner/">tp-tuner</a>
-    <a href="./">GhostFleet</a>
+    <a href="./" aria-current="page">GhostFleet</a>
     <a href="../design-system/">Design system</a>
     <a href="https://github.com/tupora">GitHub</a>
   </nav>

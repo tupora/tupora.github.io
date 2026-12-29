@@ -14,229 +14,430 @@
 <link rel="icon" href="../assets/tp-archiver-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../design-system/color/colors.css?v=3">
-<link rel="stylesheet" href="../design-system/identity/typography.css?v=3">
-<link rel="stylesheet" href="../design-system/motion/motion.css?v=3">
-<link rel="stylesheet" href="../design-system/website/components.css?v=3">
-<script src="../site.js?v=3" defer></script>
-<script src="../design-system/motion/motion.js?v=3" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../design-system/color/colors.css?v=4">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=4">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=4">
+<link rel="stylesheet" href="../design-system/website/components.css?v=4">
+<style>
+  /* The label beside the return track of the route */
+  .return-label { position: absolute; top: .875rem; left: calc(var(--unit) * .33 - 25px); font-size: 1rem; font-weight: var(--weight-bold); line-height: 1.5; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .return-arrow { position: absolute; top: 7.375rem; left: 0; width: var(--unit); height: var(--unit); }
+</style>
+<script src="../site.js?v=4" defer></script>
+<script src="../design-system/motion/motion.js?v=4" defer></script>
 </head>
-<body>
+<body class="on-navy line-archiver">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero product band">
-  <header>
-    <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Main">
-      <a href="./" aria-current="page">tp-archiver</a>
-      <a href="../tp-tuner/">tp-tuner</a>
-      <a href="../ghostfleet/">GhostFleet</a>
-      <a href="https://github.com/tupora">GitHub</a>
-    </nav>
-  </header>
-  <div class="pair">
-    <div>
-      <h1>tp-archiver</h1>
-      <p>Moves aged rows from live MySQL databases to Parquet or JSONL files on S3. By default, rows are deleted only after the copy is verified.</p>
-      <p><span class="status">Early stage</span> Evaluate it on a copy of your data first.</p>
-      <p class="actions"><a class="button" href="#start">Get started</a> <a href="https://github.com/tupora/tp-archiver">View on GitHub</a></p>
-    </div>
-    <svg viewBox="0 0 560 410" role="img" aria-label="An orders table in MySQL keeps its four recent rows. Three rows older than 90 days have moved to Parquet files in S3.">
-      <g font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#fff">
-        <text x="0" y="24">orders in MySQL</text>
-        <text x="330" y="24">Parquet in S3</text>
-      </g>
-      <text x="330" y="224" font-family="Inter, Arial, sans-serif" font-size="22" fill="#d3daf6">Older than 90 days</text>
-      <g fill="#fff">
-        <circle cx="13" cy="70" r="13"/><rect x="42" y="57" width="96" height="26" rx="13"/><rect x="154" y="57" width="70" height="26" rx="13"/>
-        <circle cx="13" cy="120" r="13"/><rect x="42" y="107" width="68" height="26" rx="13"/><rect x="126" y="107" width="98" height="26" rx="13"/>
-        <circle cx="13" cy="170" r="13"/><rect x="42" y="157" width="112" height="26" rx="13"/><circle cx="183" cy="170" r="13"/>
-        <circle cx="13" cy="220" r="13"/><rect x="42" y="207" width="84" height="26" rx="13"/><rect x="142" y="207" width="82" height="26" rx="13"/>
-      </g>
-      <g fill="none" stroke="#7f8fd4" stroke-width="2.5" stroke-dasharray="6 5">
-        <circle cx="13" cy="270" r="11.5"/><rect x="43" y="258" width="94" height="24" rx="12"/><circle cx="167" cy="270" r="11.5"/>
-        <circle cx="13" cy="320" r="11.5"/><rect x="43" y="308" width="66" height="24" rx="12"/><rect x="127" y="308" width="96" height="24" rx="12"/>
-        <circle cx="13" cy="370" r="11.5"/><rect x="43" y="358" width="82" height="24" rx="12"/><circle cx="155" cy="370" r="11.5"/>
-      </g>
-      <path d="M250 320h46m-14-14 14 14-14 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <g fill="#54E0C0">
-        <circle cx="343" cy="270" r="13"/><rect x="372" y="257" width="96" height="26" rx="13"/><circle cx="497" cy="270" r="13"/>
-        <circle cx="343" cy="320" r="13"/><rect x="372" y="307" width="68" height="26" rx="13"/><rect x="456" y="307" width="98" height="26" rx="13"/>
-        <circle cx="343" cy="370" r="13"/><rect x="372" y="357" width="84" height="26" rx="13"/><circle cx="485" cy="370" r="13"/>
-      </g>
-    </svg>
-  </div>
-</div>
+<header class="masthead">
+  <a class="brand" href="../"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Main">
+    <a href="./" aria-current="page">tp-archiver</a>
+    <a href="../tp-tuner/">tp-tuner</a>
+    <a href="../ghostfleet/">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</header>
 
 <main id="main">
-<section class="band" id="why">
-  <h2>Why we built tp-archiver</h2>
-  <p class="lead">Production tables accumulate rows that are no longer needed online but must still be kept. Moving them out is risky, because the copy and the delete are separate steps, and a mistake between them can be permanent.</p>
-  <table class="stack why">
-    <thead><tr><th scope="col">Engineering problem</th><th scope="col">How tp-archiver addresses it</th></tr></thead>
-    <tbody>
-      <tr>
-        <td data-l="Problem"><b>Deleting before the copy is proven.</b> If an export is incomplete and the delete runs anyway, the data is lost.</td>
-        <td data-l="Approach">In the default archive mode, reads each file back and compares its checksum before deleting any row in that chunk.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>Export and delete select different rows.</b> A filter such as “older than 90 days” can match more rows by the time the delete runs.</td>
-        <td data-l="Approach">Deletes by the keys it archived, and applies the filter again so that rows that no longer match are kept.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>Large deletes strain production.</b> On a large InnoDB table, a single DELETE of many rows <a href="https://dev.mysql.com/doc/refman/8.4/en/delete.html">can exceed the lock table size</a>.</td>
-        <td data-l="Approach">Works in chunks of 1,000 rows by default, with optional pauses, a run-time limit and a replica lag limit.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>Exports land in the wrong place.</b> In standard MySQL, <code>SELECT ... INTO OUTFILE</code> <a href="https://dev.mysql.com/doc/refman/8.4/en/select-into.html">writes to the database host</a>, so reaching object storage takes another step.</td>
-        <td data-l="Approach">Reads over a normal MySQL connection and writes Parquet or JSONL directly to S3 or a local path.</td>
-      </tr>
-    </tbody>
-  </table>
+<section class="opener cols">
+  <div>
+    <div class="tool-name" style="--mark:clamp(56px,6.7vw,96px)">
+      <svg viewBox="50 61 240 218" width="96" height="87" aria-hidden="true"><path fill="currentColor" d="M54 65H190A40 40 0 0 1 230 105V123H54ZM54 141H230V199H54Z"/><path fill="#54e0c0" d="M110 217H286V235A40 40 0 0 1 246 275H110Z"/></svg>
+      <h1>tp-archiver</h1>
+    </div>
+    <p class="status"><b>Early stage.</b> Evaluate it on a copy of your data first.</p>
+  </div>
+  <div class="aside">
+    <p>Moves aged rows from live MySQL databases to Parquet or JSONL files on S3. By default, rows are deleted only after the copy is verified.</p>
+    <p class="actions"><a class="button" href="#start">Get started</a> <a href="https://github.com/tupora/tp-archiver">View on GitHub</a></p>
+  </div>
 </section>
 
-<section class="band arch" id="how" data-scene="How it works">
-  <h2>How tp-archiver works</h2>
-  <p class="lead">Rows move in chunks. In archive mode, each chunk is written, read back and compared before any of its rows is removed from the database.</p>
-  <div class="arch-body">
-    <div>
-      <svg viewBox="0 0 560 528" role="img" aria-label="Architecture: a scheduler starts tp-archiver, which can check the lag of an optional replica. tp-archiver reads rows from MySQL, writes them to storage, reads the file back to verify it, records a manifest and a checkpoint, and then deletes the rows from MySQL.">
-        <path class="edge" data-on="1" d="M120 57v33m-8-8 8 8 8-8"/>
-        <path class="edge" data-on="1" d="M440 57v33m-8-8 8 8 8-8"/>
-        <path class="edge" data-on="2" d="M62 284v-67m-8 8 8-8 8 8"/>
-        <path class="edge" data-on="6" d="M152 215v67m-8-8 8 8 8-8"/>
-        <path class="edge" data-on="3 5" d="M372 215v67m-8-8 8 8 8-8"/>
-        <path class="edge" data-on="4" d="M476 284v-67m-8 8 8-8 8 8"/>
-        <text class="small" x="76" y="255">read</text>
-        <text class="small" x="166" y="255">delete</text>
-        <text class="small" x="386" y="255">write</text>
-        <text class="small" x="490" y="255">verify</text>
+<!-- The job file, wired to the route, in three arrangements: 1200px wide from 1264, 932px wide from 1000, and a list below that.
+     Every stop sits on the centre of a line of the file, and stops are three lines apart. Each group of lines has one wire.
+     The return line is drawn over the rows that travel, so they slide under it, and under the stops, at Read. -->
+<section class="scene" id="config" data-scene="Route of one chunk" data-play="once" data-rest="drawing">
+  <h2>A complete job file, wired to its route. With <code>mode: archive</code>, the default, the line turns mint once a file is verified. Only then are its rows deleted.</h2>
 
-        <rect class="node" data-on="1" x="1" y="1" width="238" height="52" rx="16"/>
-        <text class="mid" x="120" y="34">Scheduler</text>
-        <rect class="node maybe" data-on="1" x="321" y="1" width="238" height="52" rx="16"/>
-        <text class="mid" x="440" y="34">Replica (optional)</text>
-
-        <rect class="node" data-on="1 2 3 4 5 6" x="1" y="97" width="558" height="114" rx="16"/>
-        <text x="20" y="133">tp-archiver</text>
-        <text class="value show" data-on="4 5 6" data-wait="arrive" x="20" y="186">SHA-256 match</text>
-        <g class="old show" data-on="2 3 4 5" data-wait="arrive">
-          <circle cx="408" cy="128" r="8"/><rect x="424" y="120" width="62" height="16" rx="8"/><rect x="494" y="120" width="40" height="16" rx="8"/>
-          <circle cx="408" cy="154" r="8"/><rect x="424" y="146" width="42" height="16" rx="8"/><rect x="474" y="146" width="60" height="16" rx="8"/>
-          <circle cx="408" cy="180" r="8"/><rect x="424" y="172" width="54" height="16" rx="8"/><circle cx="494" cy="180" r="8"/>
-        </g>
-
-        <rect class="node" data-on="2 6" x="1" y="289" width="238" height="238" rx="16"/>
-        <text x="20" y="325">MySQL</text>
-        <g class="row">
-          <circle cx="30" cy="354" r="8"/><rect x="46" y="346" width="82" height="16" rx="8"/><rect x="136" y="346" width="60" height="16" rx="8"/>
-          <circle cx="30" cy="382" r="8"/><rect x="46" y="374" width="58" height="16" rx="8"/><rect x="112" y="374" width="84" height="16" rx="8"/>
-          <circle cx="30" cy="410" r="8"/><rect x="46" y="402" width="96" height="16" rx="8"/><circle cx="158" cy="410" r="8"/>
-        </g>
-        <g class="empty">
-          <circle cx="30" cy="438" r="7"/><rect x="47" y="431" width="80" height="14" rx="7"/><rect x="137" y="431" width="50" height="14" rx="7"/>
-          <circle cx="30" cy="466" r="7"/><rect x="47" y="459" width="56" height="14" rx="7"/><rect x="113" y="459" width="82" height="14" rx="7"/>
-          <circle cx="30" cy="494" r="7"/><rect x="47" y="487" width="70" height="14" rx="7"/><circle cx="134" cy="494" r="7"/>
-        </g>
-        <g class="old show" data-on="1 2 3 4 5" data-wait="arrive">
-          <circle cx="30" cy="438" r="8"/><rect x="46" y="430" width="82" height="16" rx="8"/><rect x="136" y="430" width="52" height="16" rx="8"/>
-          <circle cx="30" cy="466" r="8"/><rect x="46" y="458" width="58" height="16" rx="8"/><rect x="112" y="458" width="84" height="16" rx="8"/>
-          <circle cx="30" cy="494" r="8"/><rect x="46" y="486" width="72" height="16" rx="8"/><circle cx="134" cy="494" r="8"/>
-        </g>
-
-        <rect class="node" data-on="3 4 5" x="321" y="289" width="238" height="238" rx="16"/>
-        <text x="340" y="325">Storage</text>
-        <g class="old show" data-on="3 4 5 6" data-wait="arrive">
-          <circle cx="350" cy="354" r="8"/><rect x="366" y="346" width="82" height="16" rx="8"/><rect x="456" y="346" width="52" height="16" rx="8"/>
-          <circle cx="350" cy="382" r="8"/><rect x="366" y="374" width="58" height="16" rx="8"/><rect x="432" y="374" width="84" height="16" rx="8"/>
-          <circle cx="350" cy="410" r="8"/><rect x="366" y="402" width="72" height="16" rx="8"/><circle cx="454" cy="410" r="8"/>
-        </g>
-        <g class="show" data-on="4 5 6" data-wait="arrive"><circle class="old" cx="528" cy="319" r="14"/><path class="tick" d="m522 319 4 5 8-9"/></g>
-        <g class="show" data-on="5 6" data-wait="arrive"><rect class="chip" x="340" y="432" width="200" height="36" rx="18"/><text class="small mid" x="440" y="456">Manifest</text></g>
-        <g class="show" data-on="5 6" data-wait="1900"><rect class="chip" x="340" y="476" width="200" height="36" rx="18"/><text class="small mid" x="440" y="500">Checkpoint</text></g>
-
-        <circle class="packet" data-on="1" data-path="120,50 120,104" r="9"/>
-        <circle class="packet" data-on="1" data-path="440,50 440,104" data-wait="800" r="9"/>
-        <g class="packet" data-on="2" data-path="62,300 62,196"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-        <g class="packet" data-on="3" data-path="372,196 372,300"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-        <g class="packet" data-on="4" data-path="476,300 476,196"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-        <circle class="packet" data-on="5" data-path="372,205 372,295" r="9"/>
-        <circle class="packet" data-on="5" data-path="372,205 372,295" data-wait="1000" r="9"/>
-        <circle class="packet" data-on="6" data-path="152,205 152,295" r="9"/>
-      </svg>
-    </div>
-    <ol role="list" class="stages">
-      <li data-time="8100"><b>Start</b>A CronJob, Argo, a CI pipeline or cron starts the job. If a replica lag limit is set, reading pauses while the lag is above it.</li>
-      <li><b>Read</b>Reads up to 1,000 matching rows by default, over a normal MySQL connection.</li>
-      <li data-time="4800"><b>Write</b>Writes the chunk to S3 or a local path as one Parquet or JSONL file.</li>
-      <li data-time="6300"><b>Verify</b>Reads the file back and compares SHA-256 checksums. A mismatch stops the run, and the chunk’s rows stay in MySQL.</li>
-      <li><b>Record</b>Writes a manifest with the row count and checksum, then saves the checkpoint.</li>
-      <li data-time="6600"><b>Delete</b>Deletes the chunk’s rows by key and applies the filter again. The job repeats this until no matching rows are left.</li>
+  <div class="figure wide" style="height:636px">
+    <svg viewBox="0 0 1200 636" width="1200" height="636" aria-hidden="true">
+      <path class="track" d="M824 80V368"/><path class="track unlit" d="M824 368V560"/><path class="track done lit" data-on="4 5 6" data-wait="stagger travel" d="M824 368V560"/>
+      <path class="bar fault" d="M840 395H869M871 384V406"/>
+      <circle class="packet" data-on="5" data-path="824,395 824,464" r="9"/><circle class="packet" data-on="6" data-path="824,464 824,560" r="9"/>
+      <g class="packet rows" data-on="2" data-wait="state" data-path="824,114 824,176"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+      <g class="packet rows" data-on="3" data-wait="state" data-path="824,176 824,272"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+      <g class="packet rows" data-on="4" data-wait="stagger" data-path="824,272 824,368"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+      <path class="return" d="M824 560V592L850 618H1158L1184 592V168L1158 142H858L824 176"/><circle class="packet" data-on="6" data-wait="1300" data-for="1700" data-path="824,560 824,592 850,618 1158,618 1184,592 1184,168 1158,142 858,142 824,176" r="9"/>
+      <path class="arrow" d="M1170 380L1184 354L1198 380ZM1076 130L1053 142L1076 154Z"/>
+      <g class="halo"><circle cx="824" cy="80" r="19"/><circle cx="824" cy="176" r="19"/><circle cx="824" cy="272" r="19"/><circle cx="824" cy="464" r="19"/><circle cx="824" cy="560" r="19"/></g>
+      <path class="wire" data-on="1" d="M209 80H812"/>
+      <path class="wire" data-on="2" d="M639 144H648V336H639M648 176H812"/>
+      <path class="wire" data-on="3" d="M307 368H316V496H307M316 432H715L728 419V285L741 272H812"/>
+      <path class="casing" stroke-width="15" d="M172 272H683L696 285V547L709 560H812"/><path class="wire" data-on="6" d="M172 272H683L696 285V547L709 560H812"/>
+      <path class="casing" stroke-width="17" d="M760 129V351"/><path class="wire done" data-on="4" d="M220 112H747L760 125V355L773 368H808"/>
+      <circle class="packet" data-on="1" data-wait="state" data-path="222,80 824,80" r="9"/><circle class="packet done" data-on="4" data-path="205,112 747,112 760,125 760,355 773,368 824,368" r="9"/>
+      <g class="stop"><circle cx="824" cy="80" r="13"/><circle cx="824" cy="176" r="13"/><circle cx="824" cy="272" r="13"/></g>
+      <g class="stop unlit"><circle cx="824" cy="464" r="13"/><circle cx="824" cy="560" r="13"/></g>
+      <circle class="stop done show" data-on="4 5 6" data-wait="2100" cx="824" cy="464" r="13"/><circle class="stop done show" data-on="4 5 6" data-wait="2600" cx="824" cy="560" r="13"/>
+      <circle class="sign late" data-on="1" data-wait="state arrive" data-leave="0" cx="824" cy="80" r="3.5"/>
+      <path class="sign late" data-on="2" data-wait="state arrive" data-leave="state" d="M818 171H830M818 176H826M818 181H828"/>
+      <path class="sign late" data-on="3" data-wait="state arrive" data-leave="stagger" d="M818 267H830M818 272H826M818 277H828"/>
+      <circle class="sign late" data-on="5" data-wait="arrive" data-leave="0" cx="824" cy="464" r="3.5"/>
+      <circle class="sign late" data-on="6" data-wait="2900" cx="824" cy="176" r="3.5"/>
+      <path class="check late mark" data-on="6" data-wait="arrive" stroke-width="3.5" d="M818 560.5L822.5 565L830 555.5"/>
+      <rect class="signal" x="805" y="349" width="38" height="65" rx="5"/><circle class="stop unlit" cx="824" cy="368" r="10"/><circle class="stop done show" data-on="4 5 6" data-wait="stagger arrive" cx="824" cy="368" r="10"/><path class="check late mark" data-on="4 5 6" data-wait="stagger arrive" stroke-width="3" d="M818.9 368.4L822.7 372.2L829.1 364.2"/><circle class="stop fault" cx="824" cy="395" r="10"/>
+    </svg>
+    <span class="highlight line" data-on="4" aria-hidden="true" style="left:37px;top:97px;width:184px;height:30px"></span>
+    <pre><code><span class="line"><span class="key"># tp-archiver.yaml</span>
+<span class="key">jobs:</span></span>
+<span class="line" data-on="1">  - <span class="key">name:</span> orders</span>
+    <b>mode: archive</b>
+<span class="line" data-on="2">    <span class="key">source:</span>
+      <span class="key">driver:</span> mysql
+      <span class="key">dsn_env:</span> TP_MYSQL_DSN
+      <span class="key">table:</span> orders</span>
+<span class="line" data-on="2 6">      <span class="key">key:</span> id</span>
+<span class="line" data-on="2">      <span class="key">where:</span> "created_at &lt; NOW() - INTERVAL 90 DAY"
+      <span class="key">order_by:</span> created_at</span>
+<span class="line" data-on="3">    <span class="key">sink:</span>
+      <span class="key">driver:</span> s3
+      <span class="key">bucket:</span> my-archive
+      <span class="key">region:</span> us-east-1
+    <span class="key">format:</span> parquet</span></code></pre>
+    <ol role="list" class="stages" aria-label="The route of one chunk" style="--x:886px">
+      <li class="line" data-on="1" data-time="2600" style="top:62px"><b>Start</b>CronJob, Argo, CI or cron</li>
+      <li class="line" data-on="2" data-time="2600" style="top:158px"><b>Read</b>Up to 1,000 rows by default</li>
+      <li class="line" data-on="3" data-time="2600" style="top:254px"><b>Write</b>One file per chunk</li>
+      <li class="line" data-on="4" data-time="3200" style="top:350px"><b>Verify</b><span class="fault">Mismatch: the run stops</span></li>
+      <li class="line" data-on="5" data-time="2400" style="top:446px"><b>Record</b>Manifest, then checkpoint</li>
+      <li class="line" data-on="6" data-time="3800" style="top:542px"><b>Delete</b>By key, filter applied again</li>
     </ol>
+    <span class="tag" style="left:948px;top:602px">Next chunk</span>
   </div>
-  <div class="split after">
-    <p>If a step fails, the rows remain in the database, in the archive, or in both. A crash can archive a chunk twice, but it does not lose rows. After a failed run, remove duplicates by key when reading the archive.</p>
-    <p>Choose a filter that selects rows no longer being edited. If a row changes between the read and the delete but still matches, the archive holds the version that was read.</p>
+
+  <div class="figure medium" style="height:566px">
+    <svg viewBox="0 0 932 566" width="932" height="566" aria-hidden="true">
+      <path class="track" d="M642 70V322"/><path class="track unlit" d="M642 322V490"/><path class="track done lit" data-on="4 5 6" data-wait="stagger travel" d="M642 322V490"/>
+      <path class="bar fault" d="M658 349H677M679 338V360"/>
+      <circle class="packet" data-on="5" data-path="642,349 642,406" r="9"/><circle class="packet" data-on="6" data-path="642,406 642,490" r="9"/>
+      <g class="packet rows" data-on="2" data-wait="state" data-path="642,104 642,154"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+      <g class="packet rows" data-on="3" data-wait="state" data-path="642,154 642,238"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+      <g class="packet rows" data-on="4" data-wait="stagger" data-path="642,238 642,322"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+      <path class="return" d="M642 490V522L668 548H890L916 522V146L890 120H676L642 154"/><circle class="packet" data-on="6" data-wait="1300" data-for="1700" data-path="642,490 642,522 668,548 890,548 916,522 916,146 890,120 676,120 642,154" r="9"/>
+      <path class="arrow" d="M902 334L916 308L930 334ZM846 108L823 120L846 132Z"/>
+      <g class="halo"><circle cx="642" cy="70" r="19"/><circle cx="642" cy="154" r="19"/><circle cx="642" cy="238" r="19"/><circle cx="642" cy="406" r="19"/><circle cx="642" cy="490" r="19"/></g>
+      <path class="wire" data-on="1" d="M170 70H630"/>
+      <path class="wire" data-on="2" d="M509 126H518V294H509M518 154H630"/>
+      <path class="wire" data-on="3" d="M248 322H257V434H248M257 378H560L570 368V248L580 238H630"/>
+      <path class="casing" stroke-width="15" d="M140 238H538L548 248V480L558 490H630"/><path class="wire" data-on="6" d="M140 238H538L548 248V480L558 490H630"/>
+      <path class="casing" stroke-width="17" d="M592 112V308"/><path class="wire done" data-on="4" d="M179 98H582L592 108V312L602 322H626"/>
+      <circle class="packet" data-on="1" data-wait="state" data-path="183,70 642,70" r="9"/><circle class="packet done" data-on="4" data-path="163,98 582,98 592,108 592,312 602,322 642,322" r="9"/>
+      <g class="stop"><circle cx="642" cy="70" r="13"/><circle cx="642" cy="154" r="13"/><circle cx="642" cy="238" r="13"/></g>
+      <g class="stop unlit"><circle cx="642" cy="406" r="13"/><circle cx="642" cy="490" r="13"/></g>
+      <circle class="stop done show" data-on="4 5 6" data-wait="2100" cx="642" cy="406" r="13"/><circle class="stop done show" data-on="4 5 6" data-wait="2600" cx="642" cy="490" r="13"/>
+      <circle class="sign late" data-on="1" data-wait="state arrive" data-leave="0" cx="642" cy="70" r="3.5"/>
+      <path class="sign late" data-on="2" data-wait="state arrive" data-leave="state" d="M636 149H648M636 154H644M636 159H646"/>
+      <path class="sign late" data-on="3" data-wait="state arrive" data-leave="stagger" d="M636 233H648M636 238H644M636 243H646"/>
+      <circle class="sign late" data-on="5" data-wait="arrive" data-leave="0" cx="642" cy="406" r="3.5"/>
+      <circle class="sign late" data-on="6" data-wait="2900" cx="642" cy="154" r="3.5"/>
+      <path class="check late mark" data-on="6" data-wait="arrive" stroke-width="3.5" d="M636 490.5L640.5 495L648 485.5"/>
+      <rect class="signal" x="623" y="303" width="38" height="65" rx="5"/><circle class="stop unlit" cx="642" cy="322" r="10"/><circle class="stop done show" data-on="4 5 6" data-wait="stagger arrive" cx="642" cy="322" r="10"/><path class="check late mark" data-on="4 5 6" data-wait="stagger arrive" stroke-width="3" d="M636.9 322.4L640.7 326.2L647.1 318.2"/><circle class="stop fault" cx="642" cy="349" r="10"/>
+    </svg>
+    <span class="highlight line" data-on="4" aria-hidden="true" style="left:27px;top:85px;width:152px;height:26px"></span>
+    <pre><code><span class="line"><span class="key"># tp-archiver.yaml</span>
+<span class="key">jobs:</span></span>
+<span class="line" data-on="1">  - <span class="key">name:</span> orders</span>
+    <b>mode: archive</b>
+<span class="line" data-on="2">    <span class="key">source:</span>
+      <span class="key">driver:</span> mysql
+      <span class="key">dsn_env:</span> TP_MYSQL_DSN
+      <span class="key">table:</span> orders</span>
+<span class="line" data-on="2 6">      <span class="key">key:</span> id</span>
+<span class="line" data-on="2">      <span class="key">where:</span> "created_at &lt; NOW() - INTERVAL 90 DAY"
+      <span class="key">order_by:</span> created_at</span>
+<span class="line" data-on="3">    <span class="key">sink:</span>
+      <span class="key">driver:</span> s3
+      <span class="key">bucket:</span> my-archive
+      <span class="key">region:</span> us-east-1
+    <span class="key">format:</span> parquet</span></code></pre>
+    <ol role="list" class="stages" aria-label="The route of one chunk" style="--x:694px">
+      <li class="line" data-on="1" data-time="2600" style="top:52px"><b>Start</b>CronJob, Argo, CI or cron</li>
+      <li class="line" data-on="2" data-time="2600" style="top:136px"><b>Read</b>Up to 1,000 rows by default</li>
+      <li class="line" data-on="3" data-time="2600" style="top:220px"><b>Write</b>One file per chunk</li>
+      <li class="line" data-on="4" data-time="3200" style="top:304px"><b>Verify</b><span class="fault">Mismatch: the run stops</span></li>
+      <li class="line" data-on="5" data-time="2400" style="top:388px"><b>Record</b>Manifest, then checkpoint</li>
+      <li class="line" data-on="6" data-time="3800" style="top:472px"><b>Delete</b>By key, filter applied again</li>
+    </ol>
+    <span class="tag" style="left:723px;top:532px">Next chunk</span>
+  </div>
+
+  <ol role="list" class="figure narrow stages stop-list" aria-label="The route of one chunk, with the config lines for each stop">
+    <li data-time="2600">
+      <span class="track" aria-hidden="true" style="top:1rem"></span>
+      <svg class="packet" data-on="2" data-wait="state" data-path="0,30 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+      <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="1" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/><circle class="sign late" data-on="1" data-wait="state arrive" data-leave="0" cx="14" cy="16" r="4.5"/><circle class="packet" data-on="1" data-wait="state" data-path="50,50 43,50 14,16" r="8"/></svg>
+      <div class="stop-line line" data-on="1"><b>Start</b><span>CronJob, Argo, CI or cron</span></div>
+      <pre class="file-lines line" data-on="1"><code><span class="key">name:</span> orders</code></pre>
+    </li>
+    <li data-time="2600">
+      <span class="track" aria-hidden="true"></span>
+      <svg class="packet" data-on="3" data-wait="state" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+      <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="2" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="2" data-wait="state arrive" data-leave="state" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+      <div class="stop-line line" data-on="2"><b>Read</b><span>Up to 1,000 rows by default</span></div>
+      <div class="file-lines"><span class="bracket wire" data-on="2" aria-hidden="true"></span><pre class="line" data-on="2"><code><span class="key">source:</span></code><code class="in"><span class="key">driver:</span> mysql</code><code class="in"><span class="key">dsn_env:</span> TP_MYSQL_DSN</code><code class="in"><span class="key">table:</span> orders</code><code class="in"><span class="key">where:</span> "created_at &lt; NOW() - INTERVAL 90 DAY"</code><code class="in"><span class="key">order_by:</span> created_at</code></pre></div>
+    </li>
+    <li data-time="2600">
+      <span class="track" aria-hidden="true"></span>
+      <svg class="packet" data-on="4" data-wait="stagger" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+      <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="3" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="3" data-wait="state arrive" data-leave="stagger" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+      <div class="stop-line line" data-on="3"><b>Write</b><span>One file per chunk</span></div>
+      <div class="file-lines"><span class="bracket wire" data-on="3" aria-hidden="true"></span><pre class="line" data-on="3"><code><span class="key">sink:</span></code><code class="in"><span class="key">driver:</span> s3</code><code class="in"><span class="key">bucket:</span> my-archive</code><code class="in"><span class="key">region:</span> us-east-1</code><code><span class="key">format:</span> parquet</code></pre></div>
+    </li>
+    <li data-time="3200">
+      <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span><span class="track unlit" aria-hidden="true" style="top:1rem"></span><span class="track done lit" data-on="4 5 6" data-wait="stagger travel" aria-hidden="true" style="--for:600ms;--with:ease-in;top:1rem"></span>
+      <svg class="packet" data-on="5" data-path="0,68 0,100%" aria-hidden="true"><circle class="bead" cx="14" r="8"/></svg>
+      <svg viewBox="0 0 54 110" width="54" height="110" aria-hidden="true"><path class="wire done" data-on="4" d="M14 16L43 50H52"/><path class="bar fault" d="M14 84H44M46 73V95"/><circle class="packet done" data-on="4" data-path="52,50 43,50 14,16" r="8"/><rect class="signal" x="0" y="1" width="28" height="98" rx="5"/><circle class="stop unlit" cx="14" cy="16" r="8"/><circle class="stop done show" data-on="4 5 6" data-wait="stagger arrive" cx="14" cy="16" r="8"/><path class="check late mark" data-on="4 5 6" data-wait="stagger arrive" stroke-width="2.5" d="M9.8 16.4L13 19.5L18.2 12.8"/><circle class="stop fault" cx="14" cy="84" r="8"/></svg>
+      <div class="stop-line line" data-on="4"><b>Verify</b></div>
+      <div class="file-lines"><pre class="highlighted"><code><span class="highlight line" data-on="4" aria-hidden="true"></span><span>mode: archive</span></code></pre></div>
+      <p class="fault line" data-on="4" style="margin-top:.5625rem">Mismatch: the run stops</p>
+    </li>
+    <li data-time="2400">
+      <span class="track unlit" aria-hidden="true"></span><span class="track done lit" data-on="4 5 6" data-wait="2300" aria-hidden="true" style="--for:300ms;--with:linear"></span>
+      <svg class="packet" data-on="6" data-path="0,0 0,100%" aria-hidden="true"><circle class="bead" cx="14" r="8"/></svg>
+      <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop unlit" cx="14" cy="16" r="11"/><circle class="stop done show" data-on="4 5 6" data-wait="2300" cx="14" cy="16" r="11"/><circle class="sign late" data-on="5" data-wait="arrive" data-leave="0" cx="14" cy="16" r="4.5"/></svg>
+      <div class="stop-line line" data-on="5"><b>Record</b><span>Manifest, then checkpoint</span></div>
+    </li>
+    <li data-time="2800">
+      <span class="track unlit" aria-hidden="true" style="bottom:auto;height:1rem"></span><span class="track done lit" data-on="4 5 6" data-wait="2600" aria-hidden="true" style="--for:100ms;--with:ease-out;bottom:auto;height:1rem"></span>
+      <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="6" d="M14 16L43 50H50"/><circle class="stop unlit" cx="14" cy="16" r="11"/><circle class="stop done show" data-on="4 5 6" data-wait="2600" cx="14" cy="16" r="11"/><path class="check late mark" data-on="6" data-wait="arrive" stroke-width="3" d="M8.9 16.4L12.7 20.3L19.1 12.2"/></svg>
+      <div class="stop-line line" data-on="6"><b>Delete</b><span>Filter applied again</span></div>
+      <pre class="file-lines line" data-on="6"><code><span class="key">key:</span> id</code></pre>
+      <p class="line" data-on="6" data-wait="1300">Then back to Read for the next chunk.</p>
+    </li>
+  </ol>
+
+  <div class="controls" data-copy="#config .figure pre" data-copy-label="Copy job file"></div>
+</section>
+
+<section class="route" id="how">
+  <div class="route-head cols">
+    <h2 id="why">Why we built <span class="nowrap">tp-archiver</span>,<br>and how it works</h2>
+    <div class="aside">
+      <p>Production tables accumulate rows that are no longer needed online but must still be kept. Moving them out is risky, because the copy and the delete are separate steps, and a mistake between them can be permanent.</p>
+      <p>Follow one chunk of rows down the line in the default archive mode. Where config settings apply to a stop, they are named there. The panels hold the four problems tp-archiver was built for, each at the stop that answers it.</p>
+    </div>
+  </div>
+
+  <ol role="list" class="stops">
+    <li>
+      <div class="stretch">
+        <span class="rail first" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><circle class="stop" cx="160" cy="70" r="29"/></svg>
+        <div class="cols">
+          <h3 class="stop-name">Start <code>name</code><i class="leader" aria-hidden="true"></i></h3>
+          <p class="aside">A CronJob, Argo, a CI pipeline or cron starts the job. From a terminal, you run it by name: <code class="nowrap">tp-archiver run orders</code>.</p>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch">
+        <span class="rail return" aria-hidden="true" style="top:calc(var(--unit)*1.55)"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><path class="return" d="M50 160V125L105 70H160"/></svg>
+        <span class="rail" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><path class="wire" d="M160 70L275 185H335"/><circle class="stop" cx="160" cy="70" r="29"/></svg>
+        <h3 class="stop-name">Read</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>source, where, order_by</code><i class="leader" aria-hidden="true"></i></p>
+            <div class="panel">
+              <h4>Large deletes strain production</h4>
+              <p>On a large InnoDB table, a single DELETE of many rows <a href="https://dev.mysql.com/doc/refman/8.4/en/delete.html">can exceed the lock table size</a>. <span class="nowrap">tp-archiver</span> works in chunks, with optional pauses, a run-time limit and a replica lag limit. Reading pauses while the lag is above that limit.</p>
+            </div>
+          </div>
+          <div class="aside">
+            <p>Reads up to 1,000 matching rows by default, over a normal MySQL connection. That is one chunk. The connection string comes from an environment variable, so it is not stored in the file.</p>
+            <p>Use <code>order_by</code> only when the column is indexed, never NULL and grows with the key, as in an <span class="nowrap">append-only</span> table. Omit it when the old rows are spread out, because it can slow the job down.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch">
+        <span class="rail return" aria-hidden="true"></span>
+        <span class="return-label">Next chunk</span>
+        <svg class="return-arrow" viewBox="0 0 40 40" aria-hidden="true"><path class="arrow" d="M3 33L20 4L37 33Z"/></svg>
+        <span class="rail" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><path class="wire" d="M160 70L275 185H335"/><circle class="stop" cx="160" cy="70" r="29"/></svg>
+        <h3 class="stop-name">Write</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>sink, format</code><i class="leader" aria-hidden="true"></i></p>
+            <div class="panel">
+              <h4>Exports land in the wrong place</h4>
+              <p>In standard MySQL, <code>SELECT ... INTO OUTFILE</code> <a href="https://dev.mysql.com/doc/refman/8.4/en/select-into.html">writes to the database host</a>, so reaching object storage takes another step.</p>
+            </div>
+          </div>
+          <div class="aside">
+            <p>Writes the chunk directly to the S3 bucket as one Parquet file. S3-compatible stores, a local path and JSONL files are also supported.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="gate on-mint">
+      <div class="stretch">
+        <span class="rail return" aria-hidden="true"></span>
+        <span class="rail first" aria-hidden="true"></span>
+        <span class="rail done" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><path class="wire" d="M160 70L275 185H335"/></svg>
+        <span class="siding" aria-hidden="true"></span>
+        <span class="lamps" aria-hidden="true"></span>
+        <h3 class="stop-name">Verify</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>mode: archive</code><i class="leader" aria-hidden="true"></i></p>
+            <p class="outcome">Mismatch</p>
+            <p>The run stops, and the chunk’s rows stay in MySQL.</p>
+          </div>
+          <div class="aside">
+            <p>Reads the file back and compares SHA-256 checksums before any row in that chunk is deleted. This is the default <a href="#modes">operating mode</a>.</p>
+            <div class="panel">
+              <h4>Deleting before the copy is proven</h4>
+              <p>If an export is incomplete and the delete runs anyway, the data is lost.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch after-gate">
+        <span class="rail return" aria-hidden="true"></span>
+        <span class="rail done" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><circle class="stop done" cx="160" cy="70" r="29"/></svg>
+        <div class="cols">
+          <h3 class="stop-name">Record</h3>
+          <p class="aside">Writes a manifest with the row count and checksum, then saves the checkpoint.</p>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch">
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true" style="overflow:visible"><path class="return" d="M50 -2V15L105 70H160"/></svg>
+        <span class="rail done" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><path class="wire" d="M160 70L275 185H335"/><circle class="stop done" cx="160" cy="70" r="29"/></svg>
+        <h3 class="stop-name">Delete</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>key, where</code><i class="leader" aria-hidden="true"></i></p>
+            <div class="panel">
+              <h4>Export and delete select different rows</h4>
+              <p>A filter such as “older than 90 days” can match more rows by the time the delete runs.</p>
+            </div>
+          </div>
+          <div class="aside">
+            <p>Deletes the chunk’s rows by the keys it archived, and applies the filter again so that rows that no longer match are kept. The job then returns to Read for the next chunk.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="route-end">
+    <div class="stretch">
+      <span class="rail done" aria-hidden="true"></span>
+      <span class="buffer done" aria-hidden="true"></span>
+      <p class="end-name">No matching rows left: the job ends</p>
+    </div>
+    <div class="two-up ruled">
+      <div>
+        <h3>If a step fails</h3>
+        <p>The rows remain in the database, in the archive, or in both. A crash can archive a chunk twice, but it does not lose rows. After a failed run, remove duplicates by key when reading the archive.</p>
+      </div>
+      <div>
+        <h3>If a row changes during the run</h3>
+        <p>Choose a filter that selects rows no longer being edited. If a row changes between the read and the delete but still matches, the archive holds the version that was read.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band" id="compare">
-  <h2>Choosing the right approach</h2>
-  <p class="lead">Established options remain the better choice for some workloads.</p>
-  <table class="stack compare">
-    <thead><tr><th scope="col">Alternative</th><th scope="col">Better suited to</th><th scope="col">What tp-archiver does differently</th></tr></thead>
-    <tbody>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://docs.percona.com/percona-toolkit/pt-archiver.html">pt-archiver</a></th>
-        <td data-l="Better for">Archiving into another MySQL table, watching several replicas, or teams that need a long-established tool.</td>
-        <td data-l="tp-archiver">Writes Parquet or JSONL directly to object storage, and reads each file back to verify it before deleting.</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-range.html">MySQL partitioning</a></th>
-        <td data-l="Better for">Tables already partitioned by date, where whole ranges expire together. Dropping a partition can be much more efficient than deleting rows.</td>
-        <td data-l="tp-archiver">Works without changing the table layout, and creates the archive in the same job.</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Alternative">Custom scripts</th>
-        <td data-l="Better for">Small, one-off clean-ups that can be checked by hand.</td>
-        <td data-l="tp-archiver">Provides verification, checkpoints, dry runs, JSON logs and exit codes as one repeatable job.</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<section class="band tint" id="benchmark">
-  <div class="split">
+<section class="band light joined" id="compare">
+  <h2>When another approach is the better choice</h2>
+  <div class="table-scroll" data-name="Comparison of alternatives">
+    <table>
+      <thead><tr><th scope="col" style="width:20%">Alternative</th><th scope="col" style="width:42%">Better suited to</th><th scope="col" style="width:38%">What tp-archiver does differently</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://docs.percona.com/percona-toolkit/pt-archiver.html">pt-archiver</a></th><td>Archiving into another MySQL table, watching several replicas, or teams that need a long-established tool.</td><td>Writes Parquet or JSONL directly to object storage, and reads each file back to verify it before deleting.</td></tr>
+        <tr><th scope="row"><a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-range.html">MySQL partitioning</a></th><td>Tables already partitioned by date, where whole ranges expire together. Dropping a partition can be much more efficient than deleting rows.</td><td>Works without changing the table layout, and creates the archive in the same job.</td></tr>
+        <tr><th scope="row">Custom scripts</th><td>Small, one-off clean-ups that can be checked by hand.</td><td>Provides verification, checkpoints, dry runs, JSON logs and exit codes as one repeatable job.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-cards">
     <div>
-      <h2>Benchmarked against pt-archiver</h2>
-      <p class="lead">With both tools tuned, one tp-archiver worker took 15 to 29% less time than one pt-archiver process on the same MySQL table.</p>
-      <p>Part of the difference is concurrency: a tp-archiver worker reads ahead on a second connection.</p>
-      <p>Results depend on the workload. pt-archiver was faster in all four tests that walked the date index for spread-out rows, for example 20.7 s against 25.4 s for a purge. With four workers or processes on old rows stored together, there was no clear winner.</p>
-      <p>Both tools were correct in all 118 runs: no row was lost, archived twice or wrongly deleted.</p>
-      <p><a href="https://github.com/tupora/tp-archiver/pull/1">View the method and full results</a></p>
+      <h3><a href="https://docs.percona.com/percona-toolkit/pt-archiver.html">pt-archiver</a></h3>
+      <p><b>Better suited to</b>Archiving into another MySQL table, watching several replicas, or teams that need a long-established tool.</p>
+      <p><b>What tp-archiver does differently</b>Writes Parquet or JSONL directly to object storage, and reads each file back to verify it before deleting.</p>
     </div>
     <div>
-      <table class="bench">
+      <h3><a href="https://dev.mysql.com/doc/refman/8.4/en/partitioning-range.html">MySQL partitioning</a></h3>
+      <p><b>Better suited to</b>Tables already partitioned by date, where whole ranges expire together. Dropping a partition can be much more efficient than deleting rows.</p>
+      <p><b>What tp-archiver does differently</b>Works without changing the table layout, and creates the archive in the same job.</p>
+    </div>
+    <div>
+      <h3>Custom scripts</h3>
+      <p><b>Better suited to</b>Small, one-off clean-ups that can be checked by hand.</p>
+      <p><b>What tp-archiver does differently</b>Provides verification, checkpoints, dry runs, JSON logs and exit codes as one repeatable job.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="benchmark">
+  <h2>Benchmarked against <span class="nowrap">pt-archiver</span></h2>
+  <p class="lead">With both tools tuned, one <span class="nowrap">tp-archiver</span> worker took 15 to 29% less time than one <span class="nowrap">pt-archiver</span> process on the same MySQL table. This is Tupora’s own benchmark, and <span class="nowrap">pt-archiver</span> was faster in some tests.</p>
+  <div class="two-up" style="--row-gap:36px;margin-top:30px">
+    <div>
+      <h3>Fastest setup of each tool</h3>
+      <div class="table-scroll" data-name="Fastest setup of each tool"><table class="bench">
         <thead><tr><th scope="col">Job</th><th scope="col">tp-archiver</th><th scope="col">pt-archiver</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Purge the oldest 10%</th><td>12.4 s<i style="--w:69%"></i></td><td>15.1 s<i style="--w:84%"></i></td></tr>
-          <tr><th scope="row">Archive the oldest 10%</th><td>14.6 s<i style="--w:81%"></i></td><td>17.1 s<i style="--w:95%"></i></td></tr>
-          <tr><th scope="row">Purge 1%, spread out</th><td>9.6 s<i style="--w:53%"></i></td><td>13.2 s<i style="--w:73%"></i></td></tr>
-          <tr><th scope="row">Archive 1%, spread out</th><td>10.0 s<i style="--w:56%"></i></td><td>14.2 s<i style="--w:79%"></i></td></tr>
+          <tr><th scope="row">Purge the oldest 10%</th><td><b>12.4 s</b><i style="--w:47.7%"></i></td><td><b>15.1 s</b><i style="--w:58.1%"></i></td></tr>
+          <tr><th scope="row">Archive the oldest 10%</th><td><b>14.6 s</b><i style="--w:56.2%"></i></td><td><b>17.1 s</b><i style="--w:65.8%"></i></td></tr>
+          <tr><th scope="row">Purge 1%, spread out</th><td><b>9.6 s</b><i style="--w:36.9%"></i></td><td><b>13.2 s</b><i style="--w:50.8%"></i></td></tr>
+          <tr><th scope="row">Archive 1%, spread out</th><td><b>10.0 s</b><i style="--w:38.5%"></i></td><td><b>14.2 s</b><i style="--w:54.6%"></i></td></tr>
         </tbody>
-      </table>
-      <p class="note">Tupora’s own benchmark: fastest setup of each tool with one worker or process, median of three runs, 5 million rows, MySQL 8.4 and pt-archiver 3.7.2 on one idle machine. Archives were written to local disk as text. S3 and replication lag were not tested.</p>
+      </table></div>
+    </div>
+    <div>
+      <h3>Walking the date index for spread-out rows</h3>
+      <div class="table-scroll" data-name="Walking the date index"><table class="bench">
+        <thead><tr><th scope="col">Job</th><th scope="col">tp-archiver</th><th scope="col">pt-archiver</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Purge, one of four tests</th><td><b>25.4 s</b><i style="--w:97.7%"></i></td><td><b>20.7 s</b><i style="--w:79.6%"></i></td></tr>
+        </tbody>
+      </table></div>
+      <p>pt-archiver was faster in all four of these tests. Results depend on the workload.</p>
+      <p>With four workers or processes on old rows stored together, there was no clear winner. Part of the single-worker difference is concurrency: a <span class="nowrap">tp-archiver</span> worker reads ahead on a second connection.</p>
+      <p>Both tools were correct in all 118 runs: no row was lost, archived twice or wrongly deleted.</p>
     </div>
   </div>
+  <p class="note">The table of fastest setups shows one worker or process, median of three runs. The tests used 5 million rows, MySQL 8.4 and <span class="nowrap">pt-archiver</span> 3.7.2 on one idle machine. Archives were written to local disk as text. S3 and replication lag were not tested. <a href="https://github.com/tupora/tp-archiver/pull/1">View the method and full results</a></p>
 </section>
 
-<section class="band" id="start">
-  <h2>Get started</h2>
-  <div class="split">
-    <div>
-      <h3>1. Define a job</h3>
-      <pre><code># tp-archiver.yaml
+<section class="band light tint open joined" id="start">
+  <div class="commands inner">
+    <div class="band-head cols">
+      <h2>Get started</h2>
+      <p class="aside">Save the <a href="#config">job file</a> as <code>tp-archiver.yaml</code> and set your own table, filter and bucket. The <a href="https://github.com/tupora/tp-archiver/blob/main/examples/config.yaml">example config</a> covers replicas, workers, lag limits and local storage.</p>
+    </div>
+    <div class="narrow">
+      <pre data-name="The complete job file"><code># tp-archiver.yaml
 jobs:
   - name: orders
     mode: archive
@@ -252,91 +453,100 @@ jobs:
       bucket: my-archive
       region: us-east-1
     format: parquet</code></pre>
-      <p>Use <code>order_by</code> only when the column is indexed, never NULL and grows with the key, as in an append-only table. Omit it when the old rows are spread out, because it can slow the job down. The <a href="https://github.com/tupora/tp-archiver/blob/main/examples/config.yaml">example config</a> covers replicas, workers, lag limits and local storage.</p>
     </div>
-    <div>
-      <h3>2. Validate, dry-run, execute</h3>
-      <pre><code>go install github.com/tupora/tp-archiver/cmd/tp-archiver@latest
-
-export TP_MYSQL_DSN='user:password@tcp(localhost:3306)/shop'
-tp-archiver validate
-tp-archiver run -dry-run orders
-tp-archiver run orders
-tp-archiver status</code></pre>
-      <p>The install command builds from source and requires the toolchain version in the <a href="https://github.com/tupora/tp-archiver/blob/main/go.mod">module file</a>. S3 credentials come from <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code>, or from the workload’s IAM role. A dry run requires them too, because it reads the job’s state from the bucket. <code>tp-archiver tui</code> opens a terminal dashboard.</p>
+    <div class="command cols">
+      <pre><code><span>go install github.com/tupora/tp-archiver/cmd/tp-archiver@latest</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">Builds from source. Requires the toolchain version in the <a href="https://github.com/tupora/tp-archiver/blob/main/go.mod">module file</a>.</p>
+    </div>
+    <div class="command cols">
+      <pre><code><span>export TP_MYSQL_DSN=<wbr>'user:password<wbr>@tcp(localhost:3306)/shop'</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">S3 credentials come from <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code>, or from the workload’s IAM role.</p>
+    </div>
+    <div class="command cols">
+      <pre><code><span>tp-archiver validate</span><i class="leader" aria-hidden="true"></i></code><code>tp-archiver run -dry-run orders</code></pre>
+      <p class="aside">Check the file, then do a dry run. A dry run needs the S3 credentials too, because it reads the job’s state from the bucket.</p>
+    </div>
+  </div>
+  <div class="command run cols on-mint">
+    <pre><code><span>tp-archiver run orders</span><i class="leader" aria-hidden="true"></i></code></pre>
+    <p class="aside">Runs the job. In archive mode, this deletes each chunk’s rows from MySQL after its copy is verified.</p>
+  </div>
+  <div class="commands inner">
+    <div class="command cols">
+      <pre><code><span>tp-archiver status</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside"><code>tp-archiver tui</code> opens a terminal dashboard.</p>
     </div>
   </div>
 </section>
 
-<section class="band tint" id="kubernetes">
-  <h2>Kubernetes deployment</h2>
-  <p class="lead">The Helm chart creates one CronJob per schedule. The default schedule is a dry run and deletes nothing. If you define your own <code>schedules</code>, set <code>dryRun: true</code> on each one until you are ready to delete rows.</p>
-  <div class="split">
-    <div>
-      <pre><code>git clone https://github.com/tupora/tp-archiver
-cd tp-archiver
-
-docker build -t registry.example.com/tp-archiver:0.1.0 .
-docker push registry.example.com/tp-archiver:0.1.0
-
-helm install tp-archiver charts/tp-archiver \
-  --set image.repository=registry.example.com/tp-archiver \
-  -f values.yaml</code></pre>
-      <p>No container image is published yet, so build your own. Before running <code>helm install</code>, create:</p>
-      <ul>
-        <li>a <code>values.yaml</code> with your <code>jobs</code> list under <code>config</code></li>
-        <li>a Secret named <code>tp-archiver</code> in the same namespace, holding <code>TP_MYSQL_DSN</code> and, unless the pods use an IAM role, the two S3 credentials</li>
-      </ul>
-    </div>
-    <ul role="list" class="facts">
-      <li><b>No overlapping runs.</b> Each CronJob uses the Forbid concurrency policy. List a job under one schedule only.</li>
-      <li><b>Hardened pods.</b> Pods run as a non-root user with a read-only root filesystem and no added capabilities.</li>
-      <li><b>Cloud identity.</b> The service account accepts annotations, such as an EKS role.</li>
-      <li><b>Automation-ready.</b> Logs are JSON. The exit code is 0 for success, 1 for a failed job and 2 for an invalid config.</li>
-      <li><b>Other schedulers.</b> Examples are provided for <a href="https://github.com/tupora/tp-archiver/blob/main/examples/argocd-application.yaml">Argo CD</a>, <a href="https://github.com/tupora/tp-archiver/blob/main/examples/argo-cronworkflow.yaml">Argo Workflows</a> and a <a href="https://github.com/tupora/tp-archiver/blob/main/examples/kubernetes-job.yaml">single Job</a>. Standard cron is also supported.</li>
-    </ul>
+<section class="band light tint" id="kubernetes">
+  <div class="band-head cols">
+    <h2>Run it on Kubernetes</h2>
+    <p class="aside">Before running <code>helm install</code>, create a <code>values.yaml</code> with your <code>jobs</code> list under <code>config</code>, and a Secret named <code class="nowrap">tp-archiver</code> in the same namespace, holding <code>TP_MYSQL_DSN</code> and, unless the pods use an IAM role, the two S3 credentials.</p>
   </div>
-</section>
-
-<section class="band">
-  <div class="split">
-    <div>
-      <h2>Operating modes</h2>
-      <table>
-        <thead><tr><th scope="col">Mode</th><th scope="col">Writes a copy</th><th scope="col">Deletes rows</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><code>archive</code>, the default</th><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row"><code>copy</code></th><td>Yes</td><td>No</td></tr>
-          <tr><th scope="row"><code>purge</code></th><td><b>No</b></td><td>Yes</td></tr>
-        </tbody>
-      </table>
+  <div class="commands">
+    <div class="command cols">
+      <pre><code><span>git clone https://github.com/tupora/tp-archiver</span><i class="leader" aria-hidden="true"></i></code><code>cd tp-archiver</code></pre>
+      <p class="aside">The Helm chart is in the repository.</p>
     </div>
-    <div>
-      <h2>Compatibility</h2>
-      <table>
-        <thead><tr><th scope="col"><span class="hide">Kind</span></th><th scope="col">Today</th><th scope="col">Planned</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Databases</th><td>MySQL and compatible servers</td><td>PostgreSQL, SQL Server, MongoDB</td></tr>
-          <tr><th scope="row">Storage</th><td>S3 and compatible stores, local disk or volume</td><td>Google Cloud Storage, Azure Blob</td></tr>
-          <tr><th scope="row">Formats</th><td>Parquet, JSONL, gzipped JSONL</td><td>Client-side encryption</td></tr>
-        </tbody>
-      </table>
-      <p>A restore command is not available yet. Archives are standard Parquet or JSONL files that other tools can read.</p>
+    <div class="command cols">
+      <pre><code><span>docker build -t registry.example.com/tp-archiver:0.1.0 .</span><i class="leader" aria-hidden="true"></i></code><code>docker push registry.example.com/tp-archiver:0.1.0</code></pre>
+      <p class="aside">No container image is published yet, so build your own.</p>
+    </div>
+    <div class="command cols">
+      <pre><code><span>helm install tp-archiver charts/tp-archiver \</span><i class="leader" aria-hidden="true"></i></code><code class="in">  --set image.repository=<wbr>registry.example.com/tp-archiver \</code><code class="in">  -f values.yaml</code></pre>
+      <div class="aside">
+        <p>Creates one CronJob per schedule. Each uses the Forbid concurrency policy, so its runs do not overlap. List a job under one schedule only.</p>
+        <p>The default schedule is a dry run and deletes nothing. If you define your own <code>schedules</code>, set <code>dryRun: true</code> on each one until you are ready to delete rows.</p>
+      </div>
     </div>
   </div>
+  <ul role="list" class="facts ruled">
+    <li><b>Hardened pods</b>Non-root user, read-only root filesystem and no added capabilities.</li>
+    <li><b>Cloud identity</b>The service account accepts annotations, such as an EKS role.</li>
+    <li><b>Logs and exit codes</b>Logs are JSON. The exit code is 0 for success, 1 for a failed job and 2 for an invalid config.</li>
+    <li><b>Other schedulers</b>Examples for <a href="https://github.com/tupora/tp-archiver/blob/main/examples/argocd-application.yaml">Argo CD</a>, <a href="https://github.com/tupora/tp-archiver/blob/main/examples/argo-cronworkflow.yaml">Argo Workflows</a> and a <a href="https://github.com/tupora/tp-archiver/blob/main/examples/kubernetes-job.yaml">single Job</a>. Standard cron is also supported.</li>
+  </ul>
 </section>
 
-<section class="band tint">
-  <h2>License</h2>
-  <p class="lead">tp-archiver is source-available under <a href="https://github.com/tupora/tp-archiver/blob/main/LICENSE.md">FSL-1.1-ALv2</a>. You may use it for any purpose except offering it to others in a competing commercial product or service. Each version converts to Apache 2.0 two years after its release.</p>
-  <p class="note">tp-archiver is an independent project. It contains no code from Percona Toolkit and is not affiliated with or endorsed by Percona.</p>
-</section>
+<div class="band light sections">
+  <section class="minor" id="modes">
+    <h2>Operating modes</h2>
+    <div class="table-scroll" data-name="Operating modes"><table class="plain">
+      <thead><tr><th scope="col" style="width:38%">Value of <code>mode</code></th><th scope="col" style="width:33%">Writes a copy</th><th scope="col" style="width:29%">Deletes rows</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>archive</code>, the default</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row"><code>copy</code></th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row"><code>purge</code></th><td><b>No</b></td><td>Yes</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section id="compatibility">
+    <h2>Compatibility</h2>
+    <div class="table-scroll" data-name="Compatibility"><table>
+      <thead><tr><th scope="col" style="width:22%">Kind</th><th scope="col" style="width:41%">Supported today</th><th scope="col" style="width:37%">Planned</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Databases</th><td><span class="supported">MySQL and compatible servers</span></td><td><span class="planned">PostgreSQL, SQL Server, MongoDB</span></td></tr>
+        <tr><th scope="row">Storage</th><td><span class="supported">S3 and compatible stores, local disk or volume</span></td><td><span class="planned">Google Cloud Storage, Azure Blob</span></td></tr>
+        <tr><th scope="row">Formats</th><td><span class="supported">Parquet, JSONL, gzipped JSONL</span></td><td><span class="planned">Client-side encryption</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">A restore command is not available yet. Archives are standard Parquet or JSONL files that other tools can read.</p>
+  </section>
+  <section class="row" id="license">
+    <h2>License</h2>
+    <div>
+      <p>tp-archiver is source-available under <a href="https://github.com/tupora/tp-archiver/blob/main/LICENSE.md">FSL-1.1-ALv2</a>. You may use it for any purpose except offering it to others in a competing commercial product or service. Each version converts to Apache 2.0 two years after its release.</p>
+      <p class="note">tp-archiver is an independent project. It contains no code from Percona Toolkit and is not affiliated with or endorsed by Percona.</p>
+    </div>
+  </section>
+</div>
 </main>
 
-<footer class="band">
-  <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+<footer class="footer">
+  <a class="brand" href="../"><svg viewBox="126 99 208 262" width="27" height="34" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
   <nav aria-label="Footer">
-    <a href="./">tp-archiver</a>
+    <a href="./" aria-current="page">tp-archiver</a>
     <a href="../tp-tuner/">tp-tuner</a>
     <a href="../ghostfleet/">GhostFleet</a>
     <a href="../design-system/">Design system</a>

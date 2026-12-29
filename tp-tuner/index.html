@@ -14,260 +14,641 @@
 <link rel="icon" href="../assets/tp-tuner-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../design-system/color/colors.css?v=3">
-<link rel="stylesheet" href="../design-system/identity/typography.css?v=3">
-<link rel="stylesheet" href="../design-system/motion/motion.css?v=3">
-<link rel="stylesheet" href="../design-system/website/components.css?v=3">
-<link rel="stylesheet" href="chart.css?v=3">
-<script src="../site.js?v=3" defer></script>
-<script src="../design-system/motion/motion.js?v=3" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../design-system/color/colors.css?v=4">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=4">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=4">
+<link rel="stylesheet" href="../design-system/website/components.css?v=4">
+<style>
+  /* The value of random_page_cost, as a plate on the line. --rim is the ground around it. */
+  .plate { position: absolute; border-radius: var(--radius-s); background: var(--mint); box-shadow: 0 0 0 var(--rim, 5px) var(--bg); color: var(--navy); font-family: var(--font-mono); font-weight: var(--weight-bold); text-align: center; }
+  .plate[data-value]::before { content: attr(data-value); }
+  .plate.held { box-shadow: 0 calc(var(--rim, 5px) * -1) var(--bg), 0 var(--rim, 5px) var(--bg); } /* the branch of the limit ends at its side */
+  .wide > .plate { left: 798px; width: 52px; height: 32px; font-size: 20px; line-height: 34px; }
+  .medium > .plate { left: 617px; width: 50px; height: 30px; font-size: 19px; line-height: 32px; }
+  .stop-list .plate { --rim: 4px; left: 0; width: 1.75rem; height: 1.75rem; font-size: 1.0625rem; line-height: 1.875rem; }
+
+  /* A plate slides down from its stop, --from away. In the list it hangs from a .ride that is as long as the way down.
+     .rest is the 4 of the complete drawing. It belongs to the first step, so a run has its own copy, which is .late. */
+  .stop-list .ride { position: absolute; left: 0; top: 1rem; bottom: 2.25rem; width: 1.75rem; }
+  .stop-list .ride .plate { bottom: -.875rem; width: 100%; }
+  .rest { transition: opacity var(--motion-state) var(--ease-state); }
+  @media screen {
+    .live .rest { opacity: 0; }
+    :is(.show, .late).ride { transition: opacity var(--motion-state) var(--ease-state), transform var(--for, var(--motion-travel)) var(--ease-travel); }
+    .live .show.ride:not(.on), .late.ride:not(.on) { transform: translateY(calc(var(--from) * (1 - var(--motion-draw)))); transition: opacity var(--motion-state) var(--ease-state), transform var(--motion-state) step-end; }
+    [data-scene]:not(.live) .late.ride { transition-delay: var(--motion-state) !important; }
+    .live .gap.on { animation: gap var(--motion-travel) linear; }
+  }
+  /* The same plate while it travels as a packet. An svg inside the drawing cuts it off at the edge of the gate. */
+  .tile rect { fill: var(--mint); stroke: var(--bg); stroke-width: 8; paint-order: stroke; }
+  .tile text { fill: var(--navy); font: var(--weight-bold) 18px var(--font-mono); text-anchor: middle; }
+  /* Keeps a stop round while a plate wider than the stop passes under it, and only then */
+  .gap { opacity: 0; stroke: var(--bg); stroke-width: 6; }
+  @keyframes gap { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
+
+  /* The wired drawing */
+  .arrow-end { fill: var(--mint); stroke: none; }
+  .result { color: var(--quiet); }
+  .result code { color: var(--ink); font-weight: var(--weight-bold); }
+  .result b { color: var(--mint); }
+  :is(.wide, .medium) > .result { position: absolute; left: 0; font-size: 17px; line-height: 26px; white-space: nowrap; }
+  .wide > .result code { display: block; font-size: 26px; line-height: 44px; }
+  .medium > .result code { display: block; font-size: 22px; line-height: 42px; }
+  .source { position: absolute; font-size: 20px; font-weight: var(--weight-heading); line-height: 26px; text-align: center; }
+  .medium > .source { font-size: 19px; }
+  :is(.wide, .medium) .future { display: block; height: 31px; padding-top: 3px; font-size: 20px; font-weight: var(--weight-semibold); line-height: 36px; }
+  .stop-line .future { font-size: 1.1875rem; font-weight: var(--weight-semibold); line-height: 1.75rem; }
+  .stop-list .caption { color: var(--quiet); font-size: var(--text-ui); font-weight: var(--weight-regular); }
+  .stop-list .result { padding-left: .625rem; }
+  .stop-list .result code { font-size: 1rem; }
+  .stop-list > .sources { height: 5.75rem; padding: 0; font-weight: var(--weight-heading); line-height: 1.75rem; }
+  .sources .line { display: block; height: 2.125rem; padding: .125rem 0 0 4.5rem; }
+  .sources .line + .line { padding-left: 6.75rem; }
+  /* The way to the planned stop: only whole dashes, at any length, and a gap before the ring */
+  .stop-list > li > .dashed { top: 2.125rem; bottom: -7px; background: linear-gradient(var(--track) 61%, var(--bg) 0) 0 0 / 100% 18px round; box-shadow: 2px 0 var(--bg), 2px -2px var(--bg); }
+  .stop-list > li:last-child .stop-line { padding-top: .25rem; }
+  .stop-list .flags code { padding: 0; text-indent: 0; }
+  /* The list holds the complete config, so its lines keep their own indents, and the Copy button stays. */
+  .stop-list .config { padding-left: .3125rem; }
+  .stop-list .config code { text-indent: calc(var(--indent, 2ch) * -1); }
+  .stop-list .config code:not(.key) { --indent: 6ch; } /* a value that wraps stays to the right of its key */
+  @media (width < 62.5em) { #config .copy { display: inline-block; } }
+  @media (width < 28em) { #config .controls { min-height: calc(var(--control) * 2 + var(--space-2)); } } /* room for two rows */
+
+  /* The route */
+  li:not(.gate) .setting + p { margin-top: var(--space-1); }
+  .stretch > .plate {
+    --width: clamp(2.5rem, 3.6vw, 3.25rem);
+    left: calc(var(--line-x) - var(--width) / 2);
+    top: calc(var(--unit) * 2 + var(--drop) * 2);
+    display: grid;
+    place-items: center;
+    width: var(--width);
+    height: clamp(1.75rem, 2.4vw, 2.125rem);
+    padding-top: .12em;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1;
+  }
+  .gate .stretch > .plate { top: calc(var(--outcome) + var(--unit) * 1.2); background: var(--navy); box-shadow: none; color: var(--mint); }
+  /* The branch that comes back to the line: the value is held at the limit, and the run goes on. */
+  .rejoin { position: absolute; left: 0; top: calc(var(--outcome) - var(--unit) * .2); width: calc(var(--unit) * 2); height: calc(var(--unit) * 2); fill: none; stroke: var(--danger); stroke-width: 24; }
+
+  /* Report, and the planned stop after it */
+  .report { --end: clamp(56px, 5vw, 72px); } /* the dashed part, which goes on to 5px before the ring of the next stop */
+  .report .stretch { padding-bottom: var(--end); }
+  .report .rail { bottom: var(--end); }
+  .report .rail.dashed { --past: calc(var(--unit) * .41 - 5px); top: auto; bottom: calc(var(--past) * -1); height: calc(var(--end) + var(--past)); background: linear-gradient(transparent 39%, var(--track) 0) 0 0 / 100% 18px round; }
+  .report .cols { row-gap: 0; }
+  .report .panel { margin: var(--space-2) 0 14px; }
+  .report .aside { padding-top: calc(var(--unit) * .7 - .8125rem); }
+  .route-end .stretch { --text-stop: clamp(1.5rem, 2.4vw, 2rem); color: var(--quiet); }
+  .route-end .stop-name { font-weight: var(--weight-heading); line-height: 1.1; letter-spacing: var(--tracking-name); }
+
+  /* Five settings between two buffers. --to is the place of the new value on a log scale from half (0) to double (1). */
+  .ranges-name { margin-top: 22px; font-size: var(--text-h3); }
+  .ranges { margin-top: 7px; font-size: var(--text-setting); line-height: 1.625rem; }
+  .ranges li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--space-6); padding: 9px 0; }
+  .ranges code { font-size: inherit; }
+  .ranges b { color: var(--mint); }
+  .ranges .plate { position: static; display: inline-block; min-width: 2.75rem; height: 1.875rem; margin-left: var(--space-1); box-shadow: none; color: var(--navy); font-size: 1.1875rem; line-height: 2rem; }
+  .ranges li:first-child :is(code, .to) { font-weight: var(--weight-bold); }
+  .ranges .scale { display: flex; flex: 1 1 100%; color: var(--quiet); font-size: min(var(--text-ui), 5vw); line-height: 1.5rem; }
+  .scale span { flex: 1 1 0; }
+  .scale span:nth-child(2) { flex: none; }
+  .scale span:last-child { text-align: end; }
+  .range {
+    --x: calc(24px + (100% - 48px) * var(--to));
+    --middle: 50%;
+    position: relative;
+    flex: 1 1 100%;
+    height: 28px;
+    background:
+      linear-gradient(var(--danger) 0 0) 0 0 / 7px 100%,
+      linear-gradient(var(--danger) 0 0) 100% 0 / 7px 100%,
+      linear-gradient(90deg, transparent min(var(--middle), var(--x)), var(--mint) 0 max(var(--middle), var(--x)), transparent 0) 0 9px / 100% 10px,
+      linear-gradient(var(--navy-600) 0 0) 50% 9px / calc(100% - 14px) 10px;
+    background-repeat: no-repeat;
+  }
+  .range::before, .range::after { content: ""; position: absolute; border-radius: 50%; box-shadow: 0 0 0 4px var(--bg); }
+  .range::before { left: calc(50% - 9px); top: 5px; width: 18px; height: 18px; background: var(--white); }
+  .range::after { left: calc(var(--x) - 13px); top: 1px; width: 26px; height: 26px; background: var(--mint); }
+  .ranges + .note { margin-top: 10px; color: var(--quiet); }
+  @media (width >= 60em) {
+    .ranges li { display: grid; grid-template-columns: 19.75rem minmax(0, 1fr) 9.5rem; }
+    .ranges .scale { grid-area: 1 / 2; margin-bottom: 13px; }
+    .ranges .scale ~ .range { grid-area: 2 / 2; }
+    .ranges li:first-child > :is(code, .to) { grid-row: 2; }
+    .ranges .range { grid-column: 2; }
+    .ranges .to { grid-column: 3; }
+    .ranges li > * { grid-row: 1; }
+  }
+
+  /* The recommend command fills its line, so a leader would be only a dot */
+  @media (60em <= width < 66em) {
+    .run .leader { display: none; }
+    .run pre code { padding-right: var(--space-3); }
+  }
+  @media (width <= 23em) { #compatibility tr > :not(:last-child) { padding-right: var(--space-1); } } /* the table fits on a phone without a scroll */
+
+  /* An output: each statistic, and under it the period, in line with its name */
+  #evidence .ruled { margin-top: var(--space-5); }
+  .command .output > .item { padding-left: 2ch; text-indent: 0; }
+  .output .item > span { display: block; }
+  .command .output > .since { padding-left: 12ch; text-indent: 0; }
+  @media (width <= 43.75em) { .command .output > .since { padding-left: 4ch; } }
+
+  @media print { .plate, .range { print-color-adjust: exact; } }
+  @media (forced-colors: active) { .plate, .range, .range::before, .range::after, .stop-list .dashed { forced-color-adjust: none; } }
+</style>
+<script src="../site.js?v=4" defer></script>
+<script src="../design-system/motion/motion.js?v=4" defer></script>
 </head>
-<body>
+<body class="on-navy line-tuner">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero product band">
-  <header>
-    <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Main">
-      <a href="../tp-archiver/">tp-archiver</a>
-      <a href="./" aria-current="page">tp-tuner</a>
-      <a href="../ghostfleet/">GhostFleet</a>
-      <a href="https://github.com/tupora">GitHub</a>
-    </nav>
-  </header>
-  <div class="pair">
-    <div>
-      <h1>tp-tuner</h1>
-      <p>Analyzes PostgreSQL’s own statistics and recommends settings, with the evidence, confidence and risk behind each one.</p>
-      <p><span class="status">Early stage</span> tp-tuner is read-only and never modifies your server. Applying changes is planned.</p>
-      <p class="actions"><a class="button" href="#start">Get started</a> <a href="https://github.com/tupora/tp-tuner">View on GitHub</a></p>
-    </div>
-    <figure class="knobs">
-      <ul>
-        <li><code>shared_buffers</code><span>128 to <b>256 MB</b></span><i style="--to:100%"></i></li>
-        <li><code>max_wal_size</code><span>1024 to <b>2048 MB</b></span><i style="--to:100%"></i></li>
-        <li><code>checkpoint_completion_target</code><span>0.5 to <b>0.9</b></span><i style="--to:92.4%"></i></li>
-        <li><code>effective_cache_size</code><span>4096 to <b>6144 MB</b></span><i style="--to:79.2%"></i></li>
-        <li><code>random_page_cost</code><span>4 to <b>2</b></span><i style="--to:0%"></i></li>
-      </ul>
-      <p class="scale" aria-hidden="true"><span>Half</span><span>Current value</span><span>Double</span></p>
-      <figcaption>From a sample report for a PostgreSQL 16 server with 8 GB of RAM. No run moves a setting past half or double.</figcaption>
-    </figure>
-  </div>
-</div>
+<header class="masthead">
+  <a class="brand" href="../"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Main">
+    <a href="../tp-archiver/">tp-archiver</a>
+    <a href="./" aria-current="page">tp-tuner</a>
+    <a href="../ghostfleet/">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</header>
 
 <main id="main">
-<section class="band" id="why">
-  <h2>Why we built tp-tuner</h2>
-  <p class="lead">The right PostgreSQL settings depend on the workload as well as the hardware. The evidence is in the server’s own statistics, but turning it into a safe change by hand is slow and easy to get wrong.</p>
-  <table class="stack why">
-    <thead><tr><th scope="col">Engineering problem</th><th scope="col">How tp-tuner addresses it</th></tr></thead>
-    <tbody>
-      <tr>
-        <td data-l="Problem"><b>Counters hide recent behavior.</b> PostgreSQL reports running totals since the last reset, so one reading does not show what happened this week.</td>
-        <td data-l="Approach">Analyzes the change over a chosen window, using local snapshots or Prometheus.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>Memory settings multiply.</b> Total use <a href="https://www.postgresql.org/docs/current/runtime-config-resource.html">can be many times <code>work_mem</code></a>, so one reasonable-looking increase can exhaust the server.</td>
-        <td data-l="Approach">Estimates the combined total, counting one <code>work_mem</code> per connection, and scales back its own increases above 75% of RAM by default. Warns if the total is still too high.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>The reasoning gets lost.</b> Months after a manual change, it is hard to establish why a value was chosen.</td>
-        <td data-l="Approach">Reports the current value, the recommended value, the reason, the evidence, the confidence and the risk together.</td>
-      </tr>
-      <tr>
-        <td data-l="Problem"><b>Large changes are hard to assess.</b> A big jump in a setting is harder to evaluate than a small step.</td>
-        <td data-l="Approach">Limits each numeric change to between half and double the current value per run.</td>
-      </tr>
-    </tbody>
-  </table>
+<section class="opener cols">
+  <div>
+    <div class="tool-name" style="--mark:clamp(48px,5.8vw,83px)">
+      <svg viewBox="50 44 240 252" width="83" height="87" aria-hidden="true"><path fill="#54e0c0" d="M84 48H98A34 34 0 0 1 132 82V94H84ZM54 106H148A14 14 0 0 1 162 120A34 34 0 0 1 128 154H88A34 34 0 0 1 54 120ZM84 166H132V292H84ZM208 48H256V174H208ZM178 186H272A14 14 0 0 1 286 200A34 34 0 0 1 252 234H212A34 34 0 0 1 178 200ZM208 246H256V258A34 34 0 0 1 222 292H208Z"/></svg>
+      <h1>tp-tuner</h1>
+    </div>
+    <p class="status"><b>Early stage.</b> Read-only: it never modifies your server.</p>
+  </div>
+  <div class="aside">
+    <p>Analyzes PostgreSQL’s own statistics and recommends settings, with the evidence, confidence and risk behind each one.</p>
+    <p class="actions"><a class="button" href="#start">Get started</a> <a href="https://github.com/tupora/tp-tuner">View on GitHub</a></p>
+  </div>
 </section>
 
-<section class="band arch" id="how" data-scene="How it works">
-  <h2>How tp-tuner works</h2>
-  <p class="lead">One command reads the server, applies the rules and checks every proposal against safety limits. This example follows <code>random_page_cost</code> on a server with SSD storage.</p>
-  <div class="arch-body">
-    <div>
-      <svg viewBox="0 0 560 562" role="img" aria-label="Architecture: tp-tuner reads settings and statistics from PostgreSQL, or statistics from Prometheus or local snapshots. Its rules propose a value of 1.1 for random_page_cost, its limits hold the change to 2, and the report recommends moving from 4 to 2.">
-        <path class="edge" data-on="1" d="M70 177v69m-8-8 8 8 8-8"/>
-        <path class="edge" data-on="2" d="M170 177v69m-8-8 8 8 8-8"/>
-        <path class="edge" data-on="2" d="M440 177v69m-8-8 8 8 8-8"/>
-        <path class="edge" data-on="5" d="M280 411v50m-8-8 8 8 8-8"/>
+<!-- The config and one command, wired to the route, in three arrangements: 1200px wide from 1264, 932px wide from 1000, and a list below that.
+     Wires leave a bracket around the exact lines or flags they carry. The plates on the line hold the value of random_page_cost.
+     The coral branch at the gate rejoins the line at 2: the value is held there, and the run continues.
+     The plates lie between two drawings, over the line and under the stops, so a value slides out from under its stop. -->
+<section class="scene" id="config" data-scene="Route of one run" data-play="once" data-rest="drawing">
+  <h2>Follow one setting: <code>random_page_cost</code> is 4, the target for SSD storage is 1.1, and <span class="nowrap">tp-tuner</span> recommends 2.</h2>
 
-        <rect class="node" data-on="1 2" x="1" y="1" width="238" height="172" rx="16"/>
-        <text x="20" y="37">PostgreSQL</text>
-        <rect class="chip" data-on="1" x="20" y="56" width="200" height="44" rx="22"/><text class="small mid" x="120" y="84">Settings</text>
-        <rect class="chip" data-on="2" x="20" y="112" width="200" height="44" rx="22"/><text class="small mid" x="120" y="140">Statistics</text>
+  <div class="figure wide" style="height:693px">
+    <svg viewBox="0 0 1200 693" width="1200" height="693" aria-hidden="true">
+      <path class="track" d="M1130 158V186L1104 212H876L824 264M980 158V186L954 212"/><path class="track" d="M824 32V577"/><path class="track" d="M824 596V645" stroke-dasharray="11 7"/>
+      <path class="bar unlit" d="M836 472H856L866 482V507L856 517H831"/><path class="bar fault show" data-on="4 5" data-wait="arrive" d="M836 472H856L866 482V507L856 517H831"/>
+      <g class="halo"><circle cx="980" cy="158" r="19"/><circle cx="1130" cy="158" r="19"/><circle cx="824" cy="32" r="19"/><circle cx="824" cy="264" r="19"/><circle cx="824" cy="354" r="19"/><circle cx="824" cy="577" r="19"/><circle cx="824" cy="669" r="19"/></g>
+      <path class="wire" data-on="1" d="M403 112H412V272H403M412 176H727L740 163V45L753 32H812"/>
+      <path class="wire" data-on="2" d="M515 304H524V368H515M524 336H740M296 402V393H727L740 380V277L753 264H812M678 393V402"/>
+      <path class="wire done" data-on="3" d="M430 448H763L776 435V367L789 354H808"/>
+      <g class="wire done" data-on="5"><path d="M808 577H410"/><path class="arrow-end" d="M414 561L384 577L414 593Z"/></g>
+      <circle class="packet" data-on="1" data-wait="state" data-path="412,176 727,176 740,163 740,45 753,32 824,32" r="9"/><circle class="packet" data-on="2" data-wait="state" data-path="980,158 980,186 954,212 876,212 824,264" r="9"/><circle class="packet done" data-on="3" data-wait="state" data-path="415,448 763,448 776,435 776,367 789,354 824,354" r="9"/><circle class="packet" data-on="4" data-wait="arrive" data-path="824,472 856,472 866,482 866,507 856,517 824,517" r="9"/>
+      <g class="packet tile" data-on="5" data-for="1400" data-path="824,517 824,577 428,577"><rect x="-14" y="-14" width="28" height="28" rx="4"/><text dy=".35em">2</text></g>
+    </svg>
+    <span class="late ride plate" data-on="1 2 3 4 5" data-wait="state arrive" data-value="4" aria-hidden="true" style="--from:-96px;top:112px"></span>
+    <span class="rest plate" aria-hidden="true" style="top:112px">4</span>
+    <span class="show ride plate" data-on="3 4 5" data-wait="state arrive" aria-hidden="true" style="--from:-46px;--for:600ms;top:384px">1.1</span>
+    <span class="show held plate" data-on="4 5" data-wait="arrive arrive" aria-hidden="true" style="top:501px">2</span>
+    <svg viewBox="0 0 1200 693" width="1200" height="693" aria-hidden="true">
+      <g class="stop"><circle cx="980" cy="158" r="13"/><circle cx="1130" cy="158" r="13"/><circle cx="824" cy="32" r="13"/><circle cx="824" cy="264" r="13"/><circle cx="824" cy="354" r="13"/><circle cx="824" cy="577" r="13"/></g><circle class="gap" data-on="5" cx="824" cy="577" r="16"/>
+      <circle class="sign late" data-on="2" data-wait="state arrive" data-leave="0" cx="824" cy="264" r="3.5"/>
+      <circle class="stop hollow" cx="824" cy="669" r="10.5"/>
+      <rect class="signal" x="805" y="426" width="38" height="65" rx="5"/><circle class="stop unlit" cx="824" cy="445" r="10"/><circle class="stop unlit" cx="824" cy="472" r="10"/><circle class="stop done show" data-on="1 2 3" data-leave="arrive" cx="824" cy="445" r="10"/><circle class="stop fault show" data-on="4 5" data-wait="arrive" cx="824" cy="472" r="10"/>
+      <svg x="807" y="428" width="34" height="61"><g class="packet tile" data-on="4" data-path="17,-28 17,44"><rect x="-15" y="-10" width="30" height="20" rx="4"/><text dy=".35em" style="font-size:14px">1.1</text></g></svg>
+    </svg>
+    <span class="highlight line" data-on="3" aria-hidden="true" style="left:13px;top:433px;width:418px;height:30px"></span>
+    <pre class="config"><code><span class="line"><span class="key"># ~/.config/tp-tuner/config.yaml</span>
+<span class="key">targets:</span>
+  <span class="key">prod:</span></span>
+<span class="line" data-on="1">    <span class="key">engine:</span> postgres
+    <span class="key">host:</span> db1.example.com
+    <span class="key">port:</span> 5432
+    <span class="key">user:</span> tuner
+    <span class="key">database:</span> postgres
+    <span class="key">password_env:</span> TUNER_PASSWORD</span>
+<span class="line" data-on="2">    <span class="key">prometheus:</span>
+      <span class="key">url:</span> https://prometheus.example.com
+      <span class="key">selector:</span> instance="db1:9187"</span></code></pre>
+    <pre style="top:400px"><code><span class="line">tp-tuner recommend prod</span> <span class="line" data-on="2">--source prometheus --window 7d</span> <span class="line key">\</span>
+  <b>--ram 8GB --cpus 4 --storage ssd</b></code></pre>
+    <p class="result line" data-on="5" data-wait="1150" style="top:555px"><code>random_page_cost: 4 → <b>2</b></code>The recommendation. The server is not changed.</p>
+    <ol role="list" class="stages" aria-label="The route of one run" style="--x:886px">
+      <li class="line" data-on="1" data-time="3000" style="top:14px"><b>Read the settings</b>The current value is 4</li>
+      <li class="line" data-on="2" data-time="2800" style="top:246px"><b>Read the statistics</b>Here, 7 days from Prometheus</li>
+      <li class="line" data-on="3" data-time="3000" style="top:336px"><b>Apply the rules</b>Target for SSD storage: 1.1</li>
+      <li class="line" data-on="4" data-time="3200" style="top:427px"><b>Check the limits</b><span class="fault">Lowest allowed: 2, half of 4</span></li>
+      <li class="line" data-on="5" data-time="3000" style="top:559px"><b>Report</b>Table, JSON or Markdown</li>
+      <li class="line" style="top:651px"><span class="future">Applying changes</span>Planned</li>
+    </ol>
+    <span class="source line" data-on="2" style="left:900px;top:113px;width:160px">Prometheus</span>
+    <span class="source line" style="left:1060px;top:113px;width:140px">Snapshots</span>
+  </div>
 
-        <rect class="node maybe" data-on="2" x="321" y="1" width="238" height="172" rx="16"/>
-        <text x="340" y="37">History (optional)</text>
-        <rect class="chip" data-on="2" x="340" y="56" width="200" height="44" rx="22"/><text class="small mid" x="440" y="84">Prometheus</text>
-        <rect class="chip" data-on="2" x="340" y="112" width="200" height="44" rx="22"/><text class="small mid" x="440" y="140">Snapshots</text>
+  <div class="figure medium" style="height:636px">
+    <svg viewBox="0 0 932 636" width="932" height="636" aria-hidden="true">
+      <path class="track" d="M880 146V168L856 192H688L642 238M752 146V168L728 192"/><path class="track" d="M642 32V527"/><path class="track" d="M642 546V593" stroke-dasharray="11 7"/>
+      <path class="bar unlit" d="M654 433H667L677 443V467L667 477H649"/><path class="bar fault show" data-on="4 5" data-wait="arrive" d="M654 433H667L677 443V467L667 477H649"/>
+      <g class="halo"><circle cx="752" cy="146" r="19"/><circle cx="880" cy="146" r="19"/><circle cx="642" cy="32" r="19"/><circle cx="642" cy="238" r="19"/><circle cx="642" cy="322" r="19"/><circle cx="642" cy="527" r="19"/><circle cx="642" cy="612" r="19"/></g>
+      <path class="wire" data-on="1" d="M322 98H331V238H322M331 154H560L570 144V42L580 32H630"/>
+      <path class="wire" data-on="2" d="M411 266H420V322H411M420 294H570M237 350V342H560L570 332V248L580 238H630M542 342V350"/>
+      <path class="wire done" data-on="3" d="M344 392H584L596 380V334L608 322H626"/>
+      <g class="wire done" data-on="5"><path d="M626 527H352"/><path class="arrow-end" d="M356 511L326 527L356 543Z"/></g>
+      <circle class="packet" data-on="1" data-wait="state" data-path="331,154 560,154 570,144 570,42 580,32 642,32" r="9"/><circle class="packet" data-on="2" data-wait="state" data-path="752,146 752,168 728,192 688,192 642,238" r="9"/><circle class="packet done" data-on="3" data-wait="state" data-path="329,392 584,392 596,380 596,334 608,322 642,322" r="9"/><circle class="packet" data-on="4" data-wait="arrive" data-path="642,433 667,433 677,443 677,467 667,477 642,477" r="9"/>
+      <g class="packet tile" data-on="5" data-for="1400" data-path="642,477 642,527 370,527"><rect x="-14" y="-14" width="28" height="28" rx="4"/><text dy=".35em">2</text></g>
+    </svg>
+    <span class="late ride plate" data-on="1 2 3 4 5" data-wait="state arrive" data-value="4" aria-hidden="true" style="--from:-87px;top:104px"></span>
+    <span class="rest plate" aria-hidden="true" style="top:104px">4</span>
+    <span class="show ride plate" data-on="3 4 5" data-wait="state arrive" aria-hidden="true" style="--from:-42px;--for:600ms;top:349px">1.1</span>
+    <span class="show held plate" data-on="4 5" data-wait="arrive arrive" aria-hidden="true" style="top:462px">2</span>
+    <svg viewBox="0 0 932 636" width="932" height="636" aria-hidden="true">
+      <g class="stop"><circle cx="752" cy="146" r="13"/><circle cx="880" cy="146" r="13"/><circle cx="642" cy="32" r="13"/><circle cx="642" cy="238" r="13"/><circle cx="642" cy="322" r="13"/><circle cx="642" cy="527" r="13"/></g><circle class="gap" data-on="5" cx="642" cy="527" r="16"/>
+      <circle class="sign late" data-on="2" data-wait="state arrive" data-leave="0" cx="642" cy="238" r="3.5"/>
+      <circle class="stop hollow" cx="642" cy="612" r="10.5"/>
+      <rect class="signal" x="623" y="387" width="38" height="65" rx="5"/><circle class="stop unlit" cx="642" cy="406" r="10"/><circle class="stop unlit" cx="642" cy="433" r="10"/><circle class="stop done show" data-on="1 2 3" data-leave="arrive" cx="642" cy="406" r="10"/><circle class="stop fault show" data-on="4 5" data-wait="arrive" cx="642" cy="433" r="10"/>
+      <svg x="625" y="389" width="34" height="61"><g class="packet tile" data-on="4" data-path="17,-25 17,44"><rect x="-15" y="-10" width="30" height="20" rx="4"/><text dy=".35em" style="font-size:14px">1.1</text></g></svg>
+    </svg>
+    <span class="highlight line" data-on="3" aria-hidden="true" style="left:10px;top:379px;width:335px;height:26px"></span>
+    <pre class="config"><code><span class="line"><span class="key"># ~/.config/tp-tuner/config.yaml</span>
+<span class="key">targets:</span>
+  <span class="key">prod:</span></span>
+<span class="line" data-on="1">    <span class="key">engine:</span> postgres
+    <span class="key">host:</span> db1.example.com
+    <span class="key">port:</span> 5432
+    <span class="key">user:</span> tuner
+    <span class="key">database:</span> postgres
+    <span class="key">password_env:</span> TUNER_PASSWORD</span>
+<span class="line" data-on="2">    <span class="key">prometheus:</span>
+      <span class="key">url:</span> https://prometheus.example.com
+      <span class="key">selector:</span> instance="db1:9187"</span></code></pre>
+    <pre style="top:350px"><code><span class="line">tp-tuner recommend prod</span> <span class="line" data-on="2">--source prometheus --window 7d</span> <span class="line key">\</span>
+  <b>--ram 8GB --cpus 4 --storage ssd</b></code></pre>
+    <p class="result line" data-on="5" data-wait="1150" style="top:506px"><code>random_page_cost: 4 → <b>2</b></code>The recommendation. The server is not changed.</p>
+    <ol role="list" class="stages" aria-label="The route of one run" style="--x:694px">
+      <li class="line" data-on="1" data-time="3000" style="top:14px"><b>Read the settings</b>The current value is 4</li>
+      <li class="line" data-on="2" data-time="2800" style="top:220px"><b>Read the statistics</b>Here, 7 days from Prometheus</li>
+      <li class="line" data-on="3" data-time="3000" style="top:304px"><b>Apply the rules</b>Target for SSD storage: 1.1</li>
+      <li class="line" data-on="4" data-time="3200" style="top:388px"><b>Check the limits</b><span class="fault">Lowest allowed: 2, half of 4</span></li>
+      <li class="line" data-on="5" data-time="3000" style="top:509px"><b>Report</b>Table, JSON or Markdown</li>
+      <li class="line" style="top:594px"><span class="future">Applying changes</span>Planned</li>
+    </ol>
+    <span class="source line" data-on="2" style="left:682px;top:102px;width:140px">Prometheus</span>
+    <span class="source line" style="left:820px;top:102px;width:112px">Snapshots</span>
+  </div>
 
-        <rect class="node" data-on="1 2 3 4 5" x="1" y="253" width="558" height="154" rx="16"/>
-        <text x="20" y="289">tp-tuner</text>
-        <rect class="chip" data-on="3" x="20" y="312" width="226" height="68" rx="16"/><text x="40" y="353">Rules</text>
-        <text class="value end show" data-on="3 4 5" data-wait="500" x="226" y="353">1.1</text>
-        <path class="edge" data-on="4" d="M256 346h46m-8-8 8 8-8 8"/>
-        <rect class="chip" data-on="4" x="314" y="312" width="226" height="68" rx="16"/><text x="334" y="353">Limits</text>
-        <text class="value end show" data-on="4 5" data-wait="arrive" x="520" y="353">2</text>
-
-        <rect class="node" data-on="5" x="1" y="468" width="558" height="93" rx="16"/>
-        <text x="20" y="502">Report</text>
-        <text class="show" data-on="5" data-wait="arrive" x="20" y="540">random_page_cost: 4 → <tspan class="value">2</tspan></text>
-
-        <circle class="packet" data-on="1" data-path="70,165 70,265" r="9"/>
-        <circle class="packet" data-on="2" data-path="170,165 170,265" r="9"/>
-        <circle class="packet" data-on="2" data-path="440,165 440,265" data-wait="1200" r="9"/>
-        <circle class="packet" data-on="4" data-path="240,346 320,346" r="9"/>
-        <circle class="packet" data-on="5" data-path="280,400 280,475" r="9"/>
-      </svg>
-    </div>
-    <ol role="list" class="stages">
-      <li data-time="8400"><b>Read the settings</b>Connects to PostgreSQL and reads its version and current settings. For a remote server, you supply the RAM and CPU count. Here, <code>random_page_cost</code> is 4.</li>
-      <li data-time="5700"><b>Read the statistics</b>Takes them from the live server or, for a chosen window, from Prometheus or local snapshots.</li>
-      <li data-time="7500"><b>Apply the rules</b>Each rule compares the current value with a target for your workload or hardware. For SSD storage, the target here is 1.1.</li>
-      <li data-time="9600"><b>Check the limits</b>Holds each numeric change between half and double the current value, so this run stops at 2. Checks the memory total, and lowers confidence when there is little data.</li>
-      <li data-time="5400"><b>Report</b>Prints the recommendation with its evidence as a table, JSON or Markdown. The server is not changed.</li>
+  <div class="figure narrow">
+    <pre><code><span class="line">tp-tuner recommend prod <span class="key">\</span></span>
+  <span class="line" data-on="2">--source prometheus</span> <span class="line key">\</span>
+  <span class="line" data-on="2">--window 7d</span> <span class="line" data-on="3">--ram 8GB</span> <span class="line key">\</span>
+  <span class="line" data-on="3">--cpus 4 --storage ssd</span></code></pre>
+    <ol role="list" class="stages stop-list" aria-label="The route of one run, with the settings that control each stop">
+      <li data-time="3000">
+        <span class="track" aria-hidden="true" style="top:1rem"></span>
+        <span class="late ride" data-on="1 2 3 4 5" data-wait="state arrive" aria-hidden="true" style="--from:-100%"><span class="plate" data-value="4"></span></span>
+        <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="1" d="M14 16L43 50H50"/><circle class="packet" data-on="1" data-wait="state" data-path="50,50 43,50 14,16" r="8"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+        <div class="stop-line line" data-on="1"><b>Read the settings</b></div>
+        <div class="file-lines"><span class="bracket wire" data-on="1" aria-hidden="true"></span><pre class="config"><span class="line" data-on="1"><code class="key"># ~/.config/tp-tuner/<wbr>config.yaml</code><code class="key">targets:</code><code class="key">  prod:</code><code>    <span class="key">engine:</span> postgres</code><code>    <span class="key">host:</span> db1.example.com</code><code>    <span class="key">port:</span> 5432</code><code>    <span class="key">user:</span> tuner</code><code>    <span class="key">database:</span> postgres</code><code>    <span class="key">password_env:</span> TUNER_PASSWORD</code></span><span class="line" data-on="1 2"><code class="key">    prometheus:</code><code>      <span class="key">url:</span> https://<wbr>prometheus.<wbr>example.com</code><code style="--indent:8ch">      <span class="key">selector:</span> instance=<wbr>"db1:9187"</code></span></pre></div>
+        <p class="caption line" data-on="1"><code>random_page_cost</code> is 4</p>
+        <span class="rest plate" aria-hidden="true" style="bottom:1.375rem">4</span>
+      </li>
+      <li class="sources">
+        <span class="track" aria-hidden="true"></span>
+        <svg viewBox="0 0 104 92" width="104" height="92" overflow="visible" aria-hidden="true" style="--size:6.5rem"><path class="track" d="M48 14V74L14 108M84 50V60L70 74H48" style="stroke-width:10"/><g class="halo"><circle cx="48" cy="14" r="16"/><circle cx="84" cy="50" r="16"/></g><circle class="packet" data-on="2" data-wait="state" data-path="48,14 48,74 14,108" r="8"/><g class="stop"><circle cx="48" cy="14" r="11"/><circle cx="84" cy="50" r="11"/></g></svg>
+        <span class="line" data-on="2">Prometheus</span><span class="line">Snapshots</span>
+      </li>
+      <li data-time="2800">
+        <span class="track" aria-hidden="true"></span>
+        <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="2" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/><circle class="sign late" data-on="2" data-wait="state arrive" data-leave="0" cx="14" cy="16" r="4.5"/></svg>
+        <div class="stop-line line" data-on="2"><b>Read the statistics</b></div>
+        <pre class="file-lines flags line" data-on="2"><code><span class="nowrap">--source prometheus</span> <span class="nowrap">--window 7d</span></code></pre>
+      </li>
+      <li data-time="3000">
+        <span class="track" aria-hidden="true"></span>
+        <span class="show ride" data-on="3 4 5" data-wait="state arrive" aria-hidden="true" style="--from:-100%;--for:600ms;left:-.4375rem;width:2.625rem"><span class="plate">1.1</span></span>
+        <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire done" data-on="3" d="M14 16L43 50H54"/><circle class="packet done" data-on="3" data-wait="state" data-path="54,50 43,50 14,16" r="8"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+        <div class="stop-line line" data-on="3"><b>Apply the rules</b></div>
+        <div class="file-lines"><pre class="highlighted"><code><span class="highlight line" data-on="3" aria-hidden="true"></span><span>--ram 8GB --cpus 4 <span class="nowrap">--storage ssd</span></span></code></pre></div>
+        <p class="caption line" data-on="3">Target for SSD storage: 1.1</p>
+      </li>
+      <li data-time="3200" style="min-height:8rem">
+        <span class="track" aria-hidden="true"></span>
+        <svg viewBox="0 0 54 120" width="54" height="120" overflow="visible" aria-hidden="true"><path class="bar unlit" d="M14 51H36L44 59V90L36 98H19"/><path class="bar fault show" data-on="4 5" data-wait="arrive" d="M14 51H36L44 59V90L36 98H19"/><circle class="packet" data-on="4" data-wait="arrive" data-path="14,51 36,51 44,59 44,90 36,98 14,98" r="8"/><rect class="signal" x="0" y="1.5" width="28" height="65" rx="5"/><circle class="stop unlit" cx="14" cy="17" r="8"/><circle class="stop unlit" cx="14" cy="51" r="8"/><circle class="stop done show" data-on="1 2 3" data-leave="arrive" cx="14" cy="17" r="8"/><circle class="stop fault show" data-on="4 5" data-wait="arrive" cx="14" cy="51" r="8"/><svg x="1.5" y="3" width="25" height="62"><g class="packet tile" data-on="4" data-path="12.5,-37 12.5,48"><rect x="-12" y="-9" width="24" height="18" rx="4"/><text dy=".35em" style="font-size:12px;letter-spacing:-.5px">1.1</text></g></svg></svg>
+        <div class="stop-line line" data-on="4"><b>Check the limits</b></div>
+        <p class="fault line" data-on="4" style="margin-top:.3125rem">Lowest allowed: 2, half of 4</p>
+        <span class="show held plate" data-on="4 5" data-wait="arrive arrive" aria-hidden="true" style="top:5.25rem">2</span>
+      </li>
+      <li data-time="3000">
+        <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+        <svg viewBox="0 0 54 60" width="54" height="60" overflow="visible" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire done" data-on="5" d="M14 16L43 50H54"/><svg x="-4" y="-12" width="66" height="96"><g class="packet tile" data-on="5" data-path="18,-18 18,28 47,62"><rect x="-11" y="-11" width="22" height="22" rx="4" style="stroke-width:4"/><text dy=".35em" style="font-size:15px">2</text></g></svg></svg>
+        <span class="dashed track" aria-hidden="true"></span>
+        <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="stop" cx="14" cy="16" r="11"/><circle class="gap" data-on="5" cx="14" cy="16" r="13.5" style="stroke-width:5"/></svg>
+        <div class="stop-line line" data-on="5"><b>Report</b></div>
+        <p class="result line" data-on="5" data-wait="arrive" style="margin-top:.125rem"><code>random_page_cost: 4 → <b>2</b></code></p>
+        <p class="caption line" data-on="5" data-wait="arrive" style="margin-top:.25rem">The recommendation. The server is not changed.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop hollow" cx="14" cy="16" r="9"/></svg>
+        <div class="stop-line line"><span class="future">Applying changes</span><span>Planned</span></div>
+      </li>
     </ol>
   </div>
+
+  <div class="controls" data-copy="#config .config" data-copy-label="Copy config"></div>
 </section>
 
-<section class="band tint">
-  <div class="split">
-    <div>
-      <h2>Evidence behind every recommendation</h2>
-      <p class="lead">Each report names the statistic, its value and the period it covers, so your team can verify the reasoning.</p>
-      <p>Every recommendation also states its confidence, its risk and whether it requires a restart. With less than 24 hours of data, confidence is reduced to low and the report includes a warning.</p>
-      <p>tp-tuner makes no recommendations for settings that trade durability for speed, such as <code>fsync</code>.</p>
+<section class="route" id="how">
+  <div class="route-head cols">
+    <h2 id="why">Why we built <span class="nowrap">tp-tuner</span>,<br>and how it works</h2>
+    <div class="aside">
+      <p>The right PostgreSQL settings depend on the workload as well as the hardware. The evidence is in the server’s own statistics, but turning it into a safe change by hand is slow and easy to get wrong.</p>
+      <p>Follow <code>random_page_cost</code> down the line, from 4 to 2. The panels hold the four problems <span class="nowrap">tp-tuner</span> was built for, each at the stop that answers it.</p>
     </div>
-    <pre class="output"><code>max_wal_size: checkpoints are requested before
-checkpoint_timeout, so WAL fills up too fast
-  evidence: pg_stat_checkpointer.num_requested = 40
-            (since server start 72h0m0s ago)
-  evidence: pg_stat_checkpointer.num_timed = 60
-            (since server start 72h0m0s ago)
-  evidence: pg_stat_wal.wal_bytes = 21474836480
-            (since server start 72h0m0s ago)</code></pre>
+  </div>
+
+  <ol role="list" class="stops">
+    <li>
+      <div class="stretch">
+        <span class="rail first" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="50" cy="70" r="39"/><path class="wire" d="M50 70L165 185H188"/><circle class="stop" cx="50" cy="70" r="29"/></svg>
+        <span class="plate" aria-hidden="true">4</span>
+        <h3 class="stop-name">Read the settings</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>host, user, password_env</code><i class="leader" aria-hidden="true"></i></p>
+            <p><code>random_page_cost</code> is 4.</p>
+          </div>
+          <div class="aside">
+            <p>Connects to PostgreSQL and reads its version and current settings. For a remote server, you supply the RAM and CPU count.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch">
+        <span class="rail" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="50" cy="70" r="39"/><path class="wire" d="M50 70L165 185H188"/><circle class="stop" cx="50" cy="70" r="29"/></svg>
+        <h3 class="stop-name">Read the statistics</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>--source, --window</code><i class="leader" aria-hidden="true"></i></p>
+            <div class="panel">
+              <h4>Counters hide recent behavior</h4>
+              <p>PostgreSQL reports running totals since the last reset, so one reading does not show what happened this week. <span class="nowrap">tp-tuner</span> analyzes the change over a chosen window.</p>
+            </div>
+          </div>
+          <div class="aside">
+            <p>Takes them from the live server or, for a chosen window, from <a href="#history">Prometheus or local snapshots</a>.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch">
+        <span class="rail" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="50" cy="70" r="39"/><path class="wire" d="M50 70L165 185H188"/><circle class="stop" cx="50" cy="70" r="29"/></svg>
+        <span class="plate" aria-hidden="true">1.1</span>
+        <h3 class="stop-name">Apply the rules</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>--ram, --cpus, --storage</code><i class="leader" aria-hidden="true"></i></p>
+            <p>For SSD storage, the <code>random_page_cost</code> target is 1.1.</p>
+          </div>
+          <div class="aside">
+            <p>Each rule compares the current value with a target for your workload or hardware. Some rules depend only on the RAM, CPU count and storage type.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="gate on-mint">
+      <div class="stretch">
+        <span class="rail" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 200 200" aria-hidden="true"><path class="wire" d="M50 70L165 185H188"/></svg>
+        <svg class="rejoin" viewBox="0 0 200 200" aria-hidden="true"><path d="M60 20H122L144 42V153L122 175H80"/></svg>
+        <span class="lamps" aria-hidden="true"></span>
+        <span class="plate" aria-hidden="true">2</span>
+        <h3 class="stop-name">Check the limits</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><span>Half to double, per run</span><i class="leader" aria-hidden="true"></i></p>
+            <p class="outcome">Held at the limit</p>
+            <p>The target was 1.1. <code>random_page_cost</code> moves only to 2, half its current value.</p>
+          </div>
+          <div class="aside">
+            <p>Holds each numeric change between half and double the current value.</p>
+            <div class="panel">
+              <h4>Large changes are hard to assess</h4>
+              <p>A big jump in a setting is harder to evaluate than a small step.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cols ruled">
+          <div class="panel">
+            <h4>Memory settings multiply</h4>
+            <p>Total use <a href="https://www.postgresql.org/docs/current/runtime-config-resource.html">can be many times <code>work_mem</code></a>, so one reasonable-looking increase can exhaust the server.</p>
+          </div>
+          <p class="aside">Then estimates the combined memory total, counting one <code>work_mem</code> per connection, and scales back its own increases above 75% of RAM by default. Warns if the total is still too high. Also lowers confidence when there is little data.</p>
+        </div>
+      </div>
+    </li>
+
+    <li class="report">
+      <div class="stretch after-gate">
+        <span class="rail" aria-hidden="true"></span>
+        <span class="rail dashed" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="50" cy="70" r="39"/><circle class="stop" cx="50" cy="70" r="29"/></svg>
+        <div class="cols">
+          <div>
+            <h3 class="stop-name">Report</h3>
+            <div class="panel">
+              <h4>The reasoning gets lost</h4>
+              <p>Months after a manual change, it is hard to establish why a value was chosen.</p>
+            </div>
+          </div>
+          <p class="aside">Prints the current value, the recommended value, the reason, the evidence, the confidence and the risk together, as a table, JSON or Markdown.</p>
+        </div>
+        <h4 class="ranges-name">Five settings, each held between half and double</h4>
+        <ul role="list" class="ranges">
+          <li><code>random_page_cost</code> <span class="to">4 to <b class="plate">2</b></span><span class="scale" aria-hidden="true"><span>Half</span><span>Current value</span><span>Double</span></span><i class="range" aria-hidden="true" style="--to:0"></i></li>
+          <li><code>shared_buffers</code> <span class="to">128 to <b>256 MB</b></span><i class="range" aria-hidden="true" style="--to:1"></i></li>
+          <li><code>max_wal_size</code> <span class="to">1024 to <b>2048 MB</b></span><i class="range" aria-hidden="true" style="--to:1"></i></li>
+          <li><code>checkpoint_completion_<wbr>target</code> <span class="to">0.5 to <b>0.9</b></span><i class="range" aria-hidden="true" style="--to:.924"></i></li>
+          <li><code>effective_cache_size</code> <span class="to">4096 to <b>6144 MB</b></span><i class="range" aria-hidden="true" style="--to:.792"></i></li>
+        </ul>
+        <p class="note">Sample report, PostgreSQL 16, 8 GB of RAM. Log scale.</p>
+      </div>
+    </li>
+
+    <li class="route-end">
+      <div class="stretch">
+        <svg class="station" viewBox="0 0 200 200" aria-hidden="true"><circle class="halo" cx="50" cy="70" r="39"/><circle class="stop hollow" cx="50" cy="70" r="24" style="--ring:10"/></svg>
+        <div class="cols">
+          <h3 class="stop-name">Applying changes</h3>
+          <p class="aside">Planned. Today the route ends at the report, and the server is not changed.</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="band light joined" id="evidence">
+  <h2>Evidence behind every recommendation</h2>
+  <div class="commands" style="margin-top:22px">
+    <div class="command cols">
+      <pre class="output"><code><span><b>max_wal_size:</b> checkpoints are requested before</span><i class="leader" aria-hidden="true"></i></code><code>checkpoint_timeout, so WAL fills up too fast</code></pre>
+      <p class="aside">Another setting, and the reason to change it.</p>
+    </div>
+    <div class="command cols">
+      <pre class="output"><code class="item"><span>evidence: pg_stat_checkpointer.<wbr>num_requested <span class="nowrap">= 40</span></span><i class="leader" aria-hidden="true"></i></code><code class="since">(since server start 72h0m0s ago)</code><code class="item"><span>evidence: pg_stat_checkpointer.<wbr>num_timed <span class="nowrap">= 60</span></span></code><code class="since">(since server start 72h0m0s ago)</code><code class="item"><span>evidence: pg_stat_wal.wal_bytes <span class="nowrap">= 21474836480</span></span></code><code class="since">(since server start 72h0m0s ago)</code></pre>
+      <div class="aside">
+        <p>Each statistic, its value and the period it covers, so your team can verify the reasoning.</p>
+        <p>Every recommendation also states its confidence, its risk and whether it requires a restart.</p>
+      </div>
+    </div>
+  </div>
+  <div class="two-up ruled">
+    <div>
+      <h3>Less than 24 hours of data</h3>
+      <p>Confidence is reduced to low, and the report includes a warning.</p>
+    </div>
+    <div>
+      <h3>Settings that trade durability for speed</h3>
+      <p><span class="nowrap">tp-tuner</span> makes no recommendations for settings such as <code>fsync</code>.</p>
+    </div>
   </div>
 </section>
 
-<section class="band" id="compare">
-  <h2>Choosing the right approach</h2>
-  <p class="lead">tp-tuner covers PostgreSQL settings only. Other tools are the better choice for a new server, a broad health check or continuous monitoring.</p>
-  <table class="stack compare">
-    <thead><tr><th scope="col">Alternative</th><th scope="col">Better suited to</th><th scope="col">What tp-tuner does differently</th></tr></thead>
-    <tbody>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://github.com/le0pard/pgtune">PGTune</a></th>
-        <td data-l="Better for">New servers with no workload yet, or a complete starting configuration with nothing to install.</td>
-        <td data-l="tp-tuner">Also reads the running server’s settings and activity. You still supply the storage type, plus RAM and CPU count for remote servers, and some rules depend only on those values.</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://github.com/jfcoz/postgresqltuner">postgresqltuner.pl</a></th>
-        <td data-l="Better for">A broad health check that also covers the operating system, indexes and users.</td>
-        <td data-l="tp-tuner">Recommends a specific value for each setting, and can analyze a chosen time window.</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://pganalyze.com/docs">pganalyze</a></th>
-        <td data-l="Better for">Continuous monitoring with stored history and alerts, as a paid product.</td>
-        <td data-l="tp-tuner">Runs on demand from the command line and keeps its snapshots in a local file. It has no web interface or alerts.</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Alternative"><a href="https://www.postgresql.org/docs/current/runtime-config.html">Manual tuning</a></th>
-        <td data-l="Better for">Settings tp-tuner has no rule for, or workloads you can benchmark.</td>
-        <td data-l="tp-tuner">Applies rule-of-thumb targets to your server’s own numbers, and shows the numbers it used.</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<section class="band tint" id="start">
-  <h2>Get started</h2>
-  <div class="split">
+<section class="band light" id="compare">
+  <h2>When another approach is the better choice</h2>
+  <p class="lead"><span class="nowrap">tp-tuner</span> covers PostgreSQL settings only. Other tools are the better choice for a new server, a broad health check or continuous monitoring.</p>
+  <div class="table-scroll" data-name="Comparison of alternatives">
+    <table>
+      <thead><tr><th scope="col" style="width:20%">Alternative</th><th scope="col" style="width:38%">Better suited to</th><th scope="col" style="width:42%">What tp-tuner does differently</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://github.com/le0pard/pgtune">PGTune</a></th><td>New servers with no workload yet, or a complete starting configuration with nothing to install.</td><td>Also reads the running server’s settings and activity. You still supply the storage type, plus RAM and CPU count for remote servers, and some rules depend only on those values.</td></tr>
+        <tr><th scope="row"><a href="https://github.com/jfcoz/postgresqltuner">postgresqltuner.pl</a></th><td>A broad health check that also covers the operating system, indexes and users.</td><td>Recommends a specific value for each setting, and can analyze a chosen time window.</td></tr>
+        <tr><th scope="row"><a href="https://pganalyze.com/docs">pganalyze</a></th><td>Continuous monitoring with stored history and alerts, as a paid product.</td><td>Runs on demand from the command line and keeps its snapshots in a local file. It has no web interface or alerts.</td></tr>
+        <tr><th scope="row"><a href="https://www.postgresql.org/docs/current/runtime-config.html">Manual tuning</a></th><td>Settings tp-tuner has no rule for, or workloads you can benchmark.</td><td>Applies rule-of-thumb targets to your server’s own numbers, and shows the numbers it used.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-cards">
     <div>
-      <h3>1. Define a target</h3>
-      <pre><code># ~/.config/tp-tuner/config.yaml
-targets:
-  prod:
-    engine: postgres
-    host: db1.example.com
-    port: 5432
-    user: tuner
-    database: postgres
-    password_env: TUNER_PASSWORD</code></pre>
-      <p>Passwords come from an environment variable or a file, never from the config itself. Grant the user <code>pg_monitor</code> so it can read statistics.</p>
+      <h3><a href="https://github.com/le0pard/pgtune">PGTune</a></h3>
+      <p><b>Better suited to</b>New servers with no workload yet, or a complete starting configuration with nothing to install.</p>
+      <p><b>What tp-tuner does differently</b>Also reads the running server’s settings and activity. You still supply the storage type, plus RAM and CPU count for remote servers, and some rules depend only on those values.</p>
     </div>
     <div>
-      <h3>2. Inspect and recommend</h3>
-      <pre><code>go install github.com/tupora/tp-tuner/cmd/tp-tuner@latest
-
-export TUNER_PASSWORD='...'
-tp-tuner inspect prod
-tp-tuner recommend prod --ram 8GB --cpus 4 --storage ssd</code></pre>
-      <p>The install command builds from source and requires the toolchain version in the <a href="https://github.com/tupora/tp-tuner/blob/main/go.mod">module file</a>. PostgreSQL does not report the host’s RAM or CPU count, so remote targets require <code>--ram</code> and <code>--cpus</code>. Use <code>--format json</code> or <code>--format md</code> to pass the report to other tools or a pull request.</p>
+      <h3><a href="https://github.com/jfcoz/postgresqltuner">postgresqltuner.pl</a></h3>
+      <p><b>Better suited to</b>A broad health check that also covers the operating system, indexes and users.</p>
+      <p><b>What tp-tuner does differently</b>Recommends a specific value for each setting, and can analyze a chosen time window.</p>
+    </div>
+    <div>
+      <h3><a href="https://pganalyze.com/docs">pganalyze</a></h3>
+      <p><b>Better suited to</b>Continuous monitoring with stored history and alerts, as a paid product.</p>
+      <p><b>What tp-tuner does differently</b>Runs on demand from the command line and keeps its snapshots in a local file. It has no web interface or alerts.</p>
+    </div>
+    <div>
+      <h3><a href="https://www.postgresql.org/docs/current/runtime-config.html">Manual tuning</a></h3>
+      <p><b>Better suited to</b>Settings tp-tuner has no rule for, or workloads you can benchmark.</p>
+      <p><b>What tp-tuner does differently</b>Applies rule-of-thumb targets to your server’s own numbers, and shows the numbers it used.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="history">
-  <h2>Built on your existing metrics</h2>
-  <p class="lead">A live read covers the period since the last statistics reset. A history source covers the window you specify.</p>
-  <div class="split">
-    <div>
-      <h3>From Prometheus</h3>
-      <pre><code># add under targets.prod in config.yaml, indented as shown
-    prometheus:
-      url: https://prometheus.example.com
-      selector: instance="db1:9187"</code></pre>
-      <pre><code>tp-tuner recommend prod --source prometheus --window 7d \
-  --ram 8GB --cpus 4 --storage ssd</code></pre>
-      <p>Uses <a href="https://github.com/prometheus-community/postgres_exporter">postgres_exporter</a> metrics. The <a href="https://github.com/tupora/tp-tuner#prometheus">README</a> lists the required collectors and the authentication options.</p>
+<section class="band light tint open joined" id="start">
+  <div class="commands inner">
+    <div class="band-head cols">
+      <h2>Get started</h2>
+      <p class="aside">Save the <a href="#config">config above</a> as <code><span class="nowrap">~/.config/tp-tuner/</span><wbr>config.yaml</code> and set your own host, user and database. The <code>prometheus</code> entry is only for <a href="#history">reading from Prometheus</a>. Grant the user <code>pg_monitor</code> so it can read statistics.</p>
     </div>
-    <div>
-      <h3>From local snapshots</h3>
-      <pre><code>tp-tuner collect prod --interval 60s --duration 7d
-tp-tuner snapshots prod --window 7d
-tp-tuner recommend prod --source snapshots --window 7d \
-  --ram 8GB --cpus 4 --storage ssd</code></pre>
-      <p>Snapshots are stored in a local SQLite file. It holds metric values, target names and server identity, never user names or passwords.</p>
-      <p>Restarts and counter resets are skipped and reported, so they do not distort the results.</p>
+    <div class="command cols">
+      <pre><code><span>go install github.com/tupora/<wbr><span class="nowrap">tp-tuner/cmd/tp-tuner@latest</span></span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">Builds from source. Requires the toolchain version in the <a href="https://github.com/tupora/tp-tuner/blob/main/go.mod">module file</a>.</p>
+    </div>
+    <div class="command cols">
+      <pre><code><span>export TUNER_PASSWORD='...'</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">Passwords come from an environment variable or a file, never from the config itself.</p>
+    </div>
+    <div class="command cols">
+      <pre><code><span>tp-tuner inspect prod</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">Run this first, before you ask for recommendations.</p>
+    </div>
+  </div>
+  <div class="command run cols on-mint">
+    <pre><code><span>tp-tuner recommend prod <span class="nowrap">--ram 8GB</span> <span class="nowrap">--cpus 4</span> <span class="nowrap">--storage ssd</span></span><i class="leader" aria-hidden="true"></i></code></pre>
+    <p class="aside">Reads the live server, applies the rules, checks the limits and prints the report. Remote servers require <code class="nowrap">--ram</code> and <code class="nowrap">--cpus</code>, because PostgreSQL does not report them.</p>
+  </div>
+  <div class="commands inner">
+    <div class="command cols">
+      <pre class="output"><code><span>--format json</span><i class="leader" aria-hidden="true"></i></code><code>--format md</code></pre>
+      <p class="aside">Add either one to pass the report to other tools or a pull request.</p>
     </div>
   </div>
 </section>
 
-<section class="band tint">
-  <div class="split">
-    <div>
-      <h2>Managed databases</h2>
-      <p class="lead">tp-tuner recognizes Amazon RDS and Aurora, Google Cloud SQL and Azure Database for PostgreSQL.</p>
-      <p>On these services every recommendation is marked as advice only, because settings are changed through the provider.</p>
+<section class="band light tint" id="history">
+  <div class="band-head cols">
+    <h2>Analyze a chosen time window</h2>
+    <p class="aside">A live read covers the period since the last statistics reset. A history source covers the window you specify, here 7 days.</p>
+  </div>
+  <div class="ruled">
+    <h3>From Prometheus</h3>
+    <div class="command cols">
+      <pre><code><span><span class="nowrap">--source prometheus</span> <span class="nowrap">--window 7d</span></span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">Add both to the recommend command. The <code>prometheus</code> entry in the <a href="#config">config</a> holds the address and selector. Uses <a href="https://github.com/prometheus-community/postgres_exporter">postgres_exporter</a> metrics. The <a href="https://github.com/tupora/tp-tuner#prometheus">README</a> lists the required collectors and the authentication options.</p>
     </div>
-    <div>
-      <h2>Compatibility</h2>
-      <table>
-        <thead><tr><th scope="col"><span class="hide">Kind</span></th><th scope="col">Today</th><th scope="col">Planned</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Engines</th><td>PostgreSQL 13 and later</td><td>MySQL, Elasticsearch, MongoDB, ClickHouse</td></tr>
-          <tr><th scope="row">Commands</th><td><code>inspect</code>, <code>recommend</code>, <code>collect</code>, <code>snapshots</code>, <code>knobs list</code></td><td><code>diff</code>, <code>apply</code>, <code>rollback</code></td></tr>
-        </tbody>
-      </table>
+  </div>
+  <div class="ruled">
+    <h3>From local snapshots</h3>
+    <div class="command cols">
+      <pre><code><span>tp-tuner collect prod <span class="nowrap">--interval 60s</span> <span class="nowrap">--duration 7d</span></span><i class="leader" aria-hidden="true"></i></code><code>tp-tuner snapshots prod <span class="nowrap">--window 7d</span></code></pre>
+      <p class="aside">Snapshots are stored in a local SQLite file. It holds metric values, target names and server identity, never user names or passwords.</p>
+    </div>
+    <div class="command cols">
+      <pre><code><span><span class="nowrap">--source snapshots</span> <span class="nowrap">--window 7d</span></span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">Add both to the recommend command. Restarts and counter resets are skipped and reported, so they do not distort the results.</p>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <h2>License</h2>
-  <p class="lead">tp-tuner is source-available under <a href="https://github.com/tupora/tp-tuner/blob/main/LICENSE">FSL-1.1-ALv2</a>. You may use it for any purpose except offering it to others in a competing commercial product or service. Each release converts to Apache 2.0 two years after publication.</p>
-</section>
+<div class="band light sections">
+  <section class="minor" id="managed">
+    <h2>Managed databases</h2>
+    <p><span class="nowrap">tp-tuner</span> recognizes Amazon RDS and Aurora, Google Cloud SQL and Azure Database for PostgreSQL.</p>
+    <p>On these services every recommendation is marked as advice only, because settings are changed through the provider.</p>
+  </section>
+  <section id="compatibility">
+    <h2>Compatibility</h2>
+    <div class="table-scroll" data-name="Compatibility"><table>
+      <thead><tr><th scope="col" style="width:22%">Kind</th><th scope="col" style="width:41%">Supported today</th><th scope="col" style="width:37%">Planned</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Engines</th><td><span class="supported">PostgreSQL 13 and later</span></td><td><span class="planned">MySQL, Elasticsearch, MongoDB, ClickHouse</span></td></tr>
+        <tr><th scope="row">Commands</th><td><span class="supported"><span><code>inspect</code>, <code>recommend</code>, <code>collect</code>, <code>snapshots</code>, <code class="nowrap">knobs list</code></span></span></td><td><span class="planned"><span><code>diff</code>, <code>apply</code>, <code>rollback</code></span></span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="row" id="license">
+    <h2>License</h2>
+    <div>
+      <p><span class="nowrap">tp-tuner</span> is source-available under <a class="nowrap" href="https://github.com/tupora/tp-tuner/blob/main/LICENSE">FSL-1.1-ALv2</a>. You may use it for any purpose except offering it to others in a competing commercial product or service. Each release converts to Apache 2.0 two years after publication.</p>
+    </div>
+  </section>
+</div>
 </main>
 
-<footer class="band">
-  <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+<footer class="footer">
+  <a class="brand" href="../"><svg viewBox="126 99 208 262" width="27" height="34" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
   <nav aria-label="Footer">
     <a href="../tp-archiver/">tp-archiver</a>
-    <a href="./">tp-tuner</a>
+    <a href="./" aria-current="page">tp-tuner</a>
     <a href="../ghostfleet/">GhostFleet</a>
     <a href="../design-system/">Design system</a>
     <a href="https://github.com/tupora">GitHub</a>

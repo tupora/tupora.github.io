@@ -4,323 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Color | Tupora design system</title>
-<meta name="description" content="Tupora color palette: brand colors, scales, light and dark roles, status and chart colors, with measured contrast.">
+<meta name="description" content="Tupora color palette: brand colors and surfaces, scales, light and dark roles, line, status and chart colors, with measured contrast.">
+<link rel="canonical" href="https://tupora.github.io/design-system/color/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tupora.github.io/design-system/color/">
+<meta property="og:title" content="Tupora color">
+<meta property="og:description" content="Brand colors and surfaces, scales, light and dark roles, line, status and chart colors, with measured contrast.">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../color/colors.css">
-<link rel="stylesheet" href="../identity/typography.css">
-<link rel="stylesheet" href="../motion/motion.css">
-<link rel="stylesheet" href="../website/components.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="colors.css?v=4">
+<link rel="stylesheet" href="../identity/typography.css?v=4">
+<link rel="stylesheet" href="../motion/motion.css?v=4">
+<link rel="stylesheet" href="../website/components.css?v=4">
 <style>
-.toc { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 20px; font-size: var(--text-ui); }
-.toc a { display: inline-block; padding: 10px 0; }
-:focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--focus); }
-.skip { --focus: var(--white); }
-.hero .top { padding-block: 48px 24px; }
-.hero .top p { font-size: 19px; color: var(--quiet); }
-h2 + p { margin-top: 20px; }
-h3 { margin: 48px 0 0; }
-.num { font-variant-numeric: tabular-nums; }
-.small { font-size: 15px; color: var(--soft); }
-code { overflow-wrap: anywhere; }
-p code { white-space: nowrap; }
+  /* Only this page: swatches, samples and the tables that measure them. */
+  .num { font-variant-numeric: tabular-nums; }
+  .band > h3 { margin-top: var(--space-12); }
+  .lead + h3 { margin-top: var(--space-8); }
+  :is(#scale-list, #pairs) > h3 { margin-top: var(--space-10); }
+  :is(.modes, .navies, .drawings) + p:not(.note) { margin-top: var(--space-4); }
 
-.mode { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 24px 0 0; padding: 0; border: 0; font-size: 16px; }
-.mode legend { float: left; padding: 0; margin-right: 20px; font-weight: 600; }
-.mode label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
-.mode input { width: 20px; height: 20px; margin: 0; accent-color: var(--mint); }
+  /* The contents, and the switch between light and dark. The switch sets data-mode on the root. */
+  .page-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-10); margin: var(--space-6) var(--gutter) 0; padding-top: var(--space-3); border-top: var(--line-thin) solid var(--line); }
+  .toc { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: var(--text-ui); }
+  .toc a { display: flex; align-items: center; min-height: var(--control); }
+  .mode { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-5); margin: 0; padding: 0; border: 0; font-size: var(--text-ui); }
+  .mode legend { float: left; padding: 0; font-weight: var(--weight-bold); }
+  .mode label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control); cursor: pointer; }
+  .mode input { width: 20px; height: 20px; margin: 0; accent-color: var(--mint); }
+  :root[data-mode="light"] .light { color-scheme: light; }
+  :root[data-mode="dark"] .light { color-scheme: dark; }
 
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
-.grid3 > div { padding: 28px; border-radius: 24px; border: 1px solid var(--line); }
-.grid3 h3 { margin: 72px 0 4px; font-size: 26px; }
-.grid3 p { margin-top: 8px; }
-.navies { display: grid; grid-template-columns: 1fr 1fr; border-radius: 24px; overflow: hidden; color: #fff; }
-.navies div { padding: 28px 24px; min-height: 180px; display: flex; flex-direction: column; justify-content: end; }
+  /* The surfaces, from edge to edge */
+  .grounds { margin-top: var(--space-6); }
+  .grounds > li { padding: var(--space-6) var(--gutter); }
+  .grounds > :is(.on-navy, .light) { border-top: var(--line-thin) solid var(--line); }
+  .grounds .setting { flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-1); }
+  .grounds .setting .leader { min-width: var(--space-5); margin-left: 0; }
+  .samples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-7); margin-top: var(--space-3); }
+  .ring { padding: 0 var(--space-2); outline: 3px solid var(--focus); outline-offset: 3px; }
+  .navies { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--space-5); border-radius: var(--radius-m); overflow: hidden; color: var(--white); }
+  .navies div { padding: var(--space-12) var(--space-5) var(--space-4); }
+  .navies code { display: block; }
 
-/* The same content, once per mode */
-.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
-.modes > div { padding: 28px; border-radius: 24px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-.modes > div > :first-child { margin-top: 0; }
-.is-light { color-scheme: light; }
-.is-dark { color-scheme: dark; }
-.tag { margin: 0 0 20px; font-size: 15px; color: var(--soft); }
-.modes h4 { margin: 0; font-size: 21px; }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
-.row .button { font-size: 16px; border: 2px solid transparent; }
-.row .second { background: none; color: var(--ink); border-color: var(--edge); }
-.row .delete { background: var(--danger); color: var(--bg); }
-.ring { outline: 3px solid var(--focus); outline-offset: 3px; }
-.field { display: block; margin-top: 20px; font-weight: 600; font-size: 16px; }
-.field input { display: block; width: 100%; margin-top: 6px; min-height: 44px; padding: 0 14px; border: 2px solid var(--edge); border-radius: 10px; background: var(--bg); color: var(--ink); font: 400 16px Inter, Arial, sans-serif; }
-.badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 10px; border-radius: 999px; font-size: 15px; font-weight: 600; }
-.badge svg, .callout svg { flex: none; width: 20px; height: 20px; }
-.callout { display: flex; gap: 12px; margin-top: 16px; padding: 16px 18px; border-radius: 14px; font-size: 16px; color: var(--ink); }
-.callout svg { margin-top: 3px; }
-.callout p { margin: 0; }
-.success { background: var(--success-bg); color: var(--success); }
-.warning { background: var(--warning-bg); color: var(--warning); }
-.danger { background: var(--danger-bg); color: var(--danger); }
-.info { background: var(--info-bg); color: var(--info); }
-.callout p { color: var(--ink); }
+  /* The same content in both modes, whatever the page shows */
+  .is-light { color-scheme: light; }
+  .is-dark { color-scheme: dark; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26.25rem, 100%), 1fr)); gap: var(--space-5); margin-top: var(--space-5); }
+  .modes > div { padding: var(--space-5) clamp(14px, 2vw, 24px) var(--space-6); border: var(--line-thin) solid var(--line); border-radius: var(--radius-m); background: var(--bg); color: var(--ink); }
+  .tag { margin-bottom: var(--space-4); color: var(--soft); font-size: var(--text-ui); }
+  .modes .supported { margin-top: var(--space-4); }
+  .modes .planned { margin-top: var(--space-1); }
+  .message { display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-m); color: var(--ink); font-size: var(--text-ui); }
+  .message + .message { margin-top: var(--space-2); }
+  .message svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
 
-.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 16px 8px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; }
-.steps i { display: block; height: 64px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--line); }
-.steps b, .steps span { display: block; }
-.steps span { color: var(--soft); }
+  /* A swatch beside every value */
+  .v { display: flex; align-items: center; gap: var(--space-1) var(--space-3); }
+  .sw { flex: none; display: grid; place-items: center; width: 44px; height: 32px; border: 1px solid var(--line); border-radius: var(--radius-s); font-weight: var(--weight-bold); }
+  .sw i { width: 24px; height: 10px; }
+  .t { font-size: var(--text-small); line-height: 1.45; }
+  .t :is(th, td) { padding-block: var(--space-3); }
+  .t tbody :is(th, td) { vertical-align: middle; }
+  .t :is(th code, td .more) { white-space: nowrap; }
+  .t thead th { padding-top: 0; vertical-align: bottom; }
+  .t tbody th { font-weight: var(--weight-regular); }
+  .t tbody th > b { font-weight: var(--weight-bold); }
+  .t .more { display: block; color: var(--soft); }
+  .bad { font-weight: var(--weight-bold); color: var(--danger); }
+  .wide-table { min-width: 62rem; }
+  .wide-table .sw { width: 28px; height: 28px; }
+  .wide-table .v { gap: var(--space-2); }
 
-/* Tables: a swatch beside every value */
-.t { font-size: 15px; table-layout: fixed; }
-.t td, .t th { padding-right: 16px; }
-.t td { padding-block: 12px; }
-.t td:first-child, .t th:first-child { width: 44%; }
-.t caption { text-align: start; font-weight: 600; font-size: 21px; padding: 40px 0 16px; }
-.t caption span { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; color: var(--soft); }
-.t td > span { color: var(--soft); }
-.v { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-.sw { flex: none; width: 44px; height: 32px; border-radius: 8px; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; font-size: 16px; }
-.sw i { display: block; width: 24px; height: 12px; border-radius: 6px; }
-.bad { font-weight: 700; color: var(--danger); }
-#roles .t td:first-child, #roles .t th:first-child { width: 20%; }
-#roles .t td:last-child, #roles .t th:last-child { width: 32%; }
+  /* The lines and the states of a route */
+  .line-colors > li { display: grid; grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 27rem); align-items: center; gap: var(--space-3) var(--space-10); padding: var(--space-4) 0; border-top: var(--line-thin) solid var(--line); }
+  .line-colors h4 { line-height: 1.4; }
+  .line-colors .num { color: var(--quiet); font-size: var(--text-ui); }
+  .sample { position: relative; height: 26px; }
+  .sample > span { position: absolute; inset: 5px 0; background: var(--track-x); }
+  .sample > .dot { top: 0; }
+  .sample > .dot.hollow { box-shadow: 0 0 0 5px var(--bg); } /* the dashes stop before the ring */
+  .sample svg, .drawing { display: block; fill: none; overflow: visible; }
+  .sample svg { width: 220px; max-width: 100%; height: 26px; }
+  .sample .unlit { opacity: 1; } /* on a page this state exists only during a run */
+  .drawing { width: 100%; height: auto; margin-top: var(--space-4); }
+  .drawings > div { padding: var(--space-5) clamp(14px, 2vw, 24px); border: var(--line-thin) solid var(--line); border-radius: var(--radius-m); }
+  .edged { display: grid; gap: var(--space-6); margin-top: var(--space-4); }
+  .edged span { height: 22px; border: solid light-dark(var(--navy), transparent); border-width: 3px 0; background: var(--track-x); }
+  .edged .line-ghostfleet { height: 16px; margin-block: 3px; border: 0; background: repeating-linear-gradient(90deg, light-dark(var(--navy), var(--navy-200)) 0 11px, transparent 11px 18px); }
 
-.vision { display: grid; gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 15px; }
-.vision li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; }
-.vision svg { width: 180px; height: 28px; }
-.vision span { display: block; color: var(--soft); }
-#charts .bench td:nth-child(2) i { background: var(--chart-1); }
-.dia { display: block; width: 100%; height: auto; margin-top: 8px; }
-.dia text { font: 600 17px Inter, Arial, sans-serif; fill: var(--ink); text-anchor: middle; }
-.dia .q { font-size: 15px; font-weight: 500; fill: var(--quiet); }
-.dia .n { fill: var(--node); stroke: var(--edge); stroke-width: 2; }
-.dia .c { fill: var(--chip); }
-.dia .e { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.dia .r { fill: var(--chart-1); }
+  /* Scales */
+  .steps { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: var(--space-4) 0; margin-top: var(--space-4); font-size: var(--text-small); line-height: 1.45; }
+  .steps i { display: block; height: 56px; margin-bottom: var(--space-2); border-block: 1px solid var(--line); }
+  .steps :is(b, code, span) { display: block; }
+  .steps span { color: var(--soft); }
 
-.rules { list-style: none; margin: 32px 0 0; padding: 0; }
-.rules li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
-.rules p { margin: 0; }
-.demo { color-scheme: light; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; font-size: 15px; }
-.demo.on-navy { color-scheme: dark; }
-.demo > b { display: block; margin-bottom: 10px; }
-.demo .shot { min-height: 40px; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; }
-.demo .bar { width: 70%; height: 12px; border-radius: 6px; }
-.demo .dot { width: 14px; height: 14px; border-radius: 50%; }
-.demo .disc { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--mint); color: var(--navy); font-size: 16px; }
-.demo .pad { padding: 6px 14px; border-radius: 10px; }
-.demo .out { padding: 4px 12px; border-radius: 4px; }
+  /* Charts */
+  .vision { display: grid; gap: var(--space-4); }
+  .vision li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); }
+  .vision svg { width: 180px; height: 28px; }
+  .vision span { display: block; color: var(--soft); font-size: var(--text-ui); }
 
-@media (max-width: 860px) {
-  .grid3, .modes { grid-template-columns: minmax(0, 1fr); }
-  .grid3 h3 { margin-top: 32px; }
-  .rules li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .rules li > p { grid-column: 1 / -1; }
-}
-@media (max-width: 600px) {
-  .t td, .t th { padding-right: 8px; }
-  .t td:first-child, .t th:first-child { width: 36%; }
-  #roles thead { display: none; }
-  #roles .t, #roles .t tbody { display: block; }
-  #roles .t tr { display: grid; grid-template-columns: 1fr 1fr; padding-block: 12px; border-bottom: 1px solid var(--line); }
-  #roles .t td { width: auto; padding-block: 4px; border: 0; }
-  #roles .t td:first-child, #roles .t td:last-child { grid-column: 1 / -1; width: auto; }
-  #roles td:nth-child(2)::before, #roles td:nth-child(3)::before { display: block; margin-bottom: 4px; color: var(--soft); content: "Light"; }
-  #roles td:nth-child(3)::before { content: "Dark"; }
-  .modes > div, .grid3 > div { padding: 22px 18px; }
-  .rules li { grid-template-columns: minmax(0, 1fr); }
-  .vision li { grid-template-columns: minmax(0, 1fr); }
-}
+  /* Do and don't */
+  .rules { margin-top: var(--space-6); }
+  .rules > li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: var(--space-3) var(--space-6); padding: var(--space-4) 0; border-top: var(--line-thin) solid var(--leader); }
+  .demo { padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--bg); color: var(--ink); }
+  .demo > div { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; }
+  .demo .num { margin-left: auto; }
+  .demo .bar { width: 60%; height: 16px; }
+  .demo .bar.edge { height: 22px; border: solid var(--navy); border-width: 3px 0; }
+  .demo .pad { padding: 3px var(--space-3) 0; border-radius: var(--radius-s); background: var(--mint); }
+
+  @media (width < 62.5em) {
+    .steps { grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); }
+  }
+  @media (width < 79em) {
+    .line-colors > li { grid-template-columns: 12.5rem minmax(0, 1fr) minmax(0, 21.875rem); column-gap: var(--space-6); }
+  }
+  @media (width < 60em) {
+    .line-colors > li { grid-template-columns: minmax(0, 1fr); }
+    .rules > li { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rules > li > p { grid-column: 1 / -1; }
+  }
+  @media (width <= 43.75em) {
+    .code > pre { padding-top: var(--space-12); } /* below the Copy button */
+    .t .v { flex-direction: column; align-items: flex-start; }
+    .wide-table .v { flex-direction: row; align-items: center; }
+  }
+  @media (width <= 30em) {
+    .rules > li { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    .sw, .sw i, .steps i, .navies div, .grounds > li, .sample > span, .edged span, .message, .demo, .demo .bar, .demo .pad { print-color-adjust: exact; }
+  }
+  /* A swatch is its color, so high-contrast themes leave it alone. */
+  @media (forced-colors: active) {
+    .sw, .steps i, .navies div, .sample > span, .edged span, .demo .bar { forced-color-adjust: none; }
+  }
 </style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <g id="i-success" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.3 2.4 2.5 4.6-5.2"/></g>
-    <g id="i-warning" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 18.5 17h-17zM10 8v4M10 14.6v.1"/></g>
-    <g id="i-danger" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h14M7.5 5.5v-3h5v3M5 5.5 6 17.5h8l1-12M8.5 9v5M11.5 9v5"/></g>
-    <g id="i-info" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M10 9.5v4M10 6.4v.1"/></g>
-  </defs>
-</svg>
-
-<div class="hero product band on-navy">
-  <header>
-    <a class="brand" href="../../"><img src="../../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Design system">
-      <a href="../">Overview</a>
-      <a href="./" aria-current="page">Color</a>
-      <a href="../identity/">Identity</a>
-      <a href="../motion/">Motion</a>
-      <a href="../website/">Website</a>
-    </nav>
-  </header>
-  <div class="top">
-    <h1>Color</h1>
-    <p>Navy and white carry the pages. Mint marks the one thing to look at. Every ratio on this page is measured in your browser from <a href="colors.css">colors.css</a>. The same values are in <a href="colors.json">colors.json</a>.</p>
-    <nav class="toc" aria-label="On this page">
-      <a href="#roles">Roles</a>
-      <a href="#status">Status</a>
-      <a href="#scales">Scales</a>
-      <a href="#charts">Charts</a>
-      <a href="#contrast">Contrast</a>
-      <a href="#rules">Do and don’t</a>
-    </nav>
-    <fieldset class="mode">
-      <legend>Preview this page in</legend>
-      <label><input type="radio" name="mode" value="" checked> System</label>
-      <label><input type="radio" name="mode" value="light"> Light</label>
-      <label><input type="radio" name="mode" value="dark"> Dark</label>
-    </fieldset>
-  </div>
-</div>
-
-<main id="main">
-<noscript><p class="band">Swatches and contrast ratios on this page are measured by a script. Turn on JavaScript to see them, or open colors.css.</p></noscript>
-
-<section class="band" id="brand">
-  <h2>Brand colors</h2>
-  <p class="lead">Three colors identify Tupora and GhostFleet. They stay the same in light and dark mode.</p>
-  <div class="grid3">
-    <div class="on-navy"><h3>Navy</h3><code data-hex="navy"></code><p>Heroes, footer, code blocks and architecture diagrams. Also the text color on white.</p></div>
-    <div class="on-mint"><h3>Mint</h3><code data-hex="mint"></code><p>Archived rows, the current step, the recommended value. A fill for navy and dark surfaces, with navy text on it.</p></div>
-    <div class="on-ghost"><h3>GhostFleet ink</h3><code data-hex="ghost"></code><p>GhostFleet’s hero, architecture diagram and home page card. Its footer, code blocks and light-mode text stay navy. Mint is its accent.</p></div>
-  </div>
-  <div class="split">
-    <div>
-      <h3 style="margin-top:0">One navy: #0b1747</h3>
-      <p>#0b1747 is the only Tupora navy, for pages and for the logo. The “t” logo was first drawn in #052050, which is now retired.</p>
-      <p>The two differ by <span class="num" id="navy-de"></span> on the OKLab scale used on this page, where about 2 is just visible. Side by side, that looks like a mistake, not a choice. If you find #052050 in a file, replace it with #0b1747.</p>
-    </div>
-    <div class="navies"><div style="background:#0b1747"><b>Use</b><code>#0b1747</code></div><div style="background:#052050"><b>Retired</b><code>#052050</code></div></div>
-  </div>
-</section>
-
-<section class="band tint" id="roles">
-  <h2>Roles</h2>
-  <p class="lead">Components use roles, never a hex value or a scale step. Each role holds a light and a dark value.</p>
-  <table class="t"><thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use for</th></tr></thead><tbody id="role-rows"></tbody></table>
-
-  <h3>Roles in use</h3>
-  <div class="modes" data-both>
-    <template>
-      <h4>Archive old orders</h4>
-      <p style="color:var(--soft)">Copies rows older than 90 days to storage, then deletes them once the copy is verified. <a href="#roles" style="color:var(--link)">Read how it works</a></p>
-      <label class="field">Table<input value="orders" readonly></label>
-      <div class="row"><span class="button">Start a dry run</span><span class="button second">View the plan</span><span class="button delete">Delete rows</span></div>
-      <div class="row" style="margin-top:28px"><span class="button second ring">Keyboard focus</span></div>
-    </template>
-  </div>
-
-  <h3>Brand surfaces</h3>
-  <p>Add <code>.on-navy</code>, <code>.on-ghost</code> or <code>.on-mint</code> to a surface that keeps one look in both modes. Roles inside it, including the focus ring, change to values that work there.</p>
-  <div class="grid3" id="surfaces" style="margin-top:24px"></div>
-</section>
-
-<section class="band" id="status">
-  <h2>Status colors</h2>
-  <p class="lead">Four meanings: success, warning, danger and information. Each one is written in words, and the color only supports them.</p>
-  <div class="modes" data-both>
-    <template>
-      <div class="row" style="margin-top:0">
-        <span class="badge success"><svg aria-hidden="true"><use href="#i-success"/></svg>Verified</span>
-        <span class="badge warning"><svg aria-hidden="true"><use href="#i-warning"/></svg>Needs care</span>
-        <span class="badge danger"><svg aria-hidden="true"><use href="#i-danger"/></svg>Deletes data</span>
-      </div>
-      <div class="row"><span class="status">Early stage</span><span class="status unready">Pre-alpha</span></div>
-      <div class="callout success"><svg aria-hidden="true"><use href="#i-success"/></svg><p><b>Copy verified.</b> The SHA-256 checksums match.</p></div>
-      <div class="callout warning"><svg aria-hidden="true"><use href="#i-warning"/></svg><p><b>Test on a copy first.</b> Evaluate tp-archiver on a copy of your data.</p></div>
-      <div class="callout danger"><svg aria-hidden="true"><use href="#i-danger"/></svg><p><b>This step deletes rows.</b> Make sure the archive is readable before you continue.</p></div>
-      <div class="callout info"><svg aria-hidden="true"><use href="#i-info"/></svg><p><b>tp-tuner is read-only.</b> You apply its recommendations yourself.</p></div>
-    </template>
-  </div>
-  <p>Project stage uses the status label from the website components, colored with <code>--info</code>: a solid outline for early stage and a dashed one for pre-alpha. It is information, because a stage is a fact and not a fault. Use a warning only when the reader has to do something with care. On mint, place a status on its own background.</p>
-</section>
-
-<section class="band tint" id="scales">
-  <h2>Scales</h2>
-  <p class="lead">Steps 50 to 900 are evenly spaced in OKLCH lightness (L). Step 950 is a shorter extra step for dark pages.</p>
-  <div id="scale-list"></div>
-</section>
-
-<section class="band" id="charts">
-  <h2>Charts and diagrams</h2>
-  <p class="lead">Assign colors in this order and keep each one with its series. Add a label or a shape every time. For a single series, use <code>--chart-1</code>. For amounts, use steps of the navy scale.</p>
-
-  <h3>Five series, by type of color vision</h3>
-  <div class="modes" data-both>
-    <template><ul class="vision" role="list"></ul></template>
-  </div>
-  <p class="small">“Closest pair” is the smallest OKLab distance (×100) between any two of the five colors. This system requires 8 or more. Simulations use the Machado, Oliveira and Fernandes (2009) model at full severity.</p>
-
-  <h3>In a chart</h3>
-  <p>The Tupora tool uses <code>--chart-1</code> and the comparison uses <code>--soft</code>. Column headings and printed values carry the meaning without color.</p>
-  <div class="modes" data-both>
-    <template>
-      <table class="bench">
-        <thead><tr><th scope="col">Job</th><th scope="col">tp-archiver</th><th scope="col">pt-archiver</th></tr></thead>
-        <tbody>
-          <tr><td>Purge the oldest 10%</td><td>12.4 s<i style="--w:69%"></i></td><td>15.1 s<i style="--w:84%"></i></td></tr>
-          <tr><td>Archive the oldest 10%</td><td>14.6 s<i style="--w:81%"></i></td><td>17.1 s<i style="--w:95%"></i></td></tr>
-        </tbody>
-      </table>
-    </template>
-  </div>
-  <p class="small">Two of the four results published on the <a href="../../tp-archiver/#benchmark">tp-archiver page</a>, where the method and limits are described.</p>
-
-  <h3>In a diagram</h3>
-  <div class="grid3" id="diagrams" style="margin-top:24px"></div>
-</section>
-
-<section class="band tint" id="contrast">
-  <h2>Measured contrast</h2>
-  <p class="lead">Thresholds are WCAG 2.2 AA: 4.5:1 for text, and 3:1 for large text and for borders, focus rings and marks that carry meaning. Ratios are rounded down.</p>
-  <p id="summary" role="status"></p>
-  <div id="pairs"></div>
-</section>
-
-<section class="band" id="rules">
-  <h2>Do and don’t</h2>
-  <ul class="rules" role="list" id="rule-list"></ul>
-</section>
-</main>
-
-<footer class="band on-navy">
-  <a class="brand" href="../../"><img src="../../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
-  <nav aria-label="Footer">
-    <a href="../../tp-archiver/">tp-archiver</a>
-    <a href="../../tp-tuner/">tp-tuner</a>
-    <a href="../../ghostfleet/">GhostFleet</a>
-    <a href="../">Design system</a>
-    <a href="https://github.com/tupora">GitHub</a>
-  </nav>
-</footer>
-
+<!-- Before site.js, because site.js looks for tables that scroll when it starts. -->
 <script type="module">
 const $ = (s, el = document) => el.querySelector(s);
 const make = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
 
-// Read what the browser resolves for each role, in each mode and on each brand surface.
+// The names and the selectors come from the stylesheets, so a new token shows up here by itself.
+const rulesOf = file => [...[...document.styleSheets].find(s => s.href?.includes(file)).cssRules].filter(r => r.selectorText);
+const colorRules = rulesOf('/colors.css'), siteRules = rulesOf('/components.css');
+const declared = (selector, rules = colorRules) => [...new Set(rules.filter(r => r.selectorText.split(/,\s*/).includes(selector)).flatMap(r => [...r.style]).filter(p => p.startsWith('--')).map(p => p.slice(2)))];
+const roles = declared('.light');
+const isStep = n => /^(white|\w+-\d{2,3})$/.test(n);
+const fixed = declared(':root').filter(n => !roles.includes(n));
+const steps = fixed.filter(isStep), brand = fixed.filter(n => !isStep(n));
+
+// One hidden element for each surface and mode, outside the body, so that the page's own ground does not count.
+const contexts = {
+  light: ['light', 'light'], dark: ['light', 'dark'],
+  'on-navy': ['on-navy'], 'on-ghost': ['on-ghost'], 'on-mint': ['on-mint'], 'on-white': ['on-white'],
+  'navy-light': ['on-navy', 'light', 'light'], 'navy-dark': ['on-navy', 'light', 'dark'],
+  'ghost-light': ['on-ghost', 'light', 'light'], 'ghost-dark': ['on-ghost', 'light', 'dark'],
+};
 const probes = {};
-for (const mode of ['light', 'dark', 'on-navy', 'on-ghost', 'on-mint']) {
-  const box = document.createElement('div');
-  box.hidden = true;
-  if (mode.startsWith('on-')) box.className = mode; else box.style.colorScheme = mode;
-  box.append(document.createElement('i'));
-  document.body.append(box);
-  probes[mode] = box.firstChild;
+for (const [name, [first, second, third]] of Object.entries(contexts)) {
+  const mode = third ?? (first === 'light' ? second : '');
+  const inner = `<div class="${third ? second : first}"${mode ? ` style="color-scheme:${mode}"` : ''}><i></i></div>`;
+  const box = make(`<div hidden>${third ? `<div class="${first}">${inner}</div>` : inner}</div>`).firstChild;
+  document.documentElement.append(box);
+  probes[name] = $('i', box);
 }
 const toHex = rgb => '#' + rgb.match(/[\d.]+/g).slice(0, 3).map(n => Math.round(n).toString(16).padStart(2, '0')).join('');
-const read = (name, mode = 'light') => {
-  if (name[0] === '#') return name;
-  probes[mode].style.color = `var(--${name})`;
-  return toHex(getComputedStyle(probes[mode]).color);
+const read = (name, context = 'light') => {
+  probes[context].style.color = `var(--${name})`;
+  return toHex(getComputedStyle(probes[context]).color);
 };
 
 // Color math: WCAG 2 contrast, and OKLab for lightness and difference.
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-const linear = h => rgb(h).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+const linear = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
 const luminance = h => { const [r, g, b] = linear(h); return .2126 * r + .7152 * g + .0722 * b; };
 const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
 const ratio = n => (Math.floor(n * 100) / 100).toFixed(2) + ':1';
@@ -329,17 +190,13 @@ const oklab = ([r, g, b]) => {
   return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
 };
 const distance = (a, b) => 100 * Math.hypot(...oklab(a).map((v, i) => v - oklab(b)[i]));
-const difference = (a, b) => distance(linear(a), linear(b));
-
-const css = await (await fetch('colors.css')).text();
-const names = [...new Set([...css.split('/* Brand surfaces')[0].matchAll(/^\s*--([\w-]+):/gm)].map(m => m[1]))];
-const isStep = n => /^(white|\w+-\d{2,3})$/.test(n);
-const steps = names.filter(isStep), roles = names.filter(n => !isStep(n));
-const stepOf = hex => steps.find(s => read(s) === hex) || '';
+const stepOf = hex => steps.find(s => read(s) === hex) ?? '';
 
 for (const el of document.querySelectorAll('[data-hex]')) el.textContent = read(el.dataset.hex);
-$('#navy-de').textContent = difference('#0b1747', '#052050').toFixed(1);
+for (const el of document.querySelectorAll('[data-mark]')) el.textContent = `${ratio(contrast(read(el.dataset.mark, 'on-navy'), read('bg', 'on-navy')))} on navy, ${ratio(contrast(read(el.dataset.mark, 'on-ghost'), read('bg', 'on-ghost')))} on GhostFleet ink`;
+$('#navy-de').textContent = distance(linear('#0b1747'), linear('#052050')).toFixed(1);
 
+// The samples that are shown in both modes
 for (const box of document.querySelectorAll('[data-both]')) {
   const t = $('template', box);
   for (const mode of ['light', 'dark']) {
@@ -351,25 +208,34 @@ for (const box of document.querySelectorAll('[data-both]')) {
 
 // Roles
 const uses = {
-  navy: 'Brand surface: hero, footer, code block, diagram', mint: 'Brand accent fill on dark surfaces. Not for text or marks on white', ghost: 'GhostFleet hero, diagram and home page card',
-  bg: 'Page', tint: 'Alternate section, output block', ink: 'Text, primary button', soft: 'Supporting text, comparison bars',
-  line: 'Divider. Decorative, so not for control borders', pill: 'Number marker behind text', link: 'Link text, always underlined', focus: 'Focus ring, 3px with a 3px gap',
-  node: 'Diagram box', chip: 'Label inside a diagram box', edge: 'Diagram outline and arrow, control border', quiet: 'Secondary text in a diagram',
-  success: 'Verified, passed', 'success-bg': 'Behind success text', warning: 'Needs care, check first', 'warning-bg': 'Behind warning text',
-  danger: 'Deletes data, failed', 'danger-bg': 'Behind danger text', info: 'Project stage label, notes', 'info-bg': 'Behind information text',
-  'chart-1': 'First series, or the Tupora tool', 'chart-2': 'Second series', 'chart-3': 'Third series', 'chart-4': 'Fourth series', 'chart-5': 'Fifth series',
+  bg: 'The ground of a page, a section or a surface', tint: 'Tinted band, panel, file or output', ink: 'Text, buttons, bars in a benchmark', soft: 'Notes and table headings',
+  quiet: 'Supporting text in panels, lists and drawings', line: 'Divider. Decorative, so not for the border of a control', link: 'Link text', focus: 'Focus ring, 3px with a 3px gap',
+  edge: 'Border of a control, and the line of the roadmap on GhostFleet’s page',
+  success: 'Verified, passed', 'success-bg': 'Behind a success message', warning: 'Needs care, check first', 'warning-bg': 'Behind a warning',
+  danger: 'Failed check: its words and its branch', 'danger-bg': 'Behind a danger message', info: 'Notes', 'info-bg': 'Behind a note',
+  'chart-1': 'First series', 'chart-2': 'Second series', 'chart-3': 'Third series', 'chart-4': 'Fourth series', 'chart-5': 'Fifth series',
+  leader: 'Line from a command or a setting to its note', 'link-hover': 'Link under the pointer', key: 'Names of settings in a file, and wires', unlit: 'Track and stop that a run has not reached yet',
 };
-const swatch = hex => `<span class="v"><span class="sw" style="background:${hex}"></span><span><code>${hex}</code><br>${stepOf(hex)}</span></span>`;
-for (const r of roles) $('#role-rows').append(make(`<table><tr><td><code><b>--${r}</b></code></td><td>${swatch(read(r))}</td><td>${swatch(read(r, 'dark'))}</td><td>${uses[r] || ''}</td></tr></table>`).querySelector('tr'));
+const swatch = hex => `<span class="v"><span class="sw" style="background:${hex}"></span><span><code>${hex}</code><span class="more">${stepOf(hex)}</span></span></span>`;
+const siteRoles = declared('.light', siteRules);
+const row = html => make(`<table><tbody><tr>${html}</tr></tbody></table>`).querySelector('tr');
+for (const r of [...roles, ...siteRoles]) $('#role-rows').append(row(`<th scope="row"><b><code>--${r}</code></b><span class="more">${uses[r] ?? ''}</span></th><td>${swatch(read(r))}</td><td>${swatch(read(r, 'dark'))}</td>`));
 
-const surfaces = { 'on-navy': 'Navy', 'on-ghost': 'GhostFleet ink', 'on-mint': 'Mint' };
-for (const [cls, name] of Object.entries(surfaces)) $('#surfaces').append(make(`<div class="${cls}"><code>.${cls}</code><p><b>${name}</b></p><p style="color:var(--soft)">Supporting text on this surface.</p><div class="row"><span class="button second ring">Keyboard focus</span></div></div>`));
+const small = hex => `<span class="v"><span class="sw" style="background:${hex}"></span><code>${hex}</code></span>`;
+const around = '<span aria-hidden="true">–</span><span class="hide">as around it</span>';
+// A .light section also has the roles of .light itself, so both columns count them.
+const columns = [['on-navy'], ['on-ghost'], ['on-mint', '.on-mint'], ['on-white', '.on-white'], ['ghost-light', '.light', '.on-ghost .light'], ['ghost-dark', '.light', '.on-ghost .light']];
+const plain = roles.filter(r => !/^(success|warning|danger|info|chart)/.test(r));
+for (const r of [...plain, ...siteRoles, 'key', 'unlit']) $('#surface-rows').append(row(`<th scope="row"><b><code>--${r}</code></b></th>${columns.map(([context, ...selectors]) => {
+  const set = !selectors.length || selectors.some(s => [...declared(s), ...declared(s, siteRules)].includes(r));
+  return `<td>${set ? small(read(r, context)) : around}</td>`;
+}).join('')}`));
 
 // Scales
 for (const family of [...new Set(steps.filter(s => s !== 'white').map(s => s.split('-')[0]))]) {
   const list = steps.filter(s => s.startsWith(family + '-'));
-  const title = family[0].toUpperCase() + family.slice(1);
-  $('#scale-list').append(make(`<h3>${title}</h3>${list.length > 4 ? '' : `<p class="small">Four steps, for ${{ amber: 'warnings', coral: 'danger', blue: 'information and the light focus ring' }[family]}.</p>`}<ul class="steps">${list.map(s => `<li><i style="background:${read(s)}"></i><b>${s.split('-')[1]}</b><code>${read(s)}</code><span class="num">L ${oklab(linear(read(s)))[0].toFixed(2)}</span></li>`).join('')}</ul>`));
+  const about = { amber: 'Four steps, for warnings.', coral: 'Four steps, for a failed check and other danger.', blue: 'Four steps, for notes and links under the pointer, and for the focus ring in light mode.' }[family];
+  $('#scale-list').append(make(`<h3>${family[0].toUpperCase() + family.slice(1)}</h3>${about ? `<p>${about}</p>` : ''}<ul class="steps" role="list">${list.map(s => `<li><i style="background:${read(s)}"></i><b>${s.split('-')[1]}</b><code>${read(s)}</code><span class="num">L ${oklab(linear(read(s)))[0].toFixed(2)}</span></li>`).join('')}</ul>`));
 }
 
 // Chart colors under simulated color vision deficiency
@@ -381,11 +247,10 @@ const visions = {
 };
 const simulate = (hex, m) => { const c = linear(hex); return m ? [0, 1, 2].map(i => Math.min(1, Math.max(0, m[i * 3] * c[0] + m[i * 3 + 1] * c[1] + m[i * 3 + 2] * c[2]))) : c; };
 const paint = c => `rgb(${c.map(v => Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055))).join(' ')})`;
-const shapes = ['<circle cx="14" cy="14" r="10"/>', '<rect x="42" y="4" width="20" height="20" rx="2"/>', '<path d="M90 3 102 24H78z"/>', '<path d="m128 2 12 12-12 12-12-12z"/>', '<path d="M162 4h8v6h6v8h-6v6h-8v-6h-6v-8h6z"/>'];
+const shapes = ['<circle cx="14" cy="14" r="10"/>', '<rect x="42" y="4" width="20" height="20"/>', '<path d="M90 3 102 24H78z"/>', '<path d="m128 2 12 12-12 12-12-12z"/>', '<path d="M162 4h8v6h6v8h-6v6h-8v-6h-6v-8h6z"/>'];
 let closest = Infinity;
 for (const list of document.querySelectorAll('.vision')) {
-  const mode = list.closest('[data-mode]').dataset.mode;
-  const colors = [1, 2, 3, 4, 5].map(n => read(`chart-${n}`, mode));
+  const colors = [1, 2, 3, 4, 5].map(n => read(`chart-${n}`, list.closest('[data-mode]').dataset.mode));
   for (const [name, m] of Object.entries(visions)) {
     const seen = colors.map(c => simulate(c, m));
     const gap = Math.min(...seen.flatMap((a, i) => seen.slice(i + 1).map(b => distance(a, b))));
@@ -394,71 +259,375 @@ for (const list of document.querySelectorAll('.vision')) {
   }
 }
 
-const diagram = `<svg class="dia" viewBox="0 0 320 250" role="img" aria-label="Rows move from MySQL to storage, which holds a manifest">
-  <rect class="n" x="1" y="1" width="318" height="84" rx="16"/><text x="160" y="36">MySQL</text><text class="q" x="160" y="63">Recent rows stay here</text>
-  <path class="e" d="M160 91v36m-8-8 8 8 8-8"/><text class="q" x="206" y="115">verified</text>
-  <rect class="n" x="1" y="135" width="318" height="114" rx="16"/><text x="80" y="170">Storage</text>
-  <g class="r"><circle cx="34" cy="199" r="8"/><rect x="50" y="191" width="72" height="16" rx="8"/><circle cx="34" cy="224" r="8"/><rect x="50" y="216" width="52" height="16" rx="8"/></g>
-  <rect class="c" x="170" y="174" width="130" height="40" rx="20"/><text class="q" x="235" y="199">Manifest</text></svg>`;
-for (const [cls, name] of [['is-light', 'Light page'], ['on-navy', 'Navy'], ['on-ghost', 'GhostFleet ink']]) $('#diagrams').append(make(`<div class="${cls}" style="background:var(--bg);color:var(--ink);border:1px solid var(--line)"><p class="tag">${name}</p>${diagram}</div>`));
-
-// Contrast: [foreground, background, use]
+// Contrast: [foreground, background, what it is on the site]
+const white = ['navy-light', 'navy-dark', 'ghost-light', 'ghost-dark'];
 const statuses = ['success', 'warning', 'danger', 'info'];
 const charts = [1, 2, 3, 4, 5].map(n => `chart-${n}`);
 const groups = [
-  { title: 'Text on pages', need: 4.5, modes: ['light', 'dark'], rows: [
-    ['ink', 'bg'], ['ink', 'tint'], ['ink', 'pill'], ['soft', 'bg'], ['soft', 'tint'], ['link', 'bg'], ['link', 'tint'], ['bg', 'ink', 'Primary button'],
-    ['ink', 'node'], ['quiet', 'node'], ['ink', 'chip'], ['quiet', 'chip'],
-    ...statuses.flatMap(s => [[s, `${s}-bg`], [s, 'bg'], [s, 'tint'], ['ink', `${s}-bg`, 'Callout text']]), ['bg', 'danger', 'Delete button']] },
-  { title: 'Borders, focus rings and marks on pages', need: 3, modes: ['light', 'dark'], rows: [
-    ['focus', 'bg'], ['focus', 'tint'], ['edge', 'bg'], ['edge', 'tint'], ['edge', 'node'], ['soft', 'tint', 'Comparison bar'], ...charts.flatMap(c => [[c, 'bg'], [c, 'tint']])] },
-  { title: 'Text on navy and GhostFleet ink', need: 4.5, modes: ['on-navy', 'on-ghost'], rows: [
-    ['ink', 'bg'], ['ink', 'tint'], ['soft', 'bg'], ['soft', 'tint'], ['quiet', 'bg'], ['ink', 'node'], ['quiet', 'node'], ['ink', 'chip'], ['quiet', 'chip'], ['mint', 'bg'], ['mint', 'node'], ['mint', 'chip'],
-    ['navy', 'mint', 'Current step number'], ['ghost', 'mint', 'GhostFleet button'], ...statuses.map(s => [s, 'bg'])] },
-  { title: 'Borders, focus rings and marks on navy and GhostFleet ink', need: 3, modes: ['on-navy', 'on-ghost'], rows: [
-    ['focus', 'bg'], ['focus', 'node'], ['edge', 'bg'], ['edge', 'node'], ['mint', 'node', 'Active outline'], ...charts.map(c => [c, 'bg'])] },
-  { title: 'On mint', need: 4.5, modes: ['on-mint'], rows: [['ink', 'bg'], ['soft', 'bg'], ['link', 'bg'], ['ink', 'tint']] },
-  { title: 'Borders and focus rings on mint', need: 3, modes: ['on-mint'], rows: [['focus', 'bg'], ['edge', 'bg']] },
-  { title: 'Not allowed for text', need: 4.5, banned: true, modes: ['light'], rows: [
-    ['mint', 'bg', 'Use --success'], ['mint', 'tint', 'Use --success'], ['chart-1', 'bg', 'Label charts in --ink'], ['chart-3', 'bg', 'Label charts in --ink'], ['edge', 'bg', 'Use --soft'], ['neutral-600', 'mint', 'Use navy'], ['success', 'mint', 'Put it on --success-bg']] },
-  { title: 'Decoration only', need: 3, decor: true, modes: ['light', 'dark'], rows: [['line', 'bg'], ['line', 'tint'], ['pill', 'bg'], ['tint', 'bg']] },
+  { title: 'Text in white sections', need: 4.5, on: white, rows: [
+    ['ink', 'bg'], ['ink', 'tint'], ['soft', 'bg'], ['soft', 'tint'], ['quiet', 'bg'], ['quiet', 'tint'], ['link-hover', 'bg'], ['link-hover', 'tint'], ['bg', 'ink', 'Button'], ['danger', 'bg', 'Failed check'], ['danger', 'tint', 'Failed check']] },
+  { title: 'Focus rings and borders in white sections', need: 3, on: white, rows: [['focus', 'bg'], ['focus', 'tint'], ['edge', 'bg'], ['edge', 'tint']] },
+  { title: 'Text on navy and GhostFleet ink', need: 4.5, on: ['on-navy', 'on-ghost'], rows: [
+    ['ink', 'bg'], ['ink', 'tint'], ['soft', 'bg'], ['quiet', 'bg'], ['quiet', 'tint', 'Text in a panel'], ['key', 'bg', 'Names of settings'], ['link-hover', 'bg'], ['mint', 'bg', 'Link under the pointer on the home page, the 404 page and <span class="nowrap">tp-tuner’s</span> page'], ['danger', 'bg', 'Failed check'], ['bg', 'ink', 'Button'], ['bg', 'mint', 'Button on <span class="nowrap">tp-tuner’s</span> page']] },
+  { title: 'Lines, stops, focus rings and borders on navy and GhostFleet ink', need: 3, on: ['on-navy', 'on-ghost'], rows: [
+    ['white', 'bg', 'tp-archiver’s line'], ['mint', 'bg', 'tp-tuner’s line, and the part after a check'], ['navy-200', 'bg', 'GhostFleet’s line'], ['unlit', 'bg', 'Not reached yet'], ['navy-400', 'bg', 'The way back'], ['danger', 'bg', 'Branch of a failed check'], ['focus', 'bg'], ['focus', 'tint'], ['edge', 'bg'], ['edge', 'tint']] },
+  { title: 'Text on mint and on white surfaces', need: 4.5, on: ['on-mint', 'on-white'], rows: [['ink', 'bg'], ['link-hover', 'bg']] },
+  { title: 'Marks, focus rings and borders on mint and on white surfaces', need: 3, on: ['on-mint', 'on-white'], rows: [['danger', 'bg', 'Branch of a failed check'], ['leader', 'bg'], ['focus', 'bg'], ['edge', 'bg']] },
+  { title: 'Status messages', need: 4.5, on: ['navy-light', 'navy-dark'], rows: statuses.flatMap(s => [[s, `${s}-bg`], ['ink', `${s}-bg`], [s, 'bg'], [s, 'tint']]) },
+  { title: 'Chart colors', need: 3, on: ['navy-light', 'navy-dark', 'on-navy', 'on-ghost'], rows: charts.flatMap(c => [[c, 'bg'], [c, 'tint']]) },
+  { title: 'Not for text', need: 4.5, banned: true, on: ['navy-light'], rows: [
+    ['mint', 'bg', 'Use <code class="nowrap">--ink</code>, or <code class="nowrap">--success</code> for a status'], ['navy-200', 'bg', 'Use --soft'], ['edge', 'bg', 'Use --soft'], ['chart-1', 'bg', 'Label charts in <code class="nowrap">--ink</code>'], ['chart-3', 'bg', 'Label charts in <code class="nowrap">--ink</code>'], ['danger', 'mint', 'On mint, write a failed check in --ink'], ['neutral-600', 'mint', 'On mint, all text is --ink']] },
+  { title: 'Decoration only', need: 3, decor: true, on: white, rows: [['line', 'bg'], ['line', 'tint'], ['leader', 'bg'], ['leader', 'tint'], ['tint', 'bg']] },
 ];
-const label = { light: 'Light', dark: 'Dark', 'on-navy': 'Navy', 'on-ghost': 'GhostFleet ink', 'on-mint': 'Mint' };
+const label = { 'on-navy': 'Navy', 'on-ghost': 'GhostFleet ink', 'on-mint': 'Mint', 'on-white': 'White', 'navy-light': 'Light', 'navy-dark': 'Dark', 'ghost-light': 'GhostFleet page, light', 'ghost-dark': 'GhostFleet page, dark' };
 let total = 0, passed = 0;
-const cell = (g, fg, bg, mode) => {
-  const f = read(fg, mode), b = read(bg, mode), n = contrast(f, b), ok = n >= g.need;
+const cell = (g, fg, bg, context) => {
+  const f = read(fg, context), b = read(bg, context), n = contrast(f, b), ok = n >= g.need;
   if (!g.banned && !g.decor) { total++; passed += ok; }
   const verdict = g.decor ? '' : g.banned ? (ok ? 'Passes' : 'Not for text') : ok ? 'Pass' : 'Fail';
-  const inner = g.need === 4.5 ? 'Aa' : `<i style="background:${f}"></i>`;
-  return `<td><span class="v"><span class="sw" aria-hidden="true" style="background:${b};color:${f}">${inner}</span><span class="num"><b>${ratio(n)}</b><br><span${ok || g.decor ? '' : ' class="bad"'}>${verdict}</span></span></span></td>`;
+  return `<td><span class="v"><span class="sw" aria-hidden="true" style="background:${b};color:${f}">${g.need === 4.5 ? 'Aa' : `<i style="background:${f}"></i>`}</span><span class="num"><b>${ratio(n)}</b><span class="more${ok || g.decor ? '' : ' bad'}">${verdict}</span></span></span></td>`;
 };
-const about = g => g.decor ? 'These lines and fills carry no meaning on their own, so no threshold applies.' : g.banned ? 'Below 4.5:1, with what to use instead.' : `Needs ${g.need}:1 or more.`;
-for (const g of groups) $('#pairs').append(make(`<table class="t"><caption>${g.title}<span>${about(g)}</span></caption><thead><tr><th scope="col">Pair</th>${g.modes.map(m => `<th scope="col">${label[m]}</th>`).join('')}</tr></thead><tbody>${g.rows.map(([fg, bg, note]) => `<tr><td><code>${fg}</code> on <code>${bg}</code>${note ? `<br><span>${note}</span>` : ''}</td>${g.modes.map(m => cell(g, fg, bg, m)).join('')}</tr>`).join('')}</tbody></table>`));
+const about = g => g.decor ? 'These carry no meaning on their own, so no threshold applies.' : g.banned ? 'Each is below 4.5:1. The note says what to use.' : `Needs ${g.need}:1 or more.`;
+const pairs = make(groups.map(g => `<h3>${g.title}</h3><p>${about(g)}</p><div class="table-scroll" data-name="${g.title}"><table class="t"><thead><tr><th scope="col" style="width:${g.on.length > 2 ? 32 : 40}%">Pair</th>${g.on.map(c => `<th scope="col">${label[c]}</th>`).join('')}</tr></thead><tbody>${g.rows.map(([fg, bg, note]) => `<tr><th scope="row"><code>--${fg}</code> on <code>--${bg}</code>${note ? `<span class="more">${note}</span>` : ''}</th>${g.on.map(c => cell(g, fg, bg, c)).join('')}</tr>`).join('')}</tbody></table></div>`).join(''));
+$('#pairs').append(pairs);
 
 // Do and don't
-const icon = s => `<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-${s}"/></svg>`;
-const say = (a, b) => `<span class="num" style="margin-left:auto;font-size:15px">${ratio(contrast(read(a), read(b)))}</span>`;
+const say = (a, b) => `<span class="num">${ratio(contrast(read(a), read(b)))}</span>`;
 const rules = [
-  ['Write success text in <code>--success</code>. Mint is too light for text on white.', `<span style="color:var(--success)">Verified</span>${say('success', 'bg')}`, `<span style="color:var(--mint)">Verified</span>${say('mint', 'bg')}`],
-  ['On light pages, draw bars and marks in <code>--chart-1</code>, not mint.', `<span class="bar" style="background:var(--chart-1)"></span>${say('chart-1', 'bg')}`, `<span class="bar" style="background:var(--mint)"></span>${say('mint', 'bg')}`],
-  ['Let the surface class set the focus ring. The light-page blue is lost on navy.', `<span class="out" style="outline:3px solid var(--focus)">Link</span>${say('white', 'navy')}`, `<span class="out" style="outline:3px solid var(--blue-600)">Link</span>${say('blue-600', 'navy')}`, 'on-navy'],
-  ['Write every status in words. Color alone does not say what happened.', `<span class="badge danger">${icon('danger')}Deletes data</span>`, `<span class="dot" style="background:var(--danger)"></span><span class="dot" style="background:var(--success)"></span>`],
-  ['Mark the current step with an <code>--ink</code> ring and a word. A mint disc alone is too faint on white.', `<span class="disc" style="box-shadow:0 0 0 2px var(--ink)">1</span>Current${say('ink', 'bg')}`, `<span class="disc">1</span>${say('mint', 'bg')}`],
-  ['Keep chart labels in <code>--ink</code>, beside the mark.', `<span class="dot" style="background:var(--chart-1)"></span>tp-archiver${say('ink', 'bg')}`, `<span style="color:var(--chart-1)">tp-archiver</span>${say('chart-1', 'bg')}`],
-  ['On mint, set all text in navy. Gray text does not reach 4.5:1.', `<span class="pad" style="background:var(--mint);color:var(--navy)">Supporting text</span>${say('navy', 'mint')}`, `<span class="pad" style="background:var(--mint);color:var(--neutral-600)">Supporting text</span>${say('neutral-600', 'mint')}`],
+  ['On white, write in <code>--ink</code>. Mint is too light for text there.', `<b>Verified</b>${say('ink', 'bg')}`, `<b style="color:var(--mint)">Verified</b>${say('mint', 'bg')}`],
+  ['On white, give a mint line a navy edge of 3px, as on the home page.', `<span class="bar edge" style="background:var(--mint)"></span>${say('navy', 'bg')}`, `<span class="bar" style="background:var(--mint)"></span>${say('mint', 'bg')}`],
+  ['On mint, set all text in <code>--ink</code>. Gray does not reach 4.5:1.', `<span class="pad">Supporting text</span>${say('navy', 'mint')}`, `<span class="pad" style="color:var(--neutral-600)">Supporting text</span>${say('neutral-600', 'mint')}`],
+  ['Let the surface class set the focus ring. The blue of a white section is lost on navy.', `<span class="ring">Link</span>${say('white', 'navy')}`, `<span class="ring" style="outline-color:var(--blue-600)">Link</span>${say('blue-600', 'navy')}`, 'on-navy'],
+  ['Write the result in words. A color alone does not say what happened.', '<span class="fault">Mismatch: the run stops</span>', '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="var(--danger)"/></svg>'],
+  ['Show what is planned as a hollow mark with a word or a heading. A paler color looks like a disabled one.', '<span class="planned">PostgreSQL, planned</span>', '<span class="supported" style="opacity:.4">PostgreSQL</span>'],
+  ['Keep the labels of a chart in <code>--ink</code>, beside the mark.', `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--chart-1)"/></svg>tp-archiver${say('ink', 'bg')}`, `<b style="color:var(--chart-1)">tp-archiver</b>${say('chart-1', 'bg')}`],
 ];
-for (const [text, yes, no, cls = ''] of rules) $('#rule-list').append(make(`<li><p>${text}</p><div class="demo ${cls}"><b>Do</b><div class="shot">${yes}</div></div><div class="demo ${cls}"><b>Don’t</b><div class="shot">${no}</div></div></li>`));
+for (const [text, yes, no, ground = 'is-light'] of rules) $('#rule-list').append(make(`<li><p>${text}</p><div class="demo ${ground}"><b>Do</b><div>${yes}</div></div><div class="demo ${ground}"><b>Don’t</b><div>${no}</div></div></li>`));
 
-// colors.css and colors.json must hold the same names and values.
-const json = await (await fetch('colors.json')).json();
+for (const input of document.querySelectorAll('[name=mode]')) input.addEventListener('change', () => { document.documentElement.dataset.mode = input.value; });
+
+// colors.json holds a set for each selector of colors.css. The names and the values must be the same.
+const summary = `<b>${passed} of ${total}</b> pairs pass. The closest chart colors are <b>${closest.toFixed(1)}</b> apart.`;
+$('#summary').innerHTML = summary;
+const json = await (await fetch('colors.json?v=4')).json();
+const both = (light, dark) => set => [[set?.light, light], [set?.dark, dark]];
+const sets = {
+  palette: [steps, set => [[set, 'light']]], brand: [brand, set => [[set, 'light']]],
+  light: [roles, set => [[set, 'light']]], dark: [roles, set => [[set, 'dark']]],
+  'on-navy': [roles, set => [[set, 'on-navy']]], 'on-ghost': [roles, set => [[set, 'on-ghost']]],
+  'on-mint': [declared('.on-mint'), set => [[set, 'on-mint']]], 'on-white': [declared('.on-white'), set => [[set, 'on-white']]],
+  'on-navy .light': [declared('.on-navy .light'), both('navy-light', 'navy-dark')], 'on-ghost .light': [declared('.on-ghost .light'), both('ghost-light', 'ghost-dark')],
+};
 let same = 0, all = 0;
-for (const [set, values] of Object.entries(json)) {
-  const expected = set === 'palette' ? steps : roles;
-  for (const n of new Set([...expected, ...Object.keys(values)])) { all++; same += names.includes(n) && values[n] === read(n, set === 'palette' ? 'light' : set); }
+for (const name of new Set([...Object.keys(sets), ...Object.keys(json)])) {
+  const [expected, parts] = sets[name] ?? [[], set => [[set, 'light']]];
+  for (const [values = {}, context] of parts(json[name])) {
+    for (const n of new Set([...expected, ...Object.keys(values)])) { all++; same += expected.includes(n) && values[n] === read(n, context); }
+  }
 }
-$('#summary').innerHTML = `<b>${passed} of ${total}</b> documented pairs pass. <b>${same} of ${all}</b> values match between <code>colors.css</code> and <code>colors.json</code>. The closest chart colors are <b>${closest.toFixed(1)}</b> apart.`;
-
-for (const input of document.querySelectorAll('[name=mode]')) input.addEventListener('change', () => { document.documentElement.style.colorScheme = input.value; });
+$('#summary').innerHTML = `${summary} <b>${same} of ${all}</b> values are the same in <code>colors.css</code> and <code>colors.json</code>.`;
 </script>
+<script src="../../site.js?v=4" defer></script>
+</head>
+<body class="on-navy line-archiver">
+<a class="skip" href="#main">Skip to content</a>
+<svg class="hide" aria-hidden="true">
+  <defs>
+    <g id="i-success" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.3 2.4 2.5 4.6-5.2"/></g>
+    <g id="i-warning" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 18.5 17h-17zM10 8v4M10 14.6v.1"/></g>
+    <g id="i-danger" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="m7 7 6 6M13 7l-6 6"/></g>
+    <g id="i-info" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M10 9.5v4M10 6.4v.1"/></g>
+  </defs>
+</svg>
+
+<header class="masthead">
+  <a class="brand" href="../../"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Design system">
+    <a href="../">Overview</a>
+    <a href="./" aria-current="page">Color</a>
+    <a href="../identity/">Identity</a>
+    <a href="../motion/">Motion</a>
+    <a href="../website/">Website</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="opener cols">
+  <h1>Color</h1>
+  <div class="aside">
+    <p>Navy is the ground, white is the text, and mint marks what has been checked, what does the work, and <span class="nowrap">tp-tuner’s</span> line.</p>
+    <p>Your browser measures every ratio on this page from <a href="colors.css">colors.css</a>. The same values are in <a href="colors.json">colors.json</a>.</p>
+  </div>
+</section>
+<div class="page-tools">
+  <nav class="toc" aria-label="On this page">
+    <a href="#brand">Surfaces</a>
+    <a href="#roles">Roles</a>
+    <a href="#status">Status</a>
+    <a href="#lines">Lines</a>
+    <a href="#scales">Scales</a>
+    <a href="#charts">Charts</a>
+    <a href="#contrast">Contrast</a>
+    <a href="#rules">Do and don’t</a>
+  </nav>
+  <fieldset class="mode">
+    <legend>White sections in</legend>
+    <label><input type="radio" name="mode" value="" checked> System</label>
+    <label><input type="radio" name="mode" value="light"> Light</label>
+    <label><input type="radio" name="mode" value="dark"> Dark</label>
+  </fieldset>
+</div>
+<noscript><p style="padding:var(--space-6) var(--gutter) 0">A script reads the values and measures the contrast on this page. Turn on JavaScript to see them, or open <a href="colors.css">colors.css</a>.</p></noscript>
+
+<section class="band open joined" id="brand">
+  <div class="band-head cols inner">
+    <h2>Brand colors and surfaces</h2>
+    <p class="aside">Put one class on a surface. It sets the ground, and every role inside it takes a value that works there.</p>
+  </div>
+  <ul class="grounds" role="list" id="surfaces">
+    <li class="on-navy">
+      <h3>Navy</h3>
+      <div class="cols"><p class="setting"><code>.on-navy</code><code data-hex="navy">#0b1747</code><i class="leader" aria-hidden="true"></i></p><p class="aside">The ground of the home page, <span class="nowrap">tp-archiver</span>, <span class="nowrap">tp-tuner</span> and this guide, on their body. Also the text color on white and on mint.</p></div>
+      <p class="samples"><a href="#roles">Link</a><span style="color:var(--soft)">Soft text</span><span class="ring">Keyboard focus</span></p>
+    </li>
+    <li class="on-ghost">
+      <h3>GhostFleet ink</h3>
+      <div class="cols"><p class="setting"><code>.on-ghost</code><code data-hex="ghost">#111827</code><i class="leader" aria-hidden="true"></i></p><p class="aside">The ground of GhostFleet’s page, on its body. Soft text and lines are gray here instead of navy.</p></div>
+      <p class="samples"><a href="#roles">Link</a><span style="color:var(--soft)">Soft text</span><span class="ring">Keyboard focus</span></p>
+    </li>
+    <li class="on-mint">
+      <h3>Mint</h3>
+      <div class="cols"><p class="setting"><code>.on-mint</code><code data-hex="mint">#54e0c0</code><i class="leader" aria-hidden="true"></i></p><p class="aside">The gate of a route and the command that does the work. On the home page, <span class="nowrap">tp-tuner’s</span> name on the map and the band where it checks its work. All text on it is navy.</p></div>
+      <p class="samples"><a href="#roles">Link</a><span class="ring">Keyboard focus</span></p>
+    </li>
+    <li class="on-white">
+      <h3>White that stays white</h3>
+      <div class="cols"><p class="setting"><code>.on-white</code><code data-hex="white">#ffffff</code><i class="leader" aria-hidden="true"></i></p><p class="aside">tp-archiver’s color on the home page: its name on the map, and the band where it checks its work.</p></div>
+      <p class="samples"><a href="#roles">Link</a><span class="ring">Keyboard focus</span></p>
+    </li>
+    <li class="light">
+      <h3>White that follows the mode</h3>
+      <div class="cols"><p class="setting"><code>.light</code><i class="leader" aria-hidden="true"></i></p><p class="aside">A white section on a navy or ink page. It is dark in dark mode, like a page without a surface class.</p></div>
+      <p class="samples"><a href="#roles">Link</a><span style="color:var(--soft)">Soft text</span><span class="ring">Keyboard focus</span></p>
+    </li>
+  </ul>
+</section>
+
+<div class="band light tint sections">
+  <section>
+    <h2>Markup of a surface</h2>
+    <p>The class goes on the body, a section or a smaller part. Add <code>tint</code> to a <code>.light</code> band for the second ground. <code>.on-navy</code>, <code>.on-ghost</code>, <code>.on-mint</code> and <code>.on-white</code> look the same in light and dark mode.</p>
+    <pre style="margin-top:var(--space-4)" data-name="Markup of a surface"><code>&lt;body class="on-navy line-tuner"&gt;
+
+&lt;section class="band light"&gt;…&lt;/section&gt;
+&lt;section class="band light tint"&gt;…&lt;/section&gt;
+&lt;div class="command run cols on-mint"&gt;…&lt;/div&gt;</code></pre>
+  </section>
+  <section class="minor">
+    <h2>One navy</h2>
+    <p><code>#0b1747</code> is the only navy for brand surfaces and the logo. The “t” logo was first drawn in <code>#052050</code>, which is retired. If you find it in a file, replace it.</p>
+    <div class="navies"><div style="background:#0b1747"><b>Use</b><code>#0b1747</code></div><div style="background:#052050"><b>Retired</b><code>#052050</code></div></div>
+    <p>The two are <span class="num" id="navy-de">4</span> apart in OKLab (×100), where about 2 is just visible.</p>
+  </section>
+</div>
+
+<section class="band light" id="roles">
+  <h2>Roles</h2>
+  <p class="lead">Text, grounds and borders take a role, so they are right on every surface and in both modes. A scale step is for one part of a drawing.</p>
+
+  <h3>Roles in use</h3>
+  <div class="modes" data-both>
+    <template>
+      <h4>Compatibility</h4>
+      <p style="color:var(--soft)">What works today, and what is planned.</p>
+      <p><span class="supported">MySQL and compatible servers</span><span class="planned">PostgreSQL, SQL Server, MongoDB</span></p>
+      <p class="actions"><span class="button">Button</span> <a href="#role-table">Link to the table</a> <span class="ring">Keyboard focus</span></p>
+    </template>
+  </div>
+
+  <h3 id="role-table">Every role, in light and dark mode</h3>
+  <p>The values on the root and in a <code>.light</code> section. The last two are in <code>components.css</code>, the others in <code>colors.css</code>.</p>
+  <div class="table-scroll" data-name="Roles in light and dark mode"><table class="t">
+    <thead><tr><th scope="col" style="width:46%">Role</th><th scope="col" style="width:27%">Light</th><th scope="col" style="width:27%">Dark</th></tr></thead>
+    <tbody id="role-rows"></tbody>
+  </table></div>
+
+  <h3>What a surface changes</h3>
+  <p>A dash means that the class does not set the role, and the value comes from the surface around it. On <code>.on-mint</code> and <code>.on-white</code>, use only the roles that have a value. Status and chart colors have their light value there, and their dark value on navy and on ink.</p>
+  <p>In dark mode, a tinted <code>.light</code> band on a navy page takes navy 800, one step lighter than the page.</p>
+  <div class="table-scroll" data-name="Roles on each surface"><table class="t wide-table">
+    <thead><tr><th scope="col" style="width:13%">Role</th><th scope="col"><code>.on-navy</code></th><th scope="col"><code>.on-ghost</code></th><th scope="col"><code>.on-mint</code></th><th scope="col"><code>.on-white</code></th><th scope="col"><code>.on-ghost .light</code><br>light</th><th scope="col"><code>.on-ghost .light</code><br>dark</th></tr></thead>
+    <tbody id="surface-rows"></tbody>
+  </table></div>
+  <p class="note">The home page, the 404 page and <span class="nowrap">tp-tuner’s</span> page also set <code>--focus</code> and <code>--link-hover</code> to mint on their navy ground.</p>
+</section>
+
+<section class="band light tint" id="status">
+  <h2>Status colors</h2>
+  <p class="lead">Four meanings: success, warning, danger and information. The words carry the meaning, and the color supports them.</p>
+  <div class="modes" data-both>
+    <template>
+      <p class="message" style="background:var(--success-bg)"><svg aria-hidden="true" style="color:var(--success)"><use href="#i-success"/></svg><span><b style="color:var(--success)">Verified.</b> The checksums match.</span></p>
+      <p class="message" style="background:var(--warning-bg)"><svg aria-hidden="true" style="color:var(--warning)"><use href="#i-warning"/></svg><span><b style="color:var(--warning)">Needs care.</b> Evaluate it on a copy of your data first.</span></p>
+      <p class="message" style="background:var(--danger-bg)"><svg aria-hidden="true" style="color:var(--danger)"><use href="#i-danger"/></svg><span><b style="color:var(--danger)">Mismatch.</b> The run stops.</span></p>
+      <p class="message" style="background:var(--info-bg)"><svg aria-hidden="true" style="color:var(--info)"><use href="#i-info"/></svg><span><b style="color:var(--info)">Read-only.</b> You apply the recommendations yourself.</span></p>
+    </template>
+  </div>
+  <p>The product pages use only <code>--danger</code> so far, for a failed check. The messages above show the other values together, and there is no shared component for them yet. The stage of a project, such as Early stage, is plain text in <code>.status</code>.</p>
+</section>
+
+<section class="band" id="lines">
+  <h2>Lines and states</h2>
+  <p class="lead">Each tool has a line, and a class that sets it. The class goes on the body, on a link in the header, or on any part that shows that line.</p>
+  <h3>The three lines</h3>
+  <ul class="line-colors" role="list" style="margin-top:var(--space-4)">
+    <li class="line-archiver">
+      <h4>tp-archiver<br><code>.line-archiver</code></h4>
+      <div class="sample" aria-hidden="true"><span></span><i class="dot" style="left:22%"></i><i class="dot" style="left:70%"></i></div>
+      <div><p>White. Pages that belong to no tool, such as this one, use it too.</p><p class="num" data-mark="white"></p></div>
+    </li>
+    <li class="line-tuner">
+      <h4>tp-tuner<br><code>.line-tuner</code></h4>
+      <div class="sample" aria-hidden="true"><span></span><i class="dot" style="left:22%"></i><i class="dot" style="left:70%"></i></div>
+      <div><p>Mint. On the body it also turns buttons, links under the pointer and the focus ring mint.</p><p class="num" data-mark="mint"></p></div>
+    </li>
+    <li class="line-ghostfleet">
+      <h4>GhostFleet<br><code>.line-ghostfleet</code></h4>
+      <div class="sample" aria-hidden="true"><span></span><i class="dot hollow" style="left:22%"></i><i class="dot hollow" style="left:70%"></i></div>
+      <div><p>Navy 200, dashed. Its stops are hollow where they are planned.</p><p class="num" data-mark="navy-200"></p></div>
+    </li>
+  </ul>
+
+  <h3>The states of a part</h3>
+  <p>Add one of these to a track, a stop or a rail. It replaces the color of the line.</p>
+  <ul class="line-colors" role="list" style="margin-top:var(--space-4)">
+    <li>
+      <h4>Checked<br><code>.done</code></h4>
+      <div class="sample" aria-hidden="true"><svg viewBox="0 0 220 26"><path class="track done" d="M0 13H220"/><circle class="halo" cx="110" cy="13" r="19"/><circle class="stop done" cx="110" cy="13" r="13"/></svg></div>
+      <div><p><code>--mint</code>. The route after the check has passed.</p><p class="num" data-mark="mint"></p></div>
+    </li>
+    <li>
+      <h4>Not reached yet<br><code>.unlit</code></h4>
+      <div class="sample" aria-hidden="true"><svg viewBox="0 0 220 26"><path class="track unlit" d="M0 13H220"/><circle class="halo" cx="110" cy="13" r="19"/><circle class="stop unlit" cx="110" cy="13" r="13"/></svg></div>
+      <div><p><code>--unlit</code>. Shows only while an animation runs. The finished drawing has none.</p><p class="num" data-mark="unlit"></p></div>
+    </li>
+    <li>
+      <h4>Failed check<br><code>.fault</code></h4>
+      <div class="sample" aria-hidden="true"><svg viewBox="0 0 220 26"><path class="bar fault" d="M0 13H216M216 0V26"/></svg></div>
+      <div><p><code>--danger</code>. The branch where a run stops. On text it sets the color and bold type.</p><p class="num" data-mark="danger"></p></div>
+    </li>
+    <li>
+      <h4>The way back<br><code>.return</code></h4>
+      <div class="sample" aria-hidden="true"><svg viewBox="0 0 220 26"><path class="return" d="M0 13H220"/></svg></div>
+      <div><p>Navy 400, on both grounds. The line that leads back for the next chunk.</p><p class="num" data-mark="navy-400"></p></div>
+    </li>
+    <li>
+      <h4>Planned<br><code>.hollow</code></h4>
+      <div class="sample" aria-hidden="true"><svg viewBox="0 0 220 26"><path class="track" stroke-dasharray="11 7" d="M0 13H83M137 13H220"/><circle class="stop hollow" cx="110" cy="13" r="10.5"/></svg></div>
+      <div><p>Keeps the color of its line. The ring says that it does not work yet, and a heading or a word beside it says so too.</p></div>
+    </li>
+  </ul>
+
+  <h3>Together in a drawing</h3>
+  <div class="two-up drawings" id="diagrams" style="margin-top:var(--space-4)">
+    <div class="on-navy">
+      <p>Works today, on navy</p>
+      <svg class="drawing" viewBox="0 0 520 170" role="img" aria-label="A white line runs through two stops to a check. After it the line is mint. A failed check ends on a short coral branch, and a blue line leads back to the first stop.">
+        <path class="return" d="M480 70V132L462 150H128L110 132V70"/>
+        <path class="track" d="M30 70H270"/><path class="track done" d="M270 70H480"/>
+        <path class="bar fault" d="M297 86V114M286 117H308"/>
+        <g class="halo"><circle cx="30" cy="70" r="19"/><circle cx="110" cy="70" r="19"/><circle cx="190" cy="70" r="19"/><circle cx="390" cy="70" r="19"/><circle cx="480" cy="70" r="19"/></g>
+        <g class="stop"><circle cx="30" cy="70" r="13"/><circle cx="110" cy="70" r="13"/><circle cx="190" cy="70" r="13"/></g>
+        <g class="stop done"><circle cx="390" cy="70" r="13"/><circle cx="480" cy="70" r="13"/></g>
+        <rect class="signal" x="251" y="51" width="65" height="38" rx="5"/><circle class="stop done" cx="270" cy="70" r="10"/><circle class="stop fault" cx="297" cy="70" r="10"/>
+      </svg>
+    </div>
+    <div class="on-ghost line-ghostfleet">
+      <p>Planned, on GhostFleet ink</p>
+      <svg class="drawing" viewBox="0 0 520 170" role="img" aria-label="The same route, planned: the line is dashed and every stop is hollow.">
+        <path class="track" stroke-dasharray="11 7" d="M55.5 70H84.5M135.5 70H164.5M214.5 70H243.5M321 70H368M411.5 70H458.5"/>
+        <path class="bar fault" stroke-dasharray="7 4" d="M297 86V114"/><path class="bar fault" d="M286 117H308"/>
+        <g class="halo"><circle cx="30" cy="70" r="19"/><circle cx="110" cy="70" r="19"/><circle cx="190" cy="70" r="19"/><circle cx="390" cy="70" r="19"/><circle cx="480" cy="70" r="19"/></g>
+        <g class="stop hollow"><circle cx="30" cy="70" r="10.5"/><circle cx="110" cy="70" r="10.5"/><circle cx="190" cy="70" r="10.5"/><circle cx="390" cy="70" r="10.5"/><circle cx="480" cy="70" r="10.5"/></g>
+        <rect class="signal" x="251" y="51" width="65" height="38" rx="5" stroke-dasharray="6 4"/><circle class="stop hollow" cx="270" cy="70" r="8"/><circle class="stop hollow fault" cx="297" cy="70" r="8"/>
+      </svg>
+    </div>
+  </div>
+  <p>Set the state in a class and leave the color out of the svg. The shapes then follow the line and the ground.</p>
+  <pre style="margin-top:var(--space-4)" data-name="Markup of a drawing"><code>&lt;path class="track" d="M30 70H270"/&gt;
+&lt;path class="track done" d="M270 70H480"/&gt;
+&lt;circle class="halo" cx="390" cy="70" r="19"/&gt;
+&lt;circle class="stop done" cx="390" cy="70" r="13"/&gt;
+&lt;path class="bar fault" d="M297 86V114M286 117H308"/&gt;</code></pre>
+
+  <h3>On white and on mint</h3>
+  <p>White and mint do not show on white, so there the home page gives both lines a navy edge of 3px and draws GhostFleet’s line in navy. In dark mode they look as they do on navy. On mint, a line keeps the navy edge in both modes.</p>
+  <div class="two-up drawings" style="margin-top:var(--space-4)">
+    <div class="light">
+      <p>In a <code>.light</code> section</p>
+      <div class="edged" aria-hidden="true"><span class="line-archiver"></span><span class="line-tuner"></span><span class="line-ghostfleet"></span></div>
+    </div>
+    <div class="on-mint">
+      <p>In a gate, on mint</p>
+      <div class="edged" aria-hidden="true"><span class="line-archiver"></span><span class="line-tuner"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="scales">
+  <h2>Scales</h2>
+  <p class="lead">In navy, neutral and mint, steps 50 to 900 are evenly spaced in OKLCH lightness (L), and step 950 is a shorter extra step for dark pages. A step is a token too: <code>--navy-200</code>.</p>
+  <div id="scale-list"></div>
+</section>
+
+<section class="band light tint" id="charts">
+  <h2>Charts</h2>
+  <p class="lead">Assign colors in this order and keep each one with its series. Add a label or a shape every time. For amounts, use steps of the navy scale.</p>
+
+  <h3>Five series, by type of color vision</h3>
+  <div class="modes" data-both>
+    <template><ul class="vision" role="list"></ul></template>
+  </div>
+  <p class="note">“Closest pair” is the smallest OKLab distance (×100) between any two of the five colors. This system requires 8 or more. Simulations use the Machado, Oliveira and Fernandes (2009) model at full severity.</p>
+
+  <h3>Two series in a benchmark</h3>
+  <p>The benchmark table needs no chart color. Both bars are <code>--ink</code>: solid for the Tupora tool, outlined for the comparison. The headings and the printed values say the same.</p>
+  <div class="modes" data-both>
+    <template>
+      <div class="table-scroll" data-name="Benchmark sample"><table class="bench">
+        <thead><tr><th scope="col">Job</th><th scope="col">tp-archiver</th><th scope="col">pt-archiver</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Purge the oldest 10%</th><td><b>12.4 s</b><i style="--w:47.7%"></i></td><td><b>15.1 s</b><i style="--w:58.1%"></i></td></tr>
+          <tr><th scope="row">Archive the oldest 10%</th><td><b>14.6 s</b><i style="--w:56.2%"></i></td><td><b>17.1 s</b><i style="--w:65.8%"></i></td></tr>
+        </tbody>
+      </table></div>
+    </template>
+  </div>
+  <p class="note">Two of the results published on the <a class="nowrap" href="../../tp-archiver/#benchmark">tp-archiver page</a>, where the method and limits are described. pt-archiver was faster in some tests.</p>
+</section>
+
+<section class="band light" id="contrast">
+  <h2>Measured contrast</h2>
+  <p class="lead">Thresholds are WCAG 2.2 AA: 4.5:1 for text, and 3:1 for large text and for borders, focus rings and marks that carry meaning. Ratios are rounded down.</p>
+  <p id="summary" role="status"></p>
+  <div id="pairs"></div>
+</section>
+
+<section class="band light tint" id="rules">
+  <h2>Do and don’t</h2>
+  <ul class="rules" role="list" id="rule-list"></ul>
+</section>
+</main>
+
+<footer class="footer">
+  <a class="brand" href="../../"><svg viewBox="126 99 208 262" width="27" height="34" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Footer">
+    <a href="../../tp-archiver/">tp-archiver</a>
+    <a href="../../tp-tuner/">tp-tuner</a>
+    <a href="../../ghostfleet/">GhostFleet</a>
+    <a href="../">Design system</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</footer>
 </body>
 </html>

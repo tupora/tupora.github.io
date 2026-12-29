@@ -4,407 +4,544 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website layout and components | Tupora design system</title>
-<meta name="description" content="Layout, spacing and components for the Tupora website, with live examples and copyable HTML.">
+<meta name="description" content="Layout, spacing and components of the Tupora website, with live examples, HTML to copy and a template for a new tool page.">
+<link rel="canonical" href="https://tupora.github.io/design-system/website/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tupora.github.io/design-system/website/">
+<meta property="og:title" content="Tupora website layout and components">
+<meta property="og:description" content="Layout, spacing and components of the Tupora website, with live examples, HTML to copy and a template for a new tool page.">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../color/colors.css">
-<link rel="stylesheet" href="../identity/typography.css">
-<link rel="stylesheet" href="../motion/motion.css">
-<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../color/colors.css?v=4">
+<link rel="stylesheet" href="../identity/typography.css?v=4">
+<link rel="stylesheet" href="../motion/motion.css?v=4">
+<link rel="stylesheet" href="components.css?v=4">
 <style>
-/* Only for this reference page. Nothing here belongs on the live site. */
-.ds-toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-8); margin-top: var(--space-8); }
-.ds-toc ul { margin: 0; padding: 0; list-style: none; }
-.ds-toc h3 { margin-bottom: var(--space-2); }
-.ds-toc a { display: inline-block; padding: var(--space-1) 0; }
-.ds-item { margin-top: var(--space-12); padding-top: var(--space-12); border-top: var(--line-thin) solid var(--line); }
-.ds-item > h3 { margin: 0; font-size: var(--text-title); }
-.ds-item > h4 { margin: var(--space-8) 0 0; font-size: var(--text-body); }
-.ds-item :is(p, li, dd, th) code { white-space: nowrap; }
-.ds-demo { margin-top: var(--space-6); }
-.ds-size { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
-.ds-size button { min-height: var(--control); padding: 0; border: 0; background: none; color: inherit; font: var(--weight-medium) var(--text-small) var(--font-sans); cursor: pointer; }
-.ds-size button:is(:hover, [aria-pressed="true"]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
-.ds-frame { max-width: 100%; overflow: hidden; border: var(--line-thin) solid var(--line); border-radius: var(--radius-m); background: var(--bg); }
-.ds-frame iframe { display: block; width: 100%; height: 160px; border: 0; }
-.ds-demo summary, .ds-head summary { width: fit-content; padding: var(--space-3) 0; font-weight: 600; line-height: 1.3; cursor: pointer; }
-.ds-demo pre { max-height: 520px; overflow-y: auto; }
-.ds-spec { margin: var(--space-4) 0 0; }
-.ds-spec div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-1) var(--space-6); padding: var(--space-3) 0; border-top: var(--line-thin) solid var(--line); }
-.ds-spec div:first-child { border-top: 0; }
-.ds-spec dt { font-weight: 600; }
-.ds-spec dd { max-width: var(--measure); margin: 0; }
-.ds-bar { display: block; height: 12px; margin-top: var(--space-2); background: var(--ink); }
-.ds-radius { display: block; width: 96px; height: 56px; margin-top: var(--space-2); border: var(--line-strong) solid var(--ink); }
-@media (max-width: 860px) { .ds-spec div { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 480px) { .ds-size { display: none; } }
+  /* Only this page. A new page of the site needs none of it. */
+
+  /* The list of contents: five stops on a line, across from 960px and downward below that */
+  .ds-parts { margin-top: var(--space-6); }
+  .ds-parts > li { position: relative; padding: 0 0 var(--space-5) var(--space-12); }
+  .ds-parts > li:last-child { padding-bottom: 0; }
+  .ds-parts > li:not(:last-child)::before { content: ""; position: absolute; left: 8px; top: .9375rem; bottom: -.9375rem; width: 10px; background: var(--track-y); print-color-adjust: exact; }
+  .ds-parts .dot { left: 0; top: calc(.9375rem - 13px); }
+  .ds-parts ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  .ds-parts a { display: inline-flex; align-items: center; min-height: var(--control); }
+  @media (width >= 60em) {
+    .ds-parts { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .ds-parts > li { padding: var(--space-12) var(--space-4) 0 0; }
+    .ds-parts > li:not(:last-child)::before { left: 13px; right: -13px; top: 8px; bottom: auto; width: auto; height: 10px; background: var(--track-x); }
+    .ds-parts .dot { top: 0; }
+    .ds-parts ul { display: block; }
+  }
+
+  /* One rule or component */
+  .ds-item.ruled { margin-top: var(--space-12); padding-top: var(--space-8); }
+  .ds-item h3 { font-size: var(--text-title); }
+  .ds-item h4 { margin-top: var(--space-8); }
+  .band :is(p:not(.ds-place), li, th, td) code:not(.long) { white-space: nowrap; }
+  .ds-bar { display: block; height: 12px; margin-top: var(--space-2); background: var(--ink); print-color-adjust: exact; }
+  .ds-radius { display: block; width: 72px; height: 44px; margin-top: var(--space-2); border: var(--line-strong) solid var(--ink); }
+
+  /* A live example: the choice of width, the frame and the HTML. The frame of a .ds-wide is as wide as the window. */
+  .ds-demo { margin-top: var(--space-6); }
+  .ds-frame { max-width: 100%; overflow: hidden; border: var(--line-thin) solid var(--edge); border-radius: var(--radius-m); }
+  .ds-wide > .ds-frame:not(.sized) { max-width: none; margin-inline: min(0px, calc((100% - 100vw) / 2 + var(--space-8))); }
+  .ds-frame iframe { display: block; width: 100%; height: 160px; border: 0; }
+  .ds-sizes { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  .ds-sizes button { min-height: var(--control); padding: 0; border: 0; background: none; color: var(--soft); font: var(--weight-semibold) var(--text-small)/1.3 var(--font-sans); cursor: pointer; }
+  .ds-sizes button:is(:hover, [aria-pressed="true"]) { color: var(--ink); text-decoration: underline 3px; text-underline-offset: 5px; }
+  .ds-demo summary { width: fit-content; padding: 11px 0; font-weight: var(--weight-bold); line-height: 1.375rem; cursor: pointer; }
+  .ds-demo pre { max-height: 32.5rem; padding-top: var(--space-12); overflow-y: auto; } /* below the Copy button */
+  .ds-place { margin-block: var(--space-2) var(--space-3); color: var(--soft); font-size: var(--text-ui); }
+  @media (width <= 43.75em) {
+    .ds-sizes { display: none; }
+    .ds-wide > .ds-frame, .ds-wide > .ds-frame:not(.sized) { max-width: none; margin-inline: calc(-1 * var(--gutter)); border-inline: 0; border-radius: 0; }
+  }
 </style>
-<script src="../../site.js" defer></script>
+<script src="../../site.js?v=4" defer></script>
 </head>
-<body>
+<body class="on-navy line-archiver">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero product band">
-  <header>
-    <a class="brand" href="../../"><img src="../../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Design system">
-      <a href="../">Overview</a>
-      <a href="../color/">Color</a>
-      <a href="../identity/">Identity</a>
-      <a href="../motion/">Motion</a>
-      <a href="./" aria-current="page">Website</a>
-    </nav>
-  </header>
-  <div class="intro">
-    <h1>Website layout and components</h1>
-    <p>The parts the Tupora website is built from, with rules for using them, live examples and HTML to copy.</p>
-  </div>
-</div>
+<header class="masthead">
+  <a class="brand" href="../../"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Design system">
+    <a href="../">Overview</a>
+    <a href="../color/">Color</a>
+    <a href="../identity/">Identity</a>
+    <a href="../motion/">Motion</a>
+    <a href="./" aria-current="page">Website</a>
+  </nav>
+</header>
 
 <main id="main">
+<section class="opener cols">
+  <h1>Website layout and components</h1>
+  <div class="aside">
+    <p>The parts the Tupora website is built from. Each has its rules, a live example and the HTML to copy.</p>
+    <p class="actions"><a class="button" href="#template">See the template</a> <a href="components.css?v=4">View components.css</a></p>
+  </div>
+</section>
+
 <section class="band" id="contents">
   <h2>On this page</h2>
-  <p class="lead">Each example runs in its own frame, so it responds to the width of that frame. Links inside an example open the real page.</p>
+  <p>Each example runs in its own frame, so it responds to the width of that frame. Links inside an example open the real page.</p>
   <noscript><p>The live examples and their HTML need JavaScript.</p></noscript>
-  <nav class="ds-toc" aria-label="On this page">
-    <div>
-      <h3>Foundations</h3>
-      <ul>
-        <li><a href="#width">Page width and gutters</a></li>
-        <li><a href="#breakpoints">Breakpoints</a></li>
-        <li><a href="#spacing">Spacing</a></li>
-        <li><a href="#radius">Radius and lines</a></li>
-        <li><a href="#focus">Focus</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Page frame</h3>
-      <ul>
-        <li><a href="#skip-link">Skip link</a></li>
-        <li><a href="#header">Header and navigation</a></li>
-        <li><a href="#brand">Brand link</a></li>
-        <li><a href="#hero-home">Home hero</a></li>
-        <li><a href="#hero-product">Product hero</a></li>
-        <li><a href="#bands">Bands</a></li>
-        <li><a href="#columns">Two columns</a></li>
-        <li><a href="#footer">Footer</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Content</h3>
-      <ul>
-        <li><a href="#buttons">Buttons and links</a></li>
-        <li><a href="#status">Status label</a></li>
-        <li><a href="#cards">Product cards</a></li>
-        <li><a href="#facts">Fact list</a></li>
-        <li><a href="#notes">Note</a></li>
-        <li><a href="#phases">Phase list</a></li>
-        <li><a href="#tables">Tables</a></li>
-        <li><a href="#benchmark">Benchmark table</a></li>
-        <li><a href="#code">Code and output</a></li>
-        <li><a href="#architecture">Architecture diagram</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Using the system</h3>
-      <ul>
-        <li><a href="#template">New product page</a></li>
-        <li><a href="#writing">Writing</a></li>
-        <li><a href="#motion">Motion</a></li>
-      </ul>
-    </div>
+  <nav aria-label="On this page">
+    <ol role="list" class="ds-parts">
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Foundations</h3>
+        <ul role="list">
+          <li><a href="#width">Page width and gutters</a></li>
+          <li><a href="#breakpoints">Breakpoints</a></li>
+          <li><a href="#spacing">Spacing</a></li>
+          <li><a href="#radius">Radius and lines</a></li>
+          <li><a href="#surfaces">Surfaces</a></li>
+          <li><a href="#lines">Lines of the tools</a></li>
+          <li><a href="#focus">Focus</a></li>
+        </ul>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Page frame</h3>
+        <ul role="list">
+          <li><a href="#skip-link">Skip link</a></li>
+          <li><a href="#header">Header and navigation</a></li>
+          <li><a href="#brand">Brand link</a></li>
+          <li><a href="#hero-home">Home opener</a></li>
+          <li><a href="#hero-product">Tool page opener</a></li>
+          <li><a href="#bands">Bands</a></li>
+          <li><a href="#columns">Columns</a></li>
+          <li><a href="#footer">Footer</a></li>
+        </ul>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <h3>The route</h3>
+        <ul role="list">
+          <li><a href="#architecture">Wired drawing</a></li>
+          <li><a href="#route">Route and stops</a></li>
+          <li><a href="#gate">Gate</a></li>
+          <li><a href="#phases">Planned parts</a></li>
+        </ul>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Content</h3>
+        <ul role="list">
+          <li><a href="#buttons">Buttons and links</a></li>
+          <li><a href="#status">Status</a></li>
+          <li><a href="#facts">Facts</a></li>
+          <li><a href="#terms">Terms</a></li>
+          <li><a href="#ruled">Ruled parts</a></li>
+          <li><a href="#notes">Note</a></li>
+          <li><a href="#tables">Tables</a></li>
+          <li><a href="#cards">Table cards</a></li>
+          <li><a href="#benchmark">Benchmark table</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#code">Files and output</a></li>
+        </ul>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Using the system</h3>
+        <ul role="list">
+          <li><a href="#template">New tool page</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#motion">Motion</a></li>
+        </ul>
+      </li>
+    </ol>
   </nav>
 </section>
 
-<section class="band tint" id="foundations">
+<section class="band light" id="foundations">
   <h2>Foundations</h2>
-  <p class="lead">Layout tokens are defined at the top of <code>components.css</code>. Colors, typefaces and motion are documented in their own parts of the design system.</p>
+  <p class="lead">Layout tokens are at the top of <code>components.css</code>. Colors, type and motion have their own parts of the design system.</p>
 
-  <div class="ds-item" id="width">
+  <div class="ds-item ruled" id="width">
     <h3>Page width and gutters</h3>
-    <p>Bands run the full width of the window. Their content stops at 1240 px and stays centered. Paragraphs stop at <code>--measure</code>, a typography token. It is <code>54ch</code>, which is about 70 characters of Inter.</p>
-    <table class="stack">
-      <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
+    <p>A section runs the full width of the window. Its content stops at 1200px and stays centered. Text fills its column, except a <code>.lead</code>, which stops at <code>--measure</code>, about 95 characters of Overpass.</p>
+    <div class="table-scroll" data-name="Page width tokens"><table class="stack">
+      <thead><tr><th scope="col" style="width:20%">Token</th><th scope="col" style="width:30%">Value</th><th scope="col">Use</th></tr></thead>
       <tbody>
-        <tr><th scope="row" data-l="Token"><code>--page</code></th><td data-l="Value">1240 px</td><td data-l="Use">Widest the content of a band can be.</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--gutter</code></th><td data-l="Value">5% of the width, at least 16 px</td><td data-l="Use">Side padding of a band. It grows on wide windows to center the content.</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--band-y</code></th><td data-l="Value">48 to 96 px</td><td data-l="Use">Space above and below the content of a band.</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--hero-y</code></th><td data-l="Value">40 to 80 px</td><td data-l="Use">Space between the header and the content of a product hero.</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--column-gap</code></th><td data-l="Value">32 to 80 px</td><td data-l="Use">Space between two columns, in every two-column layout.</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--page</code></th><td data-l="Value">1200px</td><td data-l="Use">The widest the content of a section can be.</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--gutter</code></th><td data-l="Value">20 to 32px, more on a wide window</td><td data-l="Use">Side padding of a section. It grows to center the content, so use it only as inline padding on a full-width element.</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--band-y</code></th><td data-l="Value">46 to 64px, on the home page 52 to 80px</td><td data-l="Use">Space above and below the content of a band.</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--column-gap</code></th><td data-l="Value">32 to 56px</td><td data-l="Use">Between equal columns, and between sections that share a band.</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--unit</code></th><td data-l="Value">28 to 54px, more with larger text</td><td data-l="Use">The measure of a <a href="#route">route</a>. A track is .34 of it wide, and a stop .58.</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--measure</code></th><td data-l="Value">68ch</td><td data-l="Use">The widest a <code>.lead</code> can be. It is in <code>typography.css</code>.</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
-  <div class="ds-item" id="breakpoints">
+  <div class="ds-item ruled" id="breakpoints">
     <h3>Breakpoints</h3>
-    <p>There are three. Write them as <code>max-width</code> queries, because CSS variables do not work in media queries. Do not add a fourth for one component: use the nearest of these.</p>
-    <table class="stack">
-      <thead><tr><th scope="col">Width</th><th scope="col">What changes</th></tr></thead>
+    <p>Breakpoints are in em, so a larger browser text size also moves a page to its narrower arrangement. Write them as ranges, such as <code>@media (width &lt; 60em)</code>. CSS variables do not work in media queries.</p>
+    <div class="table-scroll" data-name="Breakpoints"><table class="stack">
+      <thead><tr><th scope="col" style="width:30%">Query</th><th scope="col" style="width:14%">At 16px text</th><th scope="col">What changes</th></tr></thead>
       <tbody>
-        <tr><th scope="row" data-l="Width">1000 px and below</th><td data-l="Change">Product cards go from three columns to one. Three cards narrower than this wrap badly.</td></tr>
-        <tr><th scope="row" data-l="Width">860 px and below</th><td data-l="Change">Every two-column layout becomes one column. Comparison tables and phase lists stack.</td></tr>
-        <tr><th scope="row" data-l="Width">480 px and below</th><td data-l="Change">Navigation gaps and table cells tighten. On screens at least 700 px tall, the architecture diagram stays in view while its steps scroll.</td></tr>
+        <tr><th scope="row" data-l="Query"><code>width &lt; 79em</code></th><td data-l="Width">1264px</td><td data-l="Change">A wired drawing goes from 1200 to 932px. An aside goes from 432 to 350px.</td></tr>
+        <tr><th scope="row" data-l="Query"><code>width &lt; 62.5em</code></th><td data-l="Width">1000px</td><td data-l="Change">A wired drawing becomes a list of stops. Its Copy button goes, because the list has only parts of the file.</td></tr>
+        <tr><th scope="row" data-l="Query"><code>width &lt; 60em</code></th><td data-l="Width">960px</td><td data-l="Change">Leaders go. An aside can be up to 620px wide, because most asides are now below their main column.</td></tr>
+        <tr><th scope="row" data-l="Query"><code>width &lt;= 43.75em</code></th><td data-l="Width">700px</td><td data-l="Change">A table that has cards is replaced by them.</td></tr>
+        <tr><th scope="row" data-l="Query"><code>width &lt;= 23em</code></th><td data-l="Width">368px</td><td data-l="Change">Table cells and the captions of stops get smaller text.</td></tr>
+        <tr><th scope="row" data-l="Query"><code>width &lt; 22em</code></th><td data-l="Width">352px</td><td data-l="Change">Names wrap, so wires are not drawn. <code>.nowrap</code> lets its text wrap.</td></tr>
       </tbody>
-    </table>
+    </table></div>
+    <p>Many layouts need no breakpoint. <code>.cols</code>, <code>.two-up</code> and <code>.sections</code> stack when their parts no longer fit. Use <code>.wide</code>, <code>.medium</code> and <code>.narrow</code> to show content from 1264px, from 1000 to 1263px, and below 1000px.</p>
   </div>
 
-  <div class="ds-item" id="spacing">
+  <div class="ds-item ruled" id="spacing">
     <h3>Spacing</h3>
-    <p>Spacing uses multiples of 4 px. The token number is the value divided by four, so <code>--space-6</code> is 24 px.</p>
-    <table class="stack">
-      <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Main uses</th></tr></thead>
+    <p>Spacing uses multiples of 4px. The number in the name is the value divided by four, so <code>--space-6</code> is 24px.</p>
+    <div class="table-scroll" data-name="Spacing tokens"><table class="stack">
+      <thead><tr><th scope="col" style="width:20%">Token</th><th scope="col" style="width:20%">Value</th><th scope="col">Main uses</th></tr></thead>
       <tbody>
-        <tr><th scope="row" data-l="Token"><code>--space-1</code></th><td data-l="Value">4 px<i class="ds-bar" style="width:4px"></i></td><td data-l="Main uses">Lines that belong together, such as stacked table cells</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--space-2</code></th><td data-l="Value">8 px<i class="ds-bar" style="width:8px"></i></td><td data-l="Main uses">Logo to name, benchmark value to bar</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--space-3</code></th><td data-l="Value">12 px<i class="ds-bar" style="width:12px"></i></td><td data-l="Main uses">Button height, navigation links, phase rows</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--space-4</code></th><td data-l="Value">16 px<i class="ds-bar" style="width:16px"></i></td><td data-l="Main uses">Between paragraphs, below a third-level heading, table and list rows</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--space-5</code></th><td data-l="Value">20 px<i class="ds-bar" style="width:20px"></i></td><td data-l="Main uses">Between cards, between table columns</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--space-6</code></th><td data-l="Value">24 px<i class="ds-bar" style="width:24px"></i></td><td data-l="Main uses">Inside code blocks, button sides, between navigation links</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--space-8</code></th><td data-l="Value">32 px<i class="ds-bar" style="width:32px"></i></td><td data-l="Main uses">Inside cards; from a section’s introduction to a table or list</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--space-10</code></th><td data-l="Value">40 px<i class="ds-bar" style="width:40px"></i></td><td data-l="Main uses">Between hero text and its figure when stacked</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--space-12</code></th><td data-l="Value">48 px<i class="ds-bar" style="width:48px"></i></td><td data-l="Main uses">From a section’s introduction to columns, cards or a diagram</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--space-14</code></th><td data-l="Value">56 px<i class="ds-bar" style="width:56px"></i></td><td data-l="Main uses">Room for the Copy button above a code block</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-1</code></th><td data-l="Value">4px<i class="ds-bar" style="width:4px"></i></td><td data-l="Main uses">A benchmark value to its bar; a setting to the aside stacked below it</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-2</code></th><td data-l="Value">8px<i class="ds-bar" style="width:8px"></i></td><td data-l="Main uses">Above and below a command</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-3</code></th><td data-l="Value">12px<i class="ds-bar" style="width:12px"></i></td><td data-l="Main uses">Between paragraphs; the brand mark to its name</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-4</code></th><td data-l="Value">16px<i class="ds-bar" style="width:16px"></i></td><td data-l="Main uses">A section heading to its text; a setting to its panel; between stacked columns; inside a panel</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-5</code></th><td data-l="Value">20px<i class="ds-bar" style="width:20px"></i></td><td data-l="Main uses">Inside a code block; below a heading that has an introduction beside it</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-6</code></th><td data-l="Value">24px<i class="ds-bar" style="width:24px"></i></td><td data-l="Main uses">Above a table; between a main column and its aside; below a divider</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-7</code></th><td data-l="Value">28px<i class="ds-bar" style="width:28px"></i></td><td data-l="Main uses">Above a divider</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-8</code></th><td data-l="Value">32px<i class="ds-bar" style="width:32px"></i></td><td data-l="Main uses">Between the brand and the navigation; at the end of a gate</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-10</code></th><td data-l="Value">40px<i class="ds-bar" style="width:40px"></i></td><td data-l="Main uses">Between the two parts of the footer</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--space-12</code></th><td data-l="Value">48px<i class="ds-bar" style="width:48px"></i></td><td data-l="Main uses">Between stacked sections that share a band; the height of a link in the header</td></tr>
       </tbody>
-    </table>
-    <p>Sizes that belong to a drawing, such as a 36 px phase marker or a 10 px bar, are not spacing. They stay as plain values in the component.</p>
+    </table></div>
+    <p>Base styles already set the space between headings, paragraphs and tables. In <code>.cols</code> it comes from the gap, and the children have no top margin. Sizes that belong to a drawing are plain px values in that drawing.</p>
   </div>
 
-  <div class="ds-item" id="radius">
+  <div class="ds-item ruled" id="radius">
     <h3>Radius and lines</h3>
-    <p>Larger surfaces have larger corners. Anything pill-shaped or round uses the full radius.</p>
-    <table class="stack">
-      <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
+    <p>Corners are nearly square. Round shapes are kept for the stops.</p>
+    <div class="table-scroll" data-name="Radius and line tokens"><table class="stack">
+      <thead><tr><th scope="col" style="width:20%">Token</th><th scope="col" style="width:20%">Value</th><th scope="col">Use</th></tr></thead>
       <tbody>
-        <tr><th scope="row" data-l="Token"><code>--radius-s</code></th><td data-l="Value">4 px<i class="ds-radius" style="border-radius:var(--radius-s)"></i></td><td data-l="Use">Focus outline of a text link</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--radius-m</code></th><td data-l="Value">16 px<i class="ds-radius" style="border-radius:var(--radius-m)"></i></td><td data-l="Use">Code blocks and diagram boxes</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--radius-l</code></th><td data-l="Value">24 px<i class="ds-radius" style="border-radius:var(--radius-l)"></i></td><td data-l="Use">Product cards</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--radius-full</code></th><td data-l="Value">999 px<i class="ds-radius" style="border-radius:var(--radius-full)"></i></td><td data-l="Use">Buttons, status labels, bars and numbered markers</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--line-thin</code></th><td data-l="Value">1 px</td><td data-l="Use">Between rows of a table or list</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--line-strong</code></th><td data-l="Value">2 px</td><td data-l="Use">Under a table header; outline of the Pause button</td></tr>
-        <tr><th scope="row" data-l="Token"><code>--control</code></th><td data-l="Value">44 px</td><td data-l="Use">Smallest height of a button</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--radius-s</code></th><td data-l="Value">4px<i class="ds-radius" style="border-radius:var(--radius-s)"></i></td><td data-l="Use">The mint highlight on a line of a config file</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--radius-m</code></th><td data-l="Value">6px<i class="ds-radius" style="border-radius:var(--radius-m)"></i></td><td data-l="Use">Buttons, panels and code blocks</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--line-thin</code></th><td data-l="Value">2px</td><td data-l="Use">Dividers, table rows, leaders</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--line-strong</code></th><td data-l="Value">3px</td><td data-l="Use">Leaders on mint and white, the divider inside a gate, leaders of planned parts</td></tr>
+        <tr><th scope="row" data-l="Token"><code>--control</code></th><td data-l="Value">44px</td><td data-l="Use">The smallest height of a control. The button is 50px high.</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
-  <div class="ds-item" id="focus">
+  <div class="ds-item ruled" id="surfaces">
+    <div class="cols">
+      <div>
+        <h3>Surfaces</h3>
+        <p>A surface class sets the ground and every <a href="../color/">color role</a> on it, so text, dividers and focus stay readable. Use roles such as <code>--ink</code> and <code>--line</code> inside it, never a fixed color.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Dark mode.</b> Only <code>.light</code> follows the system setting. The other surfaces look the same in both modes.</li>
+        <li><b>Tint.</b> <code>.light.tint</code> is the second ground of a light section. A <code>.panel</code> or a code block takes the tint of the surface it is on.</li>
+      </ul>
+    </div>
+    <div class="ds-demo" data-title="Surfaces" data-in="light tint" data-css=".facts{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}">
+      <script type="text/plain">
+<ul role="list" class="facts">
+  <li class="on-navy" style="padding:20px"><b>.on-navy</b>The ground of every page except GhostFleet. <a href="../">Home page</a></li>
+  <li class="on-ghost" style="padding:20px"><b>.on-ghost</b>GhostFleet ink, the ground of one page. <a href="../ghostfleet/">GhostFleet</a></li>
+  <li class="on-mint" style="padding:20px"><b>.on-mint</b>The gate, and the command that does the work. <a href="../tp-archiver/#start">Get started</a></li>
+  <li class="on-white" style="padding:20px"><b>.on-white</b>White in both modes, in <span class="nowrap">tp-archiver’s</span> color. <a href="../#tools">The tools</a></li>
+  <li class="light" style="padding:20px"><b>.light</b>White, and dark in dark mode. The sections below a route. <a href="../tp-archiver/#compare">Alternatives</a></li>
+</ul>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="lines">
+    <div class="cols">
+      <div>
+        <h3>Lines of the tools</h3>
+        <p>Each tool has a line. Its class sets <code>--track</code>, the color, and two fills: <code>--track-y</code> for a vertical track and <code>--track-x</code> for a horizontal one. The dashed line of GhostFleet, with hollow stops, says that all of it is planned.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Where it goes.</b> On <code>body</code> of a tool’s own page, on its link in the home page header, or on any part that shows that line.</li>
+        <li><b>tp-tuner.</b> <code>body.line-tuner</code> also makes the button, focus and link hover mint, and moves the route to the left edge.</li>
+        <li><b>Home.</b> The home page and the 404 page belong to no tool. Their <code>body.home</code> makes focus and link hover mint, and shows the bar of every link in the header that has a line.</li>
+        <li><b>Accessibility.</b> A dash is never the only sign. A word such as “Planned” always says the same.</li>
+      </ul>
+    </div>
+    <div class="ds-demo" data-title="Lines of the tools" data-css="body{padding:28px 0}">
+      <script type="text/plain">
+<ul role="list" class="facts inner">
+  <li class="line-archiver"><b>tp-archiver</b>
+    <span style="display:block;position:relative;height:26px;margin-top:8px" aria-hidden="true"><i style="position:absolute;inset:5px 0;background:var(--track-x)"></i><i class="dot" style="left:40px;top:0"></i></span></li>
+  <li class="line-tuner"><b>tp-tuner</b>
+    <span style="display:block;position:relative;height:26px;margin-top:8px" aria-hidden="true"><i style="position:absolute;inset:5px 0;background:var(--track-x)"></i><i class="dot" style="left:40px;top:0"></i></span></li>
+  <li class="line-ghostfleet"><b>GhostFleet, planned</b>
+    <span style="display:block;position:relative;height:26px;margin-top:8px" aria-hidden="true"><i style="position:absolute;inset:5px 0;background:var(--track-x)"></i><i class="dot hollow" style="left:40px;top:0"></i></span></li>
+</ul>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="focus">
     <h3>Focus</h3>
-    <p>Every control shows the same outline when it is reached by keyboard: 3 px wide, 3 px away from the control. Only the color changes, to stay visible on each surface.</p>
-    <table class="stack">
-      <thead><tr><th scope="col">Surface</th><th scope="col">Outline</th></tr></thead>
+    <p>Every control shows the same outline when it is reached by keyboard: 3px wide, 3px away from the control. Only its color changes, with the surface. To see it, click in the example of <a href="#surfaces">surfaces</a> and press Tab.</p>
+    <div class="table-scroll" data-name="Focus colors"><table class="stack">
+      <thead><tr><th scope="col" style="width:50%">Surface</th><th scope="col">Outline</th></tr></thead>
       <tbody>
-        <tr><th scope="row" data-l="Surface">Page and tinted band</th><td data-l="Outline">Blue in light mode, mint in dark mode</td></tr>
-        <tr><th scope="row" data-l="Surface">Hero, diagram, footer, dark card, Copy button</th><td data-l="Outline">White</td></tr>
-        <tr><th scope="row" data-l="Surface">Mint card</th><td data-l="Outline">Navy</td></tr>
+        <tr><th scope="row" data-l="Surface"><code>.light</code>, and a page without a surface</th><td data-l="Outline">Blue in light mode, mint in dark mode</td></tr>
+        <tr><th scope="row" data-l="Surface"><code>.on-navy</code>, <code>.on-ghost</code></th><td data-l="Outline">White; mint on the home page, the 404 page and tp-tuner</td></tr>
+        <tr><th scope="row" data-l="Surface"><code>.on-mint</code>, <code>.on-white</code></th><td data-l="Outline">Navy</td></tr>
       </tbody>
-    </table>
-    <p>For a new brand surface, add <code>on-navy</code>, <code>on-ghost</code> or <code>on-mint</code> from <code>colors.css</code>. It sets the outline and every other color role. Never remove the outline.</p>
+    </table></div>
+    <p>Do not remove the outline. In a wired drawing it goes around the name of a stop and its caption.</p>
   </div>
 </section>
 
-<section class="band" id="frame">
+<section class="band light tint" id="frame">
   <h2>Page frame</h2>
-  <p class="lead">Every page has a hero that contains the header, and a main area. All pages except the 404 page also have a skip link, bands and a footer. Paths in the examples assume a page one folder below the home page, like the product pages.</p>
+  <p class="lead">A tool page has a header, an opener, a wired drawing, a route, bands and a footer. The paths in the examples are for a page one folder below the home page, like the tool pages.</p>
 
-  <div class="ds-item" id="skip-link">
-    <h3>Skip link</h3>
-    <p>Lets keyboard users pass the navigation. It is the first element on the page and appears only when focused. Click in the example, then press Tab.</p>
+  <div class="ds-item ruled" id="skip-link">
+    <div class="cols">
+      <div>
+        <h3>Skip link</h3>
+        <p>Lets keyboard users pass the navigation. It is the first element of the page and appears only when focused. Click in the example, then press Tab.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Target.</b> <code>&lt;main id="main"&gt;</code> must exist.</li>
+        <li><b>Hiding it.</b> It is hidden by position. <code>display: none</code> would take it out of the keyboard order.</li>
+      </ul>
+    </div>
     <div class="ds-demo" data-title="Skip link">
       <script type="text/plain">
 <a class="skip" href="#main">Skip to content</a>
-<div class="hero product band">
-  <header>
-    <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-  </header>
-</div>
+
+<header class="masthead">
+  <a class="brand" href="../">[[logo 30 38]]<span>Tupora</span></a>
+</header>
+
 <main id="main">
-  <!-- Bands go here -->
+  <!-- The sections go here -->
 </main>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For other in-page links. One skip link per page is enough while the header has one short navigation. The 404 page needs none, because its header has a single link.</dd></div>
-      <div><dt>States</dt><dd>Hidden until focused. Focused: white box, top left, with a white outline.</dd></div>
-      <div><dt>Phone</dt><dd>No change.</dd></div>
-      <div><dt>Accessibility</dt><dd>The target must exist: <code>&lt;main id="main"&gt;</code>. Hide the link by position, never with <code>display: none</code>, which would remove it from the keyboard order.</dd></div>
-    </dl>
   </div>
 
-  <div class="ds-item" id="header">
-    <h3>Header and navigation</h3>
-    <p>Holds the brand link and links to every tool and to GitHub. It sits inside the hero and takes its background from it.</p>
-    <div class="ds-demo" data-title="Header and navigation" data-phone>
+  <div class="ds-item ruled" id="header">
+    <div class="cols">
+      <div>
+        <h3>Header and navigation</h3>
+        <p>Holds the brand link and a link to every tool and to GitHub. A bar in the color of the tool’s line marks the current page.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Current page.</b> Set <code>aria-current="page"</code>. The bar and the heavier text follow from it. The bar takes its color from the line class on <code>body</code>.</li>
+        <li><b>Home page.</b> Each tool link has its own line class, so all three bars show.</li>
+        <li><b>Phone.</b> The links move below the brand and stay visible, so no menu button is needed.</li>
+        <li><b>Not for</b> links to sections of the page.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Header and navigation" data-body="on-navy line-tuner">
       <script type="text/plain">
-<div class="hero product band">
-  <header>
-    <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Main">
-      <a href="../tp-archiver/">tp-archiver</a>
-      <a href="./" aria-current="page">tp-tuner</a>
-      <a href="../ghostfleet/">GhostFleet</a>
-      <a href="https://github.com/tupora">GitHub</a>
-    </nav>
-  </header>
-</div>
+<header class="masthead">
+  <a class="brand" href="../">[[logo 30 38]]<span>Tupora</span></a>
+  <nav aria-label="Main">
+    <a href="../tp-archiver/">tp-archiver</a>
+    <a href="../tp-tuner/" aria-current="page">tp-tuner</a>
+    <a href="../ghostfleet/">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</header>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For links to sections of the page. Those belong in the hero buttons or in the text. The 404 page shows the brand link only.</dd></div>
-      <div><dt>States</dt><dd>Hover and current page: 2 px underline. Focus: white outline. There is no separate active or disabled style.</dd></div>
-      <div><dt>Phone</dt><dd>The links move below the brand and stay visible, so no menu button is needed. Four links fit on one line from 360 px. A fifth would wrap to a second line, which works but costs height.</dd></div>
-      <div><dt>Accessibility</dt><dd>Mark the current page with <code>aria-current="page"</code>; the underline follows from it. On the home page it goes on the brand link. The label “Main” separates this navigation from the footer. Links are at least 44 px high.</dd></div>
-    </dl>
   </div>
 
-  <div class="ds-item" id="brand">
-    <h3>Brand link</h3>
-    <p>The logo and the name “Tupora”, linking to the home page. Use it once in the header and once in the footer.</p>
+  <div class="ds-item ruled" id="brand">
+    <div class="cols">
+      <div>
+        <h3>Brand link</h3>
+        <p>The t mark and the name “Tupora”, linking to the home page. Once in the header and once in the footer.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Size.</b> The mark is 30 by 38px in the header and 27 by 34px in the footer. The text size follows from the place.</li>
+        <li><b>Color.</b> The mark uses <code>currentColor</code>, so it follows the surface. Copy its path exactly. The <a href="../identity/">identity guide</a> has the files.</li>
+        <li><b>Accessibility.</b> The mark is hidden from screen readers, because the name is written next to it.</li>
+      </ul>
+    </div>
     <div class="ds-demo" data-title="Brand link">
       <script type="text/plain">
-<footer class="band">
-  <!-- Header size -->
-  <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-  <!-- Footer size -->
-  <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+<header class="masthead">
+  <a class="brand" href="../">[[logo 30 38]]<span>Tupora</span></a>
+</header>
+<footer class="footer">
+  <a class="brand" href="../">[[logo 27 34]]<span>Tupora</span></a>
 </footer>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>On a light surface, because the logo file is white. Not as a heading or as a product name.</dd></div>
-      <div><dt>States</dt><dd>Focus: white outline. Hover has no change of its own.</dd></div>
-      <div><dt>Phone</dt><dd>Same size.</dd></div>
-      <div><dt>Accessibility</dt><dd>The image has an empty <code>alt</code> because the name is written next to it. Always set <code>width</code> and <code>height</code> so the page does not shift while it loads.</dd></div>
-    </dl>
   </div>
 
-  <div class="ds-item" id="hero-home">
-    <h3>Home hero</h3>
-    <p>Introduces Tupora on the home page and the 404 page, beside the table-row drawing.</p>
-    <div class="ds-demo" data-title="Home hero" data-phone data-css=".home{min-height:720px}@media(max-width:860px){.home{min-height:0}}">
+  <div class="ds-item ruled" id="hero-home">
+    <div class="cols">
+      <div>
+        <h3>Home opener</h3>
+        <p>Says what Tupora is, above and beside the map of the three tools. The text and the button are shared. The map and the width of the text are in the <code>&lt;style&gt;</code> of the home page.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Content.</b> One <code>h1</code>, one paragraph, one button and one text link.</li>
+        <li><b>The map.</b> <a href="../../">See it on the home page</a>. Solid lines work today and dashed ones are planned. A paragraph says the same in words. Its class <code>.hide</code> takes it off the screen, and screen readers still read it.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Home opener" data-body="on-navy home">
       <script type="text/plain">
-<div class="hero home band">
-  <header>
-    <a class="brand" href="../" aria-current="page"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Main">
-      <a href="../tp-archiver/">tp-archiver</a>
-      <a href="../tp-tuner/">tp-tuner</a>
-      <a href="../ghostfleet/">GhostFleet</a>
-      <a href="https://github.com/tupora">GitHub</a>
-    </nav>
-  </header>
+<style>
+  .intro { max-width: 35rem; padding-bottom: 36px; }
+  .intro p { max-width: 31.25rem; margin-top: var(--space-5); }
+</style>
+
+<section class="opener">
   <div class="intro">
     <h1>Cloud-native database tools</h1>
     <p>Tupora builds operational tools for databases: verified data archiving, evidence-based tuning and, in development, controlled schema change.</p>
     <p class="actions"><a class="button" href="../#tools">Explore the tools</a> <a href="https://github.com/tupora">View on GitHub</a></p>
   </div>
-  <img class="rows" src="../assets/rows.svg?v=2" alt="">
-</div>
-      </script>
-    </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>On a product page. A product hero shows what the tool does, not the general drawing.</dd></div>
-      <div><dt>Content</dt><dd>One heading, one paragraph, one button and at most one text link.</dd></div>
-      <div><dt>Phone</dt><dd>The drawing moves below the text and loses its fixed height. The hero is then as tall as its content.</dd></div>
-      <div><dt>Accessibility</dt><dd>The drawing is decorative, so its <code>alt</code> is empty. The heading is the page’s only <code>h1</code>.</dd></div>
-    </dl>
-  </div>
-
-  <div class="ds-item" id="hero-product">
-    <h3>Product hero</h3>
-    <p>Says what the tool does, what state it is in and where to start, beside a figure that shows its result. Add the class <code>ghost</code> for GhostFleet’s dark gray background and mint button.</p>
-    <div class="ds-demo" data-title="Product hero" data-phone>
-      <script type="text/plain">
-<div class="hero product ghost band">
-  <header>
-    <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Main">
-      <a href="../tp-archiver/">tp-archiver</a>
-      <a href="../tp-tuner/">tp-tuner</a>
-      <a href="../ghostfleet/" aria-current="page">GhostFleet</a>
-      <a href="https://github.com/tupora">GitHub</a>
-    </nav>
-  </header>
-  <div class="pair">
-    <div>
-      <h1>GhostFleet</h1>
-      <p>Designed to manage schema changes across many MySQL databases. Every change will be versioned and auditable, and every plan will state how to roll back and what data could be lost.</p>
-      <p><span class="status unready">Pre-alpha</span> Not for production use. The schema and migration commands are still to be built.</p>
-      <p class="actions"><a class="button" href="../ghostfleet/#roadmap">See the roadmap</a> <a href="https://github.com/tupora/ghostfleet">View on GitHub</a></p>
-    </div>
-    <img src="../assets/ghostfleet-mark.svg?v=2" alt="" width="240" height="275">
-  </div>
-</div>
-      </script>
-    </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>Without a status line. Readers must learn that a tool is early before they reach the button.</dd></div>
-      <div><dt>Figure</dt><dd>An inline SVG, an image or a chart, drawn from real output or a true example. tp-tuner’s settings chart (<code>.knobs</code>) is specific to that page and is not a shared component.</dd></div>
-      <div><dt>Phone</dt><dd>The figure moves below the text at 860 px. Images are at most 240 px wide at every size, and SVG figures 560 px.</dd></div>
-      <div><dt>Accessibility</dt><dd>A figure that carries information needs <code>role="img"</code> and an <code>aria-label</code> that states its message. A logo beside its own name needs an empty <code>alt</code>.</dd></div>
-    </dl>
-  </div>
-
-  <div class="ds-item" id="bands">
-    <h3>Bands</h3>
-    <p>A band is one section of a page. It gives the section its gutters and vertical space. Add <code>tint</code> to separate it from the band before it.</p>
-    <div class="ds-demo" data-title="Bands" data-phone>
-      <script type="text/plain">
-<section class="band">
-  <h2>Built on your existing metrics</h2>
-  <p class="lead">A live read covers the period since the last statistics reset. A history source covers the window you specify.</p>
 </section>
-<section class="band tint">
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="hero-product">
+    <div class="cols">
+      <div>
+        <h3>Tool page opener</h3>
+        <p>Says what the tool is called, what state it is in, what it does and where to start.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Status.</b> It comes before the button. A reader learns that a tool is early before starting with it.</li>
+        <li><b>Mark.</b> Set its width with <code>--mark</code>. On the tool pages it goes from 48 or 56px on a phone to between 83 and 96px.</li>
+        <li><b>Phone.</b> The aside moves below the name and the status.</li>
+        <li><b>Accessibility.</b> The name is the only <code>h1</code> of the page. The mark is hidden from screen readers.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Tool page opener" data-css="body{padding-bottom:32px}">
+      <script type="text/plain">
+<section class="opener cols">
+  <div>
+    <div class="tool-name" style="--mark:clamp(56px,6.7vw,96px)">
+      <svg viewBox="50 61 240 218" width="96" height="87" aria-hidden="true"><path fill="currentColor" d="M54 65H190A40 40 0 0 1 230 105V123H54ZM54 141H230V199H54Z"/><path fill="#54e0c0" d="M110 217H286V235A40 40 0 0 1 246 275H110Z"/></svg>
+      <h1>tp-archiver</h1>
+    </div>
+    <p class="status"><b>Early stage.</b> Evaluate it on a copy of your data first.</p>
+  </div>
+  <div class="aside">
+    <p>Moves aged rows from live MySQL databases to Parquet or JSONL files on S3. By default, rows are deleted only after the copy is verified.</p>
+    <p class="actions"><a class="button" href="../tp-archiver/#start">Get started</a> <a href="https://github.com/tupora/tp-archiver">View on GitHub</a></p>
+  </div>
+</section>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="bands">
+    <div class="cols">
+      <div>
+        <h3>Bands</h3>
+        <p>A band is a full-width section with its gutters and vertical space. On a navy or GhostFleet ink page, <code>.band.light</code> is a white band and <code>.band.light.tint</code> a tinted one.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Same ground twice.</b> Add <code>.joined</code> to the first of two bands on one ground. It takes the space off its end.</li>
+        <li><b>Edge to edge.</b> A <code>.band.open</code> has no side padding. Put <code>.inner</code> on the parts that keep it, as <a href="#commands">commands</a> do.</li>
+        <li><b>Accessibility.</b> Use a <code>section</code> with its own <code>h2</code>. Do not rename an <code>id</code> that is already public.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Bands" data-css=".band{padding-block:var(--band-y)}">
+      <script type="text/plain">
+<section class="band light">
   <h2>Managed databases</h2>
-  <p class="lead">tp-tuner recognizes Amazon RDS and Aurora, Google Cloud SQL and Azure Database for PostgreSQL.</p>
+  <p>tp-tuner recognizes Amazon RDS and Aurora, Google Cloud SQL and Azure Database for PostgreSQL.</p>
+</section>
+<section class="band light tint">
+  <h2>Fail-safe by design</h2>
+  <p>These are rules for the planned design of GhostFleet.</p>
 </section>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>Inside another band, or for two sections on the same subject. Do not put two bands with the same background next to each other, except on either side of a navy diagram band.</dd></div>
-      <div><dt>Content</dt><dd>One <code>h2</code>, then an optional <code>lead</code> paragraph, then the content.</dd></div>
-      <div><dt>Phone</dt><dd>Gutters shrink to 5% of the width, at least 16 px. Vertical space shrinks to 48 px.</dd></div>
-      <div><dt>Accessibility</dt><dd>Use a <code>section</code> element with its own <code>h2</code>. Add an <code>id</code> only when something links to it, and do not rename one that is already public.</dd></div>
-    </dl>
   </div>
 
-  <div class="ds-item" id="columns">
-    <h3>Two columns</h3>
-    <p>Splits a band into two equal columns: a claim beside its evidence, or two steps side by side.</p>
-    <div class="ds-demo" data-title="Two columns" data-phone>
+  <div class="ds-item ruled" id="columns">
+    <h3>Columns</h3>
+    <p>What a thing is goes on the left, and what to know about it on the right. The parts stack in source order when they no longer fit, so put the one that explains the other first.</p>
+    <div class="table-scroll" data-name="Column classes"><table class="stack">
+      <thead><tr><th scope="col" style="width:24%">Class</th><th scope="col">Use</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-l="Class"><code>.cols</code>, <code>.aside</code></th><td data-l="Use">A main column and a narrower one. They stack when the main column would be narrower than <code>--main</code>, 21.25rem. <code>--aside-wide</code> sets the width of the aside from 1264px.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.cols.even</code></th><td data-l="Use">Two <code>.panel</code> blocks of equal height. The second one is <code>.panel.aside</code>.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.band-head.cols</code></th><td data-l="Use">The heading of a section with its introduction beside it.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.leader</code></th><td data-l="Use">The line from a short text to the aside. It goes last in a flex line, and is not shown below 960px.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.two-up</code></th><td data-l="Use">Two equal parts. One column when each would be narrower than 26.25rem.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.sections</code></th><td data-l="Use">Sections that share a band. <code>.minor</code> is the narrower one, and <code>.row</code> a full row below them.</td></tr>
+      </tbody>
+    </table></div>
+    <h4>A heading with an aside, and two equal parts</h4>
+    <div class="ds-demo" data-title="Heading with an aside, and two equal parts" data-in="light">
       <script type="text/plain">
-<section class="band">
-  <div class="split">
+<div class="band-head cols">
+  <h2>Analyze a chosen time window</h2>
+  <p class="aside">A live read covers the period since the last statistics reset. A history source covers the window you specify.</p>
+</div>
+<div class="two-up ruled">
+  <div>
+    <h3>Less than 24 hours of data</h3>
+    <p>Confidence is reduced to low, and the report includes a warning.</p>
+  </div>
+  <div>
+    <h3>Settings that trade durability for speed</h3>
+    <p>tp-tuner makes no recommendations for settings such as <code>fsync</code>.</p>
+  </div>
+</div>
+      </script>
+    </div>
+    <h4>Sections that share a band</h4>
+    <div class="ds-demo ds-wide" data-title="Sections that share a band">
+      <script type="text/plain">
+<div class="band light sections">
+  <section class="minor">
+    <h2>Managed databases</h2>
+    <p>tp-tuner recognizes Amazon RDS and Aurora, Google Cloud SQL and Azure Database for PostgreSQL.</p>
+  </section>
+  <section>
+    <h2>Compatibility</h2>
+    <p>PostgreSQL 13 and later is supported today.</p>
+  </section>
+  <section class="row">
+    <h2>License</h2>
     <div>
-      <h2>Fail-safe by design</h2>
-      <p class="lead">These rules come from the project’s failure model, which requires tests for crashes, network partitions and workers that return late.</p>
+      <p>tp-tuner is source-available under <a class="nowrap" href="https://github.com/tupora/tp-tuner/blob/main/LICENSE">FSL-1.1-ALv2</a>.</p>
     </div>
-    <ul class="facts" role="list">
-      <li><b>Single ownership.</b> One worker owns a migration at a time. A worker whose lease has been replaced cannot make changes.</li>
-      <li><b>Drift protection.</b> If a database does not match its expected schema, the migration is blocked by default.</li>
-    </ul>
-  </div>
-</section>
+  </section>
+</div>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For three or more items, for comparison tables, which need the full width, or to fill empty space beside a short text.</dd></div>
-      <div><dt>Pair or split</dt><dd>Use <code>split</code> in a band: columns align at the top. Use <code>pair</code> only in a product hero: columns align at the center.</dd></div>
-      <div><dt>Phone</dt><dd>One column from 860 px down, in source order, 48 px apart.</dd></div>
-      <div><dt>Accessibility</dt><dd>Reading order is source order. Put the column that explains the other one first.</dd></div>
-    </dl>
   </div>
 
-  <div class="ds-item" id="footer">
-    <h3>Footer</h3>
-    <p>Repeats the brand link and the tool links at the end of every page, with a link to the design system.</p>
-    <div class="ds-demo" data-title="Footer" data-phone>
+  <div class="ds-item ruled" id="footer">
+    <div class="cols">
+      <div>
+        <h3>Footer</h3>
+        <p>Repeats the brand link and the tool links at the end of a page, with a link to the design system.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Current page.</b> Set <code>aria-current="page"</code> on its link here too. It has no bar.</li>
+        <li><b>Accessibility.</b> It goes outside <code>main</code>. The label “Footer” tells its navigation from the one in the header.</li>
+        <li><b>Not for</b> license text or notes about one tool. Those go in the last band.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Footer">
       <script type="text/plain">
-<footer class="band">
-  <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+<footer class="footer">
+  <a class="brand" href="../">[[logo 27 34]]<span>Tupora</span></a>
   <nav aria-label="Footer">
-    <a href="../tp-archiver/">tp-archiver</a>
+    <a href="../tp-archiver/" aria-current="page">tp-archiver</a>
     <a href="../tp-tuner/">tp-tuner</a>
     <a href="../ghostfleet/">GhostFleet</a>
     <a href="../design-system/">Design system</a>
@@ -413,536 +550,962 @@
 </footer>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For license text or notes about one tool. Those go in the page’s last band.</dd></div>
-      <div><dt>States</dt><dd>Same as the header. The footer does not mark the current page.</dd></div>
-      <div><dt>Phone</dt><dd>The links wrap below the brand link.</dd></div>
-      <div><dt>Accessibility</dt><dd>Place it outside <code>main</code> and keep the label “Footer” on its navigation.</dd></div>
-    </dl>
   </div>
 </section>
 
-<section class="band tint" id="content">
+<section class="band light" id="wired">
+  <h2>The route</h2>
+  <p class="lead">A tool is explained as a line with stops. First a drawing wires a real file or roadmap to the stops, and then the route goes through them one by one.</p>
+
+  <div class="ds-item ruled" id="architecture">
+    <div class="cols">
+      <div>
+        <h3>Wired drawing</h3>
+        <p>Each stop sits level with a line of the file, and a wire joins the two. <code>motion.js</code> plays the steps once and adds the buttons. The example is cut to the first two stops of <span class="nowrap">tp-archiver</span>. <a href="../../tp-archiver/#config">See the complete drawing</a>.</p>
+        <p>There are three arrangements, each in a <code>.figure</code>: <code>.wide</code> is 1200px, <code>.medium</code> 932px, and <code>.narrow</code> is a list of stops. In the first two, lengths are px, because text and tracks have to meet. The list uses rem.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>At rest.</b> The page shows the finished drawing. It is complete without scripts, on paper and with reduced motion.</li>
+        <li><b>Stops.</b> The <code>top</code> of a stop in <code>.stages</code> is its center minus 18px. The <code>&lt;b&gt;</code> is required, because <code>motion.js</code> turns it into a button.</li>
+        <li><b>Copy.</b> <code class="long">data-copy="#config .figure pre"</code> on <code>.controls</code> adds a Copy button. Below 1000px it is not shown, so put the complete file under Get started.</li>
+        <li><b>Accessibility.</b> The drawing is hidden from screen readers. The text and the list of stops say the same.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Wired drawing" data-css="body{padding-bottom:24px}">
+      <script type="text/plain">
+<section class="scene" id="config" data-scene="First two stops" data-play="once" data-rest="drawing">
+  <h2>The first lines of a job file, wired to the stops that use them</h2>
+
+  <div class="figure wide" style="height:208px">
+    <svg viewBox="0 0 1200 208" width="1200" height="208" aria-hidden="true">
+      <path class="track" d="M824 48V208"/>
+      <circle class="packet" data-on="2" data-path="824,48 824,144" r="9"/>
+      <g class="halo"><circle cx="824" cy="48" r="19"/><circle cx="824" cy="144" r="19"/></g>
+      <path class="wire" data-on="1" d="M209 48H812"/>
+      <path class="wire" data-on="2" d="M246 80H255V144H246M255 112H700L732 144H812"/>
+      <circle class="packet" data-on="1" data-wait="state" data-path="222,48 824,48" r="9"/>
+      <g class="stop"><circle cx="824" cy="48" r="13"/><circle cx="824" cy="144" r="13"/></g>
+    </svg>
+    <pre><code><span class="line"><span class="key">jobs:</span></span>
+<span class="line" data-on="1">  - <span class="key">name:</span> orders</span>
+<span class="line" data-on="2">    <span class="key">source:</span>
+      <span class="key">driver:</span> mysql
+      <span class="key">table:</span> orders</span></code></pre>
+    <ol role="list" class="stages" aria-label="The first two stops" style="--x:886px">
+      <li class="line" data-on="1" data-time="2600" style="top:30px"><b>Start</b>CronJob, Argo, CI or cron</li>
+      <li class="line" data-on="2" data-time="2600" style="top:126px"><b>Read</b>Up to 1,000 rows by default</li>
+    </ol>
+  </div>
+
+  <div class="figure medium" style="height:176px">
+    <svg viewBox="0 0 932 176" width="932" height="176" aria-hidden="true">
+      <path class="track" d="M642 42V176"/>
+      <circle class="packet" data-on="2" data-path="642,42 642,126" r="9"/>
+      <g class="halo"><circle cx="642" cy="42" r="19"/><circle cx="642" cy="126" r="19"/></g>
+      <path class="wire" data-on="1" d="M170 42H630"/>
+      <path class="wire" data-on="2" d="M197 70H206V126H197M206 98H530L558 126H630"/>
+      <circle class="packet" data-on="1" data-wait="state" data-path="183,42 642,42" r="9"/>
+      <g class="stop"><circle cx="642" cy="42" r="13"/><circle cx="642" cy="126" r="13"/></g>
+    </svg>
+    <pre><code><span class="line"><span class="key">jobs:</span></span>
+<span class="line" data-on="1">  - <span class="key">name:</span> orders</span>
+<span class="line" data-on="2">    <span class="key">source:</span>
+      <span class="key">driver:</span> mysql
+      <span class="key">table:</span> orders</span></code></pre>
+    <ol role="list" class="stages" aria-label="The first two stops" style="--x:694px">
+      <li class="line" data-on="1" data-time="2600" style="top:24px"><b>Start</b>CronJob, Argo, CI or cron</li>
+      <li class="line" data-on="2" data-time="2600" style="top:108px"><b>Read</b>Up to 1,000 rows by default</li>
+    </ol>
+  </div>
+
+  <ol role="list" class="figure narrow stages stop-list" aria-label="The first two stops, with the config lines for each">
+    <li data-time="2600">
+      <span class="track" aria-hidden="true" style="top:1rem"></span>
+      <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="1" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+      <div class="stop-line line" data-on="1"><b>Start</b><span>CronJob, Argo, CI or cron</span></div>
+      <pre class="file-lines line" data-on="1"><code><span class="key">name:</span> orders</code></pre>
+    </li>
+    <li data-time="2600">
+      <span class="track" aria-hidden="true"></span>
+      <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="2" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+      <div class="stop-line line" data-on="2"><b>Read</b><span>Up to 1,000 rows by default</span></div>
+      <div class="file-lines"><span class="bracket wire" data-on="2" aria-hidden="true"></span><pre class="line" data-on="2"><code><span class="key">source:</span></code><code class="in"><span class="key">driver:</span> mysql</code><code class="in"><span class="key">table:</span> orders</code></pre></div>
+    </li>
+  </ol>
+
+  <div class="controls"></div>
+</section>
+      </script>
+    </div>
+    <h4>Parts of a drawing</h4>
+    <p>Set no colors in the svg. A part takes its color from the line of the page, or from <code>.done</code>, <code>.unlit</code> or <code>.fault</code>. What comes later is drawn on top: tracks, the packets on them, halos, wires, the packets on those, stops, signs, the box of the gate, and last its lamps and check mark.</p>
+    <div class="table-scroll" data-name="Parts of a drawing"><table class="stack">
+      <thead><tr><th scope="col" style="width:32%">Class</th><th scope="col">Draws</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-l="Class"><code>.track</code>, <code>.return</code>, <code>.arrow</code></th><td data-l="Draws">The line, the way back to an earlier stop, and its direction.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.stop</code>, <code>.stop.hollow</code></th><td data-l="Draws">A stop that works today, and one that is planned. The radius is 13 and 10.5 in the wide and medium drawings, 11 and 9 in the list.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.halo</code>, <code>.casing</code></th><td data-l="Draws">The ground around a stop, and beside a wire that crosses another.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.wire</code>, <code>.wire.done</code></th><td data-l="Draws">From a line of the file to its stop. The mint one is thicker and marks the setting of the gate.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.signal</code>, <code>.bar.fault</code></th><td data-l="Draws">The box of the gate, and the short branch of a failed check.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.packet</code>, <code>.bead</code></th><td data-l="Draws">What travels along <code>data-path</code>. <code>g.packet.rows</code> is a packet of table rows.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.sign</code>, <code>.check</code></th><td data-l="Draws">What a stop shows while it works, and the check mark when it is done.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.done</code>, <code>.unlit</code>, <code>.fault</code></th><td data-l="Draws">Checked, not reached yet, and failed.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.key</code>, <code>.highlight</code>, <code>.tag</code></th><td data-l="Draws">The name of a setting, the mint ground of one line of the file, and a label on a track.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.stop-list</code></th><td data-l="Draws">The narrow arrangement, on the list or inside its <code>.figure</code>. Each item has a <code>.track</code>, an svg with the stop and its wire, and a <code>.stop-line</code> with the name in a <code>&lt;b&gt;</code> and the caption in a <code>&lt;span&gt;</code>.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>.file-lines</code>, <code>.bracket</code></th><td data-l="Draws">In a <code>.stop-list</code>, the lines of the file under their stop, and a bracket around the lines that share one wire. A line on mint is a <code>pre.highlighted</code>.</td></tr>
+        <tr><th scope="row" data-l="Class"><code>--track-left</code>, <code>--text-x</code>, <code>--size</code></th><td data-l="Draws">On a <code>.stop-list</code>: where its track starts, where its text starts and how wide its svg is. Set them only when the svg is wider than 54px, as on GhostFleet’s page.</td></tr>
+      </tbody>
+    </table></div>
+    <p>The attributes for timing, such as <code>data-on</code> and <code>data-wait</code>, are in the <a href="../motion/#patterns">motion guide</a>.</p>
+  </div>
+
+  <div class="ds-item ruled" id="route">
+    <div class="cols">
+      <div>
+        <h3>Route and stops</h3>
+        <p>Explains how the tool works, one stretch of line for each stop. The setting that applies to a stop is wired to it, and a <code>.panel</code> holds the problem that the stop answers. These are the first two stops of <span class="nowrap">tp-archiver</span>. <a href="../../tp-archiver/#how">See the complete route</a>.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Rails.</b> <code>.rail.first</code> starts at its stop. <code>.done</code> is mint, and <code>.return</code> is the way back to an earlier stop.</li>
+        <li><b>Station.</b> 100 units of the svg are one <code>--unit</code>. On a <code>line-tuner</code> page, use <code>viewBox="0 0 200 200"</code> with the stop at 50,70.</li>
+        <li><b>Setting beside the name.</b> Keep the space before <code>&lt;code&gt;</code>, so screen readers read two words.</li>
+        <li><b>Phone.</b> The aside moves below its main column. The line stays on the left. Below 352px the wires go.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Route and stops">
+      <script type="text/plain">
+<section class="route" id="how">
+  <div class="route-head cols">
+    <h2>How it works</h2>
+    <div class="aside">
+      <p>Follow one chunk of rows down the line in the default archive mode. Where config settings apply to a stop, they are named there.</p>
+    </div>
+  </div>
+
+  <ol role="list" class="stops">
+    <li>
+      <div class="stretch">
+        <span class="rail first" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><circle class="stop" cx="160" cy="70" r="29"/></svg>
+        <div class="cols">
+          <h3 class="stop-name">Start <code>name</code><i class="leader" aria-hidden="true"></i></h3>
+          <p class="aside">A CronJob, Argo, a CI pipeline or cron starts the job. From a terminal, you run it by name: <code class="nowrap">tp-archiver run orders</code>.</p>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="stretch">
+        <span class="rail" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><path class="wire" d="M160 70L275 185H335"/><circle class="stop" cx="160" cy="70" r="29"/></svg>
+        <h3 class="stop-name">Read</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>source, where, order_by</code><i class="leader" aria-hidden="true"></i></p>
+            <div class="panel">
+              <h4>Large deletes strain production</h4>
+              <p>On a large InnoDB table, a single DELETE of many rows <a href="https://dev.mysql.com/doc/refman/8.4/en/delete.html">can exceed the lock table size</a>. tp-archiver works in chunks, with optional pauses, a run-time limit and a replica lag limit.</p>
+            </div>
+          </div>
+          <div class="aside">
+            <p>Reads up to 1,000 matching rows by default, over a normal MySQL connection. That is one chunk.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="gate">
+    <div class="cols">
+      <div>
+        <h3>Gate</h3>
+        <p>The band across the line where the tool checks its work before it goes on. The upper lamp is a passed check. The lower one is level with the outcome of a failed check, and its branch ends there. The example shows the gate of <span class="nowrap">tp-archiver</span>, the stop after it and the end of the line.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>One for each route.</b> It marks the safeguard of the tool.</li>
+        <li><b>Geometry.</b> Rails, lamps and branch have their places. The setting must fit on one line, or the lower lamp is no longer level with the outcome.</li>
+        <li><b>After it.</b> The next stop is a <code>.stretch.after-gate</code>. On tp-archiver, everything after the gate is <code>.done</code>, so it is mint.</li>
+        <li><b>End.</b> <code>.route-end</code> holds the last piece of rail, the <code>.buffer</code> and what follows the route.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Gate">
+      <script type="text/plain">
+<section class="route">
+  <ol role="list" class="stops">
+    <li class="gate on-mint">
+      <div class="stretch">
+        <span class="rail first" aria-hidden="true"></span>
+        <span class="rail done" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><path class="wire" d="M160 70L275 185H335"/></svg>
+        <span class="siding" aria-hidden="true"></span>
+        <span class="lamps" aria-hidden="true"></span>
+        <h3 class="stop-name">Verify</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>mode: archive</code><i class="leader" aria-hidden="true"></i></p>
+            <p class="outcome">Mismatch</p>
+            <p>The run stops, and the chunk’s rows stay in MySQL.</p>
+          </div>
+          <div class="aside">
+            <p>Reads the file back and compares SHA-256 checksums before any row in that chunk is deleted.</p>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="stretch after-gate">
+        <span class="rail done" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><circle class="stop done" cx="160" cy="70" r="29"/></svg>
+        <div class="cols">
+          <h3 class="stop-name">Record</h3>
+          <p class="aside">Writes a manifest with the row count and checksum, then saves the checkpoint.</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="route-end">
+    <div class="stretch">
+      <span class="rail done" aria-hidden="true"></span>
+      <span class="buffer done" aria-hidden="true"></span>
+      <p class="end-name">No matching rows left: the job ends</p>
+    </div>
+  </div>
+</section>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="phases">
+    <div class="cols">
+      <div>
+        <h3>Planned parts</h3>
+        <p>What does not work yet is hollow and dashed: the stop, the track and the gate. The text beside it says “planned” or uses the future tense. The example shows two stops of GhostFleet. <a href="../../ghostfleet/#how">See the complete route</a> and <a href="../../ghostfleet/#roadmap">the roadmap</a>.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Stop.</b> Add <code>.hollow</code>. The radius in a station is 22.5, and <code>--ring</code> sets the width of the ring.</li>
+        <li><b>Gate.</b> <code>.gate.hollow</code> places its marks from the end of a <code>.from-end</code>, so the last paragraph must stay on one line, also on a phone.</li>
+        <li><b>Rail.</b> Start it at 1.09 of <code>--unit</code>, below the ring, so the ring stays empty.</li>
+        <li><b>Setting.</b> A planned stop links to its phase of the roadmap instead of naming a setting.</li>
+        <li><b>Lists.</b> <code>.dot.hollow</code> is the same stop on a line outside a route.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Planned parts" data-body="on-ghost line-ghostfleet">
+      <script type="text/plain">
+<section class="route">
+  <ol role="list" class="stops">
+    <li>
+      <div class="stretch">
+        <span class="rail" aria-hidden="true" style="top:calc(var(--unit)*1.09)"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><path class="wire" d="M160 70L275 185H335"/><circle class="stop hollow" cx="160" cy="70" r="22.5"/></svg>
+        <h3 class="stop-name">Claim</h3>
+        <div class="stop-body cols">
+          <p class="setting"><a href="../ghostfleet/#roadmap">Phase 5</a><i class="leader" aria-hidden="true"></i></p>
+          <p class="aside">One worker will take the task under a numbered lease, and may act only while that lease is current.</p>
+        </div>
+      </div>
+    </li>
+    <li class="gate hollow">
+      <div class="stretch">
+        <span class="rail first" aria-hidden="true"></span>
+        <span class="rail" aria-hidden="true" style="top:calc(var(--unit)*1.2 + var(--gate-top))"></span>
+        <div class="from-end">
+          <span class="lamps" aria-hidden="true"></span>
+          <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><path class="wire" d="M203 113L275 185H335"/></svg>
+          <span class="siding" aria-hidden="true"></span>
+          <h3 class="stop-name">Canary</h3>
+          <div class="stop-body cols">
+            <p class="setting"><a href="../ghostfleet/#roadmap">Phase 6</a><i class="leader" aria-hidden="true"></i></p>
+            <p class="aside">The change will run on one database first, through native DDL or <span class="nowrap">gh-ost</span>.</p>
+          </div>
+          <p class="outcome fault">Unhealthy</p>
+          <p>The rollout will stop.</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>
+      </script>
+    </div>
+  </div>
+</section>
+
+<section class="band light tint" id="content">
   <h2>Content</h2>
   <p class="lead">Components for the inside of a band.</p>
 
-  <div class="ds-item" id="buttons">
-    <h3>Buttons and links</h3>
-    <p>A button marks the one main action of a hero. Everything else is a text link.</p>
-    <div class="ds-demo" data-title="Buttons and links" data-pad>
+  <div class="ds-item ruled" id="buttons">
+    <div class="cols">
+      <div>
+        <h3>Buttons and links</h3>
+        <p>A button marks the one main action of an opener. Everything else is a text link.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Color.</b> <code>--ink</code> on the ground of the surface, and mint on a <code>line-tuner</code> page.</li>
+        <li><b>Hover.</b> A button gets an underline, and the underline of a link gets thicker.</li>
+        <li><b>Element.</b> A link for anything with an address. A <code>button</code> only for what happens on the page, such as Copy.</li>
+        <li><b>Accessibility.</b> Links in text are underlined, so color is never the only sign.</li>
+        <li><b>Not available.</b> There is no disabled style. Leave the action out and say what is planned.</li>
+      </ul>
+    </div>
+    <div class="ds-demo" data-title="Buttons and links" data-css="body{padding:12px 24px 28px}">
       <script type="text/plain">
 <p class="actions">
-  <a class="button" href="../tp-tuner/#start">Get started</a>
-  <a href="https://github.com/tupora/tp-tuner">View on GitHub</a>
+  <a class="button" href="../tp-archiver/#start">Get started</a>
+  <a href="https://github.com/tupora/tp-archiver">View on GitHub</a>
 </p>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>Two buttons side by side, or a button inside running text. Use a <code>button</code> element only for something that happens on the page, such as Copy. Use a link for anything with an address.</dd></div>
-      <div><dt>Colors</dt><dd>The background sets them: navy on a light page, near-white on a dark page, white in a hero, mint in GhostFleet’s hero.</dd></div>
-      <div><dt>States</dt><dd>Hover: the button gains an underline, and a link’s underline thickens. Focus: outline. Pressed: a <code>button</code> element with the <code>press</code> class, such as Copy, shrinks slightly. There is no disabled style. If an action is not available, leave it out and say when it will be.</dd></div>
-      <div><dt>Phone</dt><dd>The link wraps below the button when they do not fit on one line. Buttons do not stretch to full width.</dd></div>
-      <div><dt>Accessibility</dt><dd>Text links are always underlined, so color is never the only sign. The button is 50 px high.</dd></div>
-    </dl>
   </div>
 
-  <div class="ds-item" id="status">
-    <h3>Status label</h3>
-    <p>States how mature a tool is. Use it wherever a tool’s status appears: product heroes, home cards and the availability table. It is needed because a reader must recognize an unfinished tool at once, on any page. It uses the information color, because a project stage is a fact and not a fault.</p>
-    <div class="ds-demo" data-title="Status label" data-pad>
+  <div class="ds-item ruled" id="status">
+    <h3>Status</h3>
+    <p>The status of a tool is a bold phrase and a sentence that says what it means for the reader. It is text, with no label or icon around it. In an opener it is <code>p.status</code>.</p>
+    <div class="ds-demo" data-title="Status" data-css="body{padding:4px 24px 24px}">
       <script type="text/plain">
-<p><span class="status">Early stage</span> Evaluate it on a copy of your data first.</p>
-<p><span class="status unready">Pre-alpha</span> Not for production use.</p>
+<p class="status"><b>Early stage.</b> Evaluate it on a copy of your data first.</p>
+<p class="status"><b>Pre-alpha. Not for production use.</b> The schema and migration commands are still to be built.</p>
       </script>
     </div>
-    <table class="stack">
-      <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Applies to</th></tr></thead>
+    <div class="table-scroll" data-name="Status wording"><table class="stack">
+      <thead><tr><th scope="col" style="width:24%">Words</th><th scope="col" style="width:40%">Meaning</th><th scope="col">Used for</th></tr></thead>
       <tbody>
-        <tr><th scope="row" data-l="Label"><span class="status">Early stage</span></th><td data-l="Meaning">Can be installed and evaluated today.</td><td data-l="Applies to">tp-archiver, tp-tuner</td></tr>
-        <tr><th scope="row" data-l="Label"><span class="status unready">Pre-alpha</span></th><td data-l="Meaning">Not ready to evaluate. The outline is dashed.</td><td data-l="Applies to">GhostFleet</td></tr>
+        <tr><th scope="row" data-l="Words">Early stage</th><td data-l="Meaning">Can be installed and evaluated today.</td><td data-l="Used for">tp-archiver, tp-tuner</td></tr>
+        <tr><th scope="row" data-l="Words">Pre-alpha</th><td data-l="Meaning">Not ready for evaluation.</td><td data-l="Used for">GhostFleet</td></tr>
+        <tr><th scope="row" data-l="Words"><span class="supported">Supported today</span></th><td data-l="Meaning">Works in the current version.</td><td data-l="Used for">A database, a storage backend, a format or a command</td></tr>
+        <tr><th scope="row" data-l="Words"><span class="planned">Planned</span></th><td data-l="Meaning">Does not work yet. No date is given.</td><td data-l="Used for">The same, and every hollow or dashed part</td></tr>
+        <tr><th scope="row" data-l="Words">Current</th><td data-l="Meaning">The phase in progress.</td><td data-l="Used for">One phase of a roadmap, with <code class="nowrap">aria-current="step"</code></td></tr>
       </tbody>
-    </table>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For versions, features, categories or decoration. Do not add a level until a tool needs it.</dd></div>
-      <div><dt>Colors</dt><dd><code>--info</code> on <code>--info-bg</code>. The label brings its own background, so it stays readable on a mint card.</dd></div>
-      <div><dt>States</dt><dd>None. It is text, not a control.</dd></div>
-      <div><dt>Phone</dt><dd>The label never breaks across lines. The sentence after it wraps.</dd></div>
-      <div><dt>Accessibility</dt><dd>The word carries the meaning; the dashed outline only repeats it. In a hero, follow the label with a sentence that says what the status means for the reader.</dd></div>
-    </dl>
+    </table></div>
+    <p>The solid and hollow dots come from <code>.supported</code> and <code>.planned</code>. They always go under a heading or beside a word that says the same.</p>
   </div>
 
-  <div class="ds-item" id="cards">
-    <h3>Product cards</h3>
-    <p>One card for each tool on the home page: its mark, the name, one or two sentences and a link.</p>
-    <div class="ds-demo" data-title="Product cards" data-phone>
-      <script type="text/plain">
-<section class="band">
-  <h2>Focused tools for database operations</h2>
-  <div class="products">
-    <article>
-      <svg viewBox="50 61 240 218" width="132" height="120" fill="currentColor" aria-hidden="true"><path d="M54 65H190A40 40 0 0 1 230 105V123H54ZM54 141H230V199H54ZM110 217H286V235A40 40 0 0 1 246 275H110Z"/></svg>
-      <h3>tp-archiver <span class="status">Early stage</span></h3>
-      <p>Moves aged MySQL rows to object storage or disk as Parquet or JSONL. By default, rows are deleted only after the copy is verified.</p>
-      <p class="more"><a href="../tp-archiver/">Explore tp-archiver</a></p>
-    </article>
-    <article class="mint">
-      <svg viewBox="50 44 240 252" width="114" height="120" fill="currentColor" aria-hidden="true"><path d="M84 48H98A34 34 0 0 1 132 82V94H84ZM54 106H148A14 14 0 0 1 162 120A34 34 0 0 1 128 154H88A34 34 0 0 1 54 120ZM84 166H132V292H84ZM208 48H256V174H208ZM178 186H272A14 14 0 0 1 286 200A34 34 0 0 1 252 234H212A34 34 0 0 1 178 200ZM208 246H256V258A34 34 0 0 1 222 292H208Z"/></svg>
-      <h3>tp-tuner <span class="status">Early stage</span></h3>
-      <p>Analyzes PostgreSQL statistics, live or from Prometheus, and recommends settings with supporting evidence.</p>
-      <p class="more"><a href="../tp-tuner/">Explore tp-tuner</a></p>
-    </article>
-    <article class="ink">
-      <img src="../assets/ghostfleet-mark.svg?v=2" alt="" width="105" height="120">
-      <h3>GhostFleet <span class="status unready">Pre-alpha</span></h3>
-      <p>Designed to manage schema changes across many MySQL databases, with versioning, an audit trail and rollback plans.</p>
-      <p class="more"><a href="../ghostfleet/">Explore GhostFleet</a></p>
-    </article>
-  </div>
-</section>
-      </script>
+  <div class="ds-item ruled" id="facts">
+    <div class="cols">
+      <div>
+        <h3>Facts</h3>
+        <p>Short independent facts side by side. Each has a bold title and one or two sentences.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Markup.</b> No line break after the title, because it is a block.</li>
+        <li><b>Phone.</b> As many columns as fit at 15.625rem each, so one on a phone.</li>
+        <li><b>Accessibility.</b> Keep <code>role="list"</code>. Safari stops announcing a list when CSS removes its bullets.</li>
+      </ul>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For features or facts: use a fact list. Do not place cards on a tinted band, because the plain card has the same background and would disappear.</dd></div>
-      <div><dt>Variants</dt><dd>Plain, <code>mint</code> and <code>ink</code>. Each tool keeps its variant. A fourth tool would leave one card alone on a second row, so review the grid before adding one.</dd></div>
-      <div><dt>States</dt><dd>The card does not react to hover, because only its link can be clicked. Link focus is blue or mint on the plain card, navy on mint and white on dark.</dd></div>
-      <div><dt>Phone</dt><dd>One column from 1000 px down, with 24 px of padding.</dd></div>
-      <div><dt>Accessibility</dt><dd>Marks are hidden from screen readers, because the name follows. The link names its tool, because “Learn more” three times would be ambiguous in a list of links.</dd></div>
-    </dl>
-  </div>
-
-  <div class="ds-item" id="facts">
-    <h3>Fact list</h3>
-    <p>Three to five independent facts. Each starts with a short bold phrase, so the list can be scanned.</p>
-    <div class="ds-demo" data-title="Fact list" data-pad data-phone>
+    <div class="ds-demo" data-title="Facts" data-in="light tint">
       <script type="text/plain">
-<ul class="facts" role="list">
-  <li><b>No overlapping runs.</b> Each CronJob uses the Forbid concurrency policy. List a job under one schedule only.</li>
-  <li><b>Hardened pods.</b> Pods run as a non-root user with a read-only root filesystem and no added capabilities.</li>
-  <li><b>Automation-ready.</b> Logs are JSON. The exit code is 0 for success, 1 for a failed job and 2 for an invalid config.</li>
+<ul role="list" class="facts">
+  <li><b>Hardened pods</b>Non-root user, read-only root filesystem and no added capabilities.</li>
+  <li><b>Cloud identity</b>The service account accepts annotations, such as an EKS role.</li>
+  <li><b>Logs and exit codes</b>Logs are JSON. The exit code is 0 for success, 1 for a failed job and 2 for an invalid config.</li>
 </ul>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For steps in order, for facts with the same fields, which belong in a table, or for a short list inside a paragraph, which is a plain <code>ul</code>.</dd></div>
-      <div><dt>Phone</dt><dd>No change.</dd></div>
-      <div><dt>Accessibility</dt><dd>Keep <code>role="list"</code>. Safari stops announcing a list when its bullets are removed with CSS.</dd></div>
-    </dl>
   </div>
 
-  <div class="ds-item" id="notes">
-    <h3>Note</h3>
-    <p>Small text for the conditions behind a claim, directly below it. For example, how a benchmark was run.</p>
-    <div class="ds-demo" data-title="Note" data-pad>
+  <div class="ds-item ruled" id="terms">
+    <div class="cols">
+      <div>
+        <h3>Terms</h3>
+        <p>Rules one below another, each a bold term and its sentence. Often the aside of a heading, like the rules on this page.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Not for</b> steps in order, which are a route, or facts that share the same fields, which are a table.</li>
+      </ul>
+    </div>
+    <div class="ds-demo" data-title="Terms" data-in="light">
       <script type="text/plain">
+<div class="cols">
+  <div>
+    <h2>Fail-safe by design</h2>
+    <p>These are rules for the planned design.</p>
+  </div>
+  <ul role="list" class="terms aside">
+    <li><b>Single ownership.</b> One worker owns a migration at a time. A worker whose lease has been replaced cannot make changes.</li>
+    <li><b>Drift protection.</b> If a database does not match its expected schema, the migration is blocked by default.</li>
+  </ul>
+</div>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="ruled">
+    <div class="cols">
+      <div>
+        <h3>Ruled parts</h3>
+        <p>A divider with space above and below it, between two parts of one section. Add <code>.ruled</code> to <code>.cols</code>, <code>.two-up</code>, <code>.facts</code>, <code>.band-head</code> or a plain <code>div</code>.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>On a tint</b> the divider is darker. In a gate it is 3px and navy.</li>
+        <li><b>After a <code>.band-head</code></b> it has no top margin, because the heading already has space below it.</li>
+      </ul>
+    </div>
+    <div class="ds-demo" data-title="Ruled parts" data-in="light tint">
+      <script type="text/plain">
+<div class="ruled">
+  <h3>From Prometheus</h3>
+  <p>Add <code>--source prometheus</code> to the recommend command.</p>
+</div>
+<div class="ruled">
+  <h3>From local snapshots</h3>
+  <p>Snapshots are stored in a local SQLite file.</p>
+</div>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="notes">
+    <div class="cols">
+      <div>
+        <h3>Note</h3>
+        <p>Small text for the conditions behind a claim, directly below it. For example, how a benchmark was run.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Not for</b> warnings, or limits that change a decision. Those are normal text, before the action they affect.</li>
+        <li><b>Size.</b> 17px in <code>--soft</code>, at every width.</li>
+      </ul>
+    </div>
+    <div class="ds-demo" data-title="Note" data-in="light">
+      <script type="text/plain">
+<p>tp-archiver is source-available under <a href="https://github.com/tupora/tp-archiver/blob/main/LICENSE.md">FSL-1.1-ALv2</a>.</p>
 <p class="note">tp-archiver is an independent project. It contains no code from Percona Toolkit and is not affiliated with or endorsed by Percona.</p>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For warnings, data-loss risks or limits that change a reader’s decision. Those are normal text, placed before the action they affect.</dd></div>
-      <div><dt>Phone</dt><dd>No change. The text stays at 15 px.</dd></div>
-      <div><dt>Accessibility</dt><dd>It is an ordinary paragraph and is read in source order, so place it after the content it qualifies.</dd></div>
-    </dl>
   </div>
 
-  <div class="ds-item" id="phases">
-    <h3>Phase list</h3>
-    <p>A roadmap in order: a number, a name and a short description. The class <code>now</code> and the word “Current” mark the current phase.</p>
-    <div class="ds-demo" data-title="Phase list" data-pad data-phone>
-      <script type="text/plain">
-<ol class="phases" role="list" start="0">
-  <li class="now" aria-current="step"><b>Foundation</b><span><b>Current.</b> Build, storage, API and test groundwork. All of its planned issues are closed.</span></li>
-  <li><b>Schema foundation</b><span>Read a MySQL schema and give it a stable fingerprint. This is next.</span></li>
-  <li><b>Diff and versioning</b><span>Compare schemas, track versions and detect drift.</span></li>
-</ol>
-      </script>
+  <div class="ds-item ruled" id="tables">
+    <div class="cols">
+      <div>
+        <h3>Tables</h3>
+        <p>For facts that share the same fields. Every table is in a <code>.table-scroll</code> and needs no class of its own. <code>.plain</code> makes the row headers lighter, for a small table of one or two words in each cell.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Headers.</b> <code>scope</code> on every header, and the column widths on the <code>thead</code>.</li>
+        <li><b>Scrolling.</b> A table scrolls inside its own box when it does not fit. <code>site.js</code> then makes it a keyboard stop, with the name from <code>data-name</code>. Do not write <code>tabindex</code> yourself.</li>
+        <li><b>Phone.</b> A small table stays a table. Up to 700px, the dots in it are not shown, because the header says the same.</li>
+        <li><b>Rows as blocks.</b> <code>.stack</code> is for a table of short facts, such as the tables of tokens on this page. Up to 700px each row becomes a block, and each cell shows its <code>data-l</code> as a label, so it needs no second copy. For sentences to compare, use <a href="#cards">table cards</a>.</li>
+      </ul>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For instructions, or to promise dates. For how a tool works, use the architecture diagram.</dd></div>
-      <div><dt>Numbering</dt><dd>Starts at 1. Add <code>start="0"</code> to start at 0, as GhostFleet’s roadmap does. Other start values are not supported.</dd></div>
-      <div><dt>Phone</dt><dd>From 860 px down, the description moves below the name.</dd></div>
-      <div><dt>Accessibility</dt><dd>The word “Current” and the ring around the number mean the phase does not depend on color. <code>aria-current="step"</code> says the same to screen readers.</dd></div>
-    </dl>
-  </div>
-
-  <div class="ds-item" id="tables">
-    <h3>Tables</h3>
-    <p>For facts that share the same fields. The plain table needs no class. Add <code>stack</code> when cells hold sentences, plus <code>why</code> for problem and approach, or <code>compare</code> for alternatives.</p>
-    <h4>Comparison</h4>
-    <div class="ds-demo" data-title="Comparison table" data-pad data-phone>
+    <div class="ds-demo" data-title="Tables" data-in="light">
       <script type="text/plain">
-<table class="stack compare">
-  <thead>
-    <tr><th scope="col">Alternative</th><th scope="col">Better suited to</th><th scope="col">What tp-tuner does differently</th></tr>
-  </thead>
+<div class="table-scroll" data-name="Operating modes"><table class="plain">
+  <thead><tr><th scope="col" style="width:38%">Value of <code>mode</code></th><th scope="col" style="width:33%">Writes a copy</th><th scope="col" style="width:29%">Deletes rows</th></tr></thead>
   <tbody>
-    <tr>
-      <th scope="row" data-l="Alternative"><a href="https://github.com/jfcoz/postgresqltuner">postgresqltuner.pl</a></th>
-      <td data-l="Better for">A broad health check that also covers the operating system, indexes and users.</td>
-      <td data-l="tp-tuner">Recommends a specific value for each setting, and can analyze a chosen time window.</td>
-    </tr>
-    <tr>
-      <th scope="row" data-l="Alternative"><a href="https://pganalyze.com/docs">pganalyze</a></th>
-      <td data-l="Better for">Continuous monitoring with stored history and alerts, as a paid product.</td>
-      <td data-l="tp-tuner">Runs on demand from the command line and keeps its snapshots in a local file. It has no web interface or alerts.</td>
-    </tr>
-  </tbody>
-</table>
-      </script>
-    </div>
-    <h4>Problem and approach</h4>
-    <div class="ds-demo" data-title="Problem and approach table" data-pad data-phone>
-      <script type="text/plain">
-<table class="stack why">
-  <thead>
-    <tr><th scope="col">Engineering problem</th><th scope="col">How tp-archiver addresses it</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td data-l="Problem"><b>Deleting before the copy is proven.</b> If an export is incomplete and the delete runs anyway, the data is lost.</td>
-      <td data-l="Approach">In the default archive mode, reads each file back and compares its checksum before deleting any row in that chunk.</td>
-    </tr>
-  </tbody>
-</table>
-      </script>
-    </div>
-    <h4>Plain</h4>
-    <div class="ds-demo" data-title="Plain table" data-pad data-phone>
-      <script type="text/plain">
-<table>
-  <thead>
-    <tr><th scope="col">Mode</th><th scope="col">Writes a copy</th><th scope="col">Deletes rows</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row"><code>archive</code></th><td>Yes</td><td>Yes</td></tr>
+    <tr><th scope="row"><code>archive</code>, the default</th><td>Yes</td><td>Yes</td></tr>
     <tr><th scope="row"><code>copy</code></th><td>Yes</td><td>No</td></tr>
-    <tr><th scope="row"><code>purge</code></th><td>No</td><td>Yes</td></tr>
+    <tr><th scope="row"><code>purge</code></th><td><b>No</b></td><td>Yes</td></tr>
   </tbody>
-</table>
-      </script>
-    </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For layout, or for a single column of facts. Leave out <code>stack</code> when every cell is a word or two: a small table stays easier to compare on a phone.</dd></div>
-      <div><dt>States</dt><dd>None. Rows do not react to hover, because they cannot be clicked.</dd></div>
-      <div><dt>Phone</dt><dd>From 860 px down, a <code>stack</code> table shows each row as a block, with labels from <code>data-l</code>. Every cell needs that attribute. Keep each label under 12 characters so it fits its 120 px column.</dd></div>
-      <div><dt>Accessibility</dt><dd>Give headers <code>scope="col"</code>. Use <code>&lt;th scope="row"&gt;</code> for a cell that names its row. An empty corner cell needs hidden text: <code>&lt;span class="hide"&gt;Kind&lt;/span&gt;</code>. The stacked form changes how cells are displayed, and some screen readers may then stop announcing them as a table, so each cell must make sense with its label alone.</dd></div>
-    </dl>
-  </div>
+</table></div>
 
-  <div class="ds-item" id="benchmark">
-    <h3>Benchmark table</h3>
-    <p>Compares measured values. Each bar repeats the number printed above it, on one shared scale.</p>
-    <div class="ds-demo" data-title="Benchmark table" data-pad data-phone>
-      <script type="text/plain">
-<table class="bench">
-  <thead>
-    <tr><th scope="col">Job</th><th scope="col">tp-archiver</th><th scope="col">pt-archiver</th></tr>
-  </thead>
+<div class="table-scroll" data-name="Compatibility"><table>
+  <thead><tr><th scope="col" style="width:22%">Kind</th><th scope="col" style="width:41%">Supported today</th><th scope="col" style="width:37%">Planned</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Purge the oldest 10%</th><td>12.4 s<i style="--w:69%"></i></td><td>15.1 s<i style="--w:84%"></i></td></tr>
-    <tr><th scope="row">Archive the oldest 10%</th><td>14.6 s<i style="--w:81%"></i></td><td>17.1 s<i style="--w:95%"></i></td></tr>
+    <tr><th scope="row">Databases</th><td><span class="supported">MySQL and compatible servers</span></td><td><span class="planned">PostgreSQL, SQL Server, MongoDB</span></td></tr>
+    <tr><th scope="row">Formats</th><td><span class="supported">Parquet, JSONL, gzipped JSONL</span></td><td><span class="planned">Client-side encryption</span></td></tr>
   </tbody>
-</table>
-<p class="note">Tupora’s own benchmark: fastest setup of each tool with one worker or process, median of three runs, 5 million rows, MySQL 8.4 and pt-archiver 3.7.2 on one idle machine. Archives were written to local disk as text. S3 and replication lag were not tested.</p>
+</table></div>
       </script>
     </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For estimates, for values with different units, or without a note on how they were measured. If the other tool wins a test, say so in the text beside the table.</dd></div>
-      <div><dt>Scale</dt><dd>Set <code>--w</code> to the value divided by one fixed maximum for the whole table. This table uses 18 s, so 12.4 s is 69%. Bars always start at zero. The first value column uses <code>--chart-1</code> and is always the Tupora tool.</dd></div>
-      <div><dt>Phone</dt><dd>Stays a table. Each value column is 31% wide.</dd></div>
-      <div><dt>Accessibility</dt><dd>The number is always printed and the bar has no text of its own, so nothing is lost without it.</dd></div>
-    </dl>
   </div>
 
-  <div class="ds-item" id="code">
-    <h3>Code and output</h3>
-    <p>A code block holds something the reader will run or save. An output block shows what a tool prints.</p>
-    <div class="ds-demo" data-title="Code and output" data-pad data-phone>
+  <div class="ds-item ruled" id="cards">
+    <div class="cols">
+      <div>
+        <h3>Table cards</h3>
+        <p>A table with sentences in its cells is followed directly by <code>.table-cards</code>, with the same facts. Up to 700px the cards replace the table. On a wider screen, choose the phone width above the example to see them.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Two copies.</b> A change to the table must also go into the cards. Only one of the two is shown and read out.</li>
+        <li><b>Labels.</b> The <code>&lt;b&gt;</code> in a card repeats the column header.</li>
+        <li><b>Alternatives.</b> Name what each one is better at first, then the difference.</li>
+      </ul>
+    </div>
+    <div class="ds-demo" data-title="Table cards" data-in="light">
       <script type="text/plain">
-<pre><code>tp-tuner inspect prod
-tp-tuner recommend prod --ram 8GB --cpus 4 --storage ssd</code></pre>
-<p>The report names the evidence for each recommendation:</p>
-<pre class="output"><code>max_wal_size: checkpoints are requested before
-checkpoint_timeout, so WAL fills up too fast
-  evidence: pg_stat_checkpointer.num_requested = 40
-            (since server start 72h0m0s ago)</code></pre>
-      </script>
-    </div>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>For a single command, setting or file name in a sentence: use inline <code>code</code>. Do not put a prompt character such as <code>$</code> in a code block, because it would be copied.</dd></div>
-      <div><dt>Copy button</dt><dd><code>site.js</code> adds it to every <code>pre</code> except <code>output</code>. Write only the <code>pre</code>.</dd></div>
-      <div><dt>States</dt><dd>After a click, the button reads “Copied” for two seconds. If the browser blocks copying, the text is selected and the button reads “Selected”. Hover: underline. Focus: white outline.</dd></div>
-      <div><dt>Phone</dt><dd>Long lines scroll inside the block. Break long commands with a backslash so the first line shows what runs.</dd></div>
-      <div><dt>Accessibility</dt><dd>A block that scrolls can be focused, so it can be scrolled with the arrow keys. <code>site.js</code> adds the tab stop and a name only while the block overflows. Commands and output must be real: run them before publishing.</dd></div>
-    </dl>
+<div class="table-scroll" data-name="Comparison of alternatives">
+  <table>
+    <thead><tr><th scope="col" style="width:20%">Alternative</th><th scope="col" style="width:38%">Better suited to</th><th scope="col" style="width:42%">What tp-tuner does differently</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="https://github.com/jfcoz/postgresqltuner">postgresqltuner.pl</a></th><td>A broad health check that also covers the operating system, indexes and users.</td><td>Recommends a specific value for each setting, and can analyze a chosen time window.</td></tr>
+      <tr><th scope="row"><a href="https://pganalyze.com/docs">pganalyze</a></th><td>Continuous monitoring with stored history and alerts, as a paid product.</td><td>Runs on demand from the command line and keeps its snapshots in a local file. It has no web interface or alerts.</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="table-cards">
+  <div>
+    <h3><a href="https://github.com/jfcoz/postgresqltuner">postgresqltuner.pl</a></h3>
+    <p><b>Better suited to</b>A broad health check that also covers the operating system, indexes and users.</p>
+    <p><b>What tp-tuner does differently</b>Recommends a specific value for each setting, and can analyze a chosen time window.</p>
   </div>
-
-  <div class="ds-item" id="architecture">
-    <h3>Architecture diagram</h3>
-    <p>Shows how a tool works as three to six numbered steps beside an SVG drawing. <code>motion.js</code> plays the steps and highlights the parts that take part in each one.</p>
-    <div class="ds-demo" data-title="Architecture diagram" data-phone>
-      <script type="text/plain">
-<section class="band arch" id="how" data-scene="How tp-tuner works">
-  <h2>How tp-tuner works</h2>
-  <p class="lead">This example follows <code>random_page_cost</code> on a server with SSD storage.</p>
-  <div class="arch-body">
-    <div>
-      <svg viewBox="0 0 560 338" role="img" aria-label="Architecture: tp-tuner reads settings and statistics from PostgreSQL, applies its rules and limits, and prints a report that recommends moving random_page_cost from 4 to 2.">
-        <path class="edge" data-on="1" d="M280 62v36m-8-8 8 8 8-8"/>
-        <path class="edge" data-on="3" d="M280 236v36m-8-8 8 8 8-8"/>
-
-        <rect class="node" data-on="1" x="1" y="1" width="558" height="56" rx="16"/>
-        <text x="20" y="36">PostgreSQL</text>
-
-        <rect class="node" data-on="1 2 3" x="1" y="105" width="558" height="126" rx="16"/>
-        <text x="20" y="141">tp-tuner</text>
-        <rect class="chip" data-on="2" x="20" y="162" width="250" height="48" rx="16"/><text class="small mid" x="145" y="192">Rules</text>
-        <rect class="chip" data-on="2" x="290" y="162" width="250" height="48" rx="16"/><text class="small mid" x="415" y="192">Limits</text>
-
-        <rect class="node" data-on="3" x="1" y="279" width="558" height="56" rx="16"/>
-        <text x="20" y="314">Report</text>
-        <text class="end show" data-on="3" data-wait="arrive" x="540" y="314">random_page_cost: 4 → <tspan class="value">2</tspan></text>
-
-        <circle class="packet" data-on="1" data-path="280,50 280,112" r="9"/>
-        <circle class="packet" data-on="3" data-path="280,224 280,286" r="9"/>
-      </svg>
-    </div>
-    <ol class="stages" role="list">
-      <li><b>Read</b>Connects to PostgreSQL and reads its settings and statistics. Here, <code>random_page_cost</code> is 4.</li>
-      <li data-time="9000"><b>Apply rules and limits</b>For SSD storage, the target is 1.1. Each numeric change is held between half and double the current value, so this run stops at 2.</li>
-      <li><b>Report</b>Prints the recommendation with its evidence. The server is not changed.</li>
-    </ol>
-  </div>
-</section>
-      </script>
-    </div>
-    <h4>Drawing parts</h4>
-    <table class="stack">
-      <thead><tr><th scope="col">Class</th><th scope="col">Draws</th></tr></thead>
-      <tbody>
-        <tr><th scope="row" data-l="Class"><code>node</code>, <code>chip</code></th><td data-l="Draws">A system, and a part inside it. Add <code>maybe</code> to a node for an optional system, which gets a dashed outline.</td></tr>
-        <tr><th scope="row" data-l="Class"><code>edge</code></th><td data-l="Draws">A connection with an arrowhead.</td></tr>
-        <tr><th scope="row" data-l="Class"><code>row</code>, <code>old</code>, <code>empty</code></th><td data-l="Draws">Table rows: kept, selected and removed.</td></tr>
-        <tr><th scope="row" data-l="Class"><code>value</code>, <code>tick</code>, <code>stop</code></th><td data-l="Draws">A result, a passed check and a blocked action.</td></tr>
-        <tr><th scope="row" data-l="Class"><code>small</code>, <code>mid</code>, <code>end</code></th><td data-l="Draws">Text: secondary, centered and right-aligned.</td></tr>
-        <tr><th scope="row" data-l="Class"><code>show</code>, <code>late</code>, <code>fades</code></th><td data-l="Draws">Visible only during its steps; also hidden when scripts are off; dimmed during its steps.</td></tr>
-        <tr><th scope="row" data-l="Class"><code>packet</code></th><td data-l="Draws">A dot that travels along <code>data-path</code>.</td></tr>
-      </tbody>
-    </table>
-    <dl class="ds-spec">
-      <div><dt>Do not use</dt><dd>More than once on a page, or for a process that one sentence explains. If the design is not built yet, say so in the introduction and write the heading in the future tense: “How GhostFleet will work”.</dd></div>
-      <div><dt>Attributes</dt><dd><code>data-scene</code> on the section starts the player and names its controls. <code>data-on</code> lists the steps in which a part is active. <code>data-wait</code> delays it. <code>data-path</code> gives the points a packet passes. <code>data-time</code> on a step makes it last longer: allow about 300 ms per word when a step has more than 14 words. The <a href="../motion/#diagram">motion guide</a> explains each one.</dd></div>
-      <div><dt>States</dt><dd>The current step has a mint marker and white text. Hover: the step name is underlined. Selecting a step stops the playback. One button switches between “Pause animation” and “Play animation”, and “Replay” starts again from the first step.</dd></div>
-      <div><dt>Phone</dt><dd>The drawing moves above the steps, and its text is set larger to stay readable. On tall phones it stays in view while the steps scroll. Leave room for that larger text when drawing: check it at 375 px.</dd></div>
-      <div><dt>Accessibility</dt><dd>The drawing needs an <code>aria-label</code> that describes the whole flow. Steps become buttons, and the current one has <code>aria-current="step"</code>. When reduced motion is requested, playback does not start by itself and the diagram opens on its last step. Without scripts, the drawing and the list still read as a finished diagram.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="band" id="template">
-  <h2>New product page</h2>
-  <p class="lead">Copy the head and the body into <code>product-name/index.html</code>, and replace everything in square brackets. Then add the tool to the navigation and footer of every page, and to the cards and the availability table on the home page.</p>
-  <ul class="facts" role="list" style="margin-top:var(--space-8)">
-    <li><b>Required, in this order.</b> Hero, why we built it, how it works, choosing the right approach, get started, compatibility, license.</li>
-    <li><b>Optional.</b> A benchmark, deployment, evidence or a roadmap. Place them between “Choosing the right approach” and “Compatibility”. For a tool that cannot be used yet, a roadmap replaces “Get started”.</li>
-    <li><b>Backgrounds.</b> Alternate plain and tinted bands. The diagram band is navy.</li>
-    <li><b>Styles and scripts.</b> Load the four stylesheets in the order shown: colors, typography, motion, components. <code>site.js</code> adds the Copy buttons and <code>motion.js</code> plays the diagram.</li>
-  </ul>
-
-  <div class="ds-item">
-    <h3>Head</h3>
-    <div class="ds-head">
-      <details>
-        <summary>HTML</summary>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-&lt;title&gt;[tool]: [what it does in a few words] | Tupora&lt;/title&gt;
-&lt;meta name="description" content="[What it does, with which database. State the status if it is pre-alpha.]"&gt;
-&lt;link rel="canonical" href="https://tupora.github.io/[tool]/"&gt;
-&lt;meta property="og:type" content="website"&gt;
-&lt;meta property="og:url" content="https://tupora.github.io/[tool]/"&gt;
-&lt;meta property="og:title" content="[tool]"&gt;
-&lt;meta property="og:description" content="[One sentence]"&gt;
-&lt;meta name="theme-color" content="#0B1747"&gt;
-&lt;link rel="icon" href="../assets/[tool]-icon.svg" type="image/svg+xml"&gt;
-&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
-&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
-&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;amp;display=swap"&gt;
-&lt;!-- Add the same ?v= number as the other product pages --&gt;
-&lt;link rel="stylesheet" href="../design-system/color/colors.css"&gt;
-&lt;link rel="stylesheet" href="../design-system/identity/typography.css"&gt;
-&lt;link rel="stylesheet" href="../design-system/motion/motion.css"&gt;
-&lt;link rel="stylesheet" href="../design-system/website/components.css"&gt;
-&lt;script src="../site.js" defer&gt;&lt;/script&gt;
-&lt;script src="../design-system/motion/motion.js" defer&gt;&lt;/script&gt;
-&lt;/head&gt;</code></pre>
-      </details>
-    </div>
-  </div>
-
-  <div class="ds-item">
-    <h3>Body</h3>
-    <div class="ds-demo" data-title="Product page template" data-phone>
-      <script type="text/plain">
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<div class="hero product band">
-  <header>
-    <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Main">
-      <a href="../tp-archiver/">tp-archiver</a>
-      <a href="../tp-tuner/">tp-tuner</a>
-      <a href="../ghostfleet/">GhostFleet</a>
-      <a href="./" aria-current="page">[tool]</a>
-      <a href="https://github.com/tupora">GitHub</a>
-    </nav>
-  </header>
-  <div class="pair">
-    <div>
-      <h1>[tool]</h1>
-      <p>[What it does, for which database, in one or two sentences.]</p>
-      <p><span class="status">Early stage</span> [What that means for someone trying it.]</p>
-      <p class="actions"><a class="button" href="#start">Get started</a> <a href="https://github.com/tupora/">View on GitHub</a></p>
-    </div>
-    <!-- Replace with a figure of the tool's real result. Describe it in aria-label. -->
-    <svg viewBox="0 0 560 240" role="img" aria-label="[What the figure shows]">
-      <rect x="2" y="2" width="556" height="236" rx="16" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/>
-      <text x="280" y="126" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#fff">[Figure]</text>
-    </svg>
+  <div>
+    <h3><a href="https://pganalyze.com/docs">pganalyze</a></h3>
+    <p><b>Better suited to</b>Continuous monitoring with stored history and alerts, as a paid product.</p>
+    <p><b>What tp-tuner does differently</b>Runs on demand from the command line and keeps its snapshots in a local file. It has no web interface or alerts.</p>
   </div>
 </div>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="benchmark">
+    <div class="cols">
+      <div>
+        <h3>Benchmark table</h3>
+        <p>Compares measured values. Each bar repeats the number above it, on one shared scale.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Scale.</b> <code>--w</code> is the value divided by one maximum, the same for all tables that are compared. Here it is 26 seconds, so 12.4 s is 47.7%. Bars start at zero.</li>
+        <li><b>Columns.</b> The Tupora tool comes first, with solid bars. The other tool has outlined bars.</li>
+        <li><b>Conditions.</b> A note says how the values were measured. If the other tool wins a test, the text beside the table says so.</li>
+      </ul>
+    </div>
+    <div class="ds-demo" data-title="Benchmark table" data-in="light">
+      <script type="text/plain">
+<div class="table-scroll" data-name="Fastest setup of each tool"><table class="bench">
+  <thead><tr><th scope="col">Job</th><th scope="col">tp-archiver</th><th scope="col">pt-archiver</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Purge the oldest 10%</th><td><b>12.4 s</b><i style="--w:47.7%"></i></td><td><b>15.1 s</b><i style="--w:58.1%"></i></td></tr>
+    <tr><th scope="row">Archive the oldest 10%</th><td><b>14.6 s</b><i style="--w:56.2%"></i></td><td><b>17.1 s</b><i style="--w:65.8%"></i></td></tr>
+  </tbody>
+</table></div>
+<p>pt-archiver was faster in all four tests that walked the date index.</p>
+<p class="note">Tupora’s own benchmark, one worker or process, median of three runs. The tests used 5 million rows, MySQL 8.4 and pt-archiver 3.7.2 on one idle machine. Archives were written to local disk as text. S3 and replication lag were not tested. <a href="https://github.com/tupora/tp-archiver/pull/1">View the method and full results</a></p>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="commands">
+    <div class="cols">
+      <div>
+        <h3>Commands</h3>
+        <p>A command on the left, and what it does or needs on the right. The command that does the work runs across the page on mint, so everything before it is preparation.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Lines.</b> Each line is a <code>&lt;code&gt;</code> of its own. A continued line is <code>&lt;code class="in"&gt;</code>. Add <code>&lt;wbr&gt;</code> where a long value may break.</li>
+        <li><b>Copy.</b> <code>site.js</code> adds the copy icon and joins the lines. Write no prompt character, because it would be copied.</li>
+        <li><b>Order.</b> The safest command first. Say what a command deletes or changes beside it.</li>
+        <li><b>Phone.</b> The note moves below its command, and long commands wrap.</li>
+      </ul>
+    </div>
+    <div class="ds-demo ds-wide" data-title="Commands">
+      <script type="text/plain">
+<section class="band light tint open">
+  <div class="commands inner">
+    <div class="command cols">
+      <pre><code><span>export TP_MYSQL_DSN=<wbr>'user:password<wbr>@tcp(localhost:3306)/shop'</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">S3 credentials come from <code>AWS_ACCESS_KEY_ID</code> and <code>AWS_SECRET_ACCESS_KEY</code>, or from the workload’s IAM role.</p>
+    </div>
+    <div class="command cols">
+      <pre><code><span>tp-archiver validate</span><i class="leader" aria-hidden="true"></i></code><code>tp-archiver run -dry-run orders</code></pre>
+      <p class="aside">Check the file, then do a dry run. A dry run needs the S3 credentials too, because it reads the job’s state from the bucket.</p>
+    </div>
+  </div>
+  <div class="command run cols on-mint">
+    <pre><code><span>tp-archiver run orders</span><i class="leader" aria-hidden="true"></i></code></pre>
+    <p class="aside">Runs the job. In archive mode, this deletes each chunk’s rows from MySQL after its copy is verified.</p>
+  </div>
+  <div class="commands inner">
+    <div class="command cols">
+      <pre><code><span>tp-archiver status</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside"><code>tp-archiver tui</code> opens a terminal dashboard.</p>
+    </div>
+  </div>
+</section>
+      </script>
+    </div>
+  </div>
+
+  <div class="ds-item ruled" id="code">
+    <div class="cols">
+      <div>
+        <h3>Files and output</h3>
+        <p>A <code>pre</code> on its own is a file to save, and gets a Copy button. <code>pre.output</code> is what a tool prints, or a part of a file, and gets none.</p>
+      </div>
+      <ul role="list" class="terms aside">
+        <li><b>Name.</b> <code>data-name</code> names the block for screen readers when it scrolls.</li>
+        <li><b>Copy.</b> The button reads “Copied” for two seconds. If the browser blocks copying, the text is selected and the button reads “Selected”.</li>
+        <li><b>True.</b> Show only files, commands and output that are real. Run them before publishing.</li>
+        <li><b>In a sentence</b> a command, setting or file name is a <code>code</code>.</li>
+      </ul>
+    </div>
+    <div class="ds-demo" data-title="Files and output" data-in="light">
+      <script type="text/plain">
+<pre data-name="Part of a job file"><code>jobs:
+  - name: orders
+    mode: archive
+    source:
+      driver: mysql
+      dsn_env: TP_MYSQL_DSN
+      table: orders</code></pre>
+
+<div class="command cols">
+  <pre class="output"><code><span><b>max_wal_size:</b> checkpoints are requested before</span><i class="leader" aria-hidden="true"></i></code><code>checkpoint_timeout, so WAL fills up too fast</code></pre>
+  <p class="aside">A setting, and the reason to change it.</p>
+</div>
+      </script>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="template">
+  <div class="cols">
+    <div>
+      <h2>New tool page</h2>
+      <p class="lead">Save the template as <code>tool-name/index.html</code> and replace everything in square brackets. It loads the four stylesheets in their order, and the two scripts.</p>
+    </div>
+    <ul role="list" class="terms aside">
+      <li><b>Sections.</b> Opener with the status, wired drawing, route with the reason the tool was built, alternatives, get started, compatibility, license.</li>
+      <li><b>Optional.</b> Evidence or a benchmark beside the alternatives, and deployment after Get started. For a tool that cannot be used yet, a roadmap takes the place of Get started.</li>
+      <li><b>Line.</b> The template uses the white line of <span class="nowrap">tp-archiver</span>. A new tool needs its own <code>.line-</code> class in <code>components.css</code>.</li>
+      <li><b>Drawing.</b> Start each wire 12px after its line of the file. Make the highlight wider than its text by 12px on each side, or by 10px in the medium arrangement.</li>
+      <li><b>Then</b> add the tool to the header and footer of every page, and on the home page to the map, the lines of the tools and the table of what is supported.</li>
+      <li><b>Version.</b> Use the same <code>?v=</code> number as the other pages.</li>
+    </ul>
+  </div>
+  <div class="ds-demo ds-wide" data-title="Page template">
+    <script type="text/plain">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[tool]: [what it does in a few words] | Tupora</title>
+<meta name="description" content="[What it does, and with which database. Say so if it is pre-alpha.]">
+<link rel="canonical" href="https://tupora.github.io/[tool]/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tupora.github.io/[tool]/">
+<meta property="og:title" content="[tool]">
+<meta property="og:description" content="[One sentence]">
+<meta name="theme-color" content="#0B1747">
+<!-- Replace with the icon of the tool -->
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../design-system/color/colors.css?v=4">
+<link rel="stylesheet" href="../design-system/identity/typography.css?v=4">
+<link rel="stylesheet" href="../design-system/motion/motion.css?v=4">
+<link rel="stylesheet" href="../design-system/website/components.css?v=4">
+<script src="../site.js?v=4" defer><\/script>
+<script src="../design-system/motion/motion.js?v=4" defer><\/script>
+</head>
+<body class="on-navy line-archiver">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="../">[[logo 30 38]]<span>Tupora</span></a>
+  <nav aria-label="Main">
+    <a href="../tp-archiver/">tp-archiver</a>
+    <a href="../tp-tuner/">tp-tuner</a>
+    <a href="../ghostfleet/">GhostFleet</a>
+    <a href="./" aria-current="page">[tool]</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</header>
 
 <main id="main">
-<section class="band" id="why">
-  <h2>Why we built [tool]</h2>
-  <p class="lead">[The engineering problem, and why it is hard to handle by hand.]</p>
-  <table class="stack why">
-    <thead><tr><th scope="col">Engineering problem</th><th scope="col">How [tool] addresses it</th></tr></thead>
-    <tbody>
-      <tr>
-        <td data-l="Problem"><b>[Problem in a few words.]</b> [What goes wrong.]</td>
-        <td data-l="Approach">[What the tool does about it today.]</td>
-      </tr>
-    </tbody>
-  </table>
+<section class="opener cols">
+  <div>
+    <div class="tool-name" style="--mark:clamp(48px,5.8vw,83px)">
+      <!-- Replace with the mark of the tool -->
+      <svg viewBox="0 0 80 80" width="83" height="83" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6" d="M4 4H76V76H4Z"/></svg>
+      <h1>[tool]</h1>
+    </div>
+    <p class="status"><b>Early stage.</b> [What that means for someone who tries it.]</p>
+  </div>
+  <div class="aside">
+    <p>[What it does, for which database, in one or two sentences.]</p>
+    <p class="actions"><a class="button" href="#start">Get started</a> <a href="https://github.com/tupora/[tool]">View on GitHub</a></p>
+  </div>
 </section>
 
-<section class="band arch" id="how" data-scene="How [tool] works">
-  <h2>How [tool] works</h2>
-  <p class="lead">[The flow in one or two sentences.]</p>
-  <div class="arch-body">
-    <div>
-      <svg viewBox="0 0 560 164" role="img" aria-label="Architecture: [the whole flow, in words]">
-        <path class="edge" data-on="2" d="M280 62v36m-8-8 8 8 8-8"/>
-        <rect class="node" data-on="1" x="1" y="1" width="558" height="56" rx="16"/>
-        <text x="20" y="36">[Source]</text>
-        <rect class="node" data-on="1 2" x="1" y="105" width="558" height="56" rx="16"/>
-        <text x="20" y="140">[tool]</text>
-        <circle class="packet" data-on="2" data-path="280,50 280,112" r="9"/>
-      </svg>
-    </div>
-    <ol class="stages" role="list">
-      <li><b>[Step]</b>[What happens, and what stops it.]</li>
-      <li><b>[Step]</b>[What happens next.]</li>
+<!-- The config, wired to the route: 1200px wide from 1264, 932px wide from 1000, and a list below that.
+     Every stop sits on the center of a line of the file, and stops are three lines apart. -->
+<section class="scene" id="config" data-scene="Route of [tool]" data-play="once" data-rest="drawing">
+  <h2>[What the file is, and what the mint line of it decides]</h2>
+
+  <div class="figure wide" style="height:264px">
+    <svg viewBox="0 0 1200 264" width="1200" height="264" aria-hidden="true">
+      <path class="track" d="M824 48V144"/><path class="track unlit" d="M824 144V240"/><path class="track done lit" data-on="2 3" data-wait="arrive" d="M824 144V240"/>
+      <path class="bar fault" d="M840 171H869M871 160V182"/>
+      <circle class="packet" data-on="3" data-path="824,171 824,240" r="9"/>
+      <g class="halo"><circle cx="824" cy="48" r="19"/><circle cx="824" cy="240" r="19"/></g>
+      <path class="wire" data-on="1" d="M172 48H812"/>
+      <path class="wire done" data-on="2" d="M234 144H808"/>
+      <path class="wire" data-on="3" d="M184 240H812"/>
+      <circle class="packet" data-on="1" data-wait="state" data-path="185,48 824,48" r="9"/><circle class="packet done" data-on="2" data-path="234,144 824,144" r="9"/>
+      <circle class="stop" cx="824" cy="48" r="13"/>
+      <circle class="stop unlit" cx="824" cy="240" r="13"/><circle class="stop done show" data-on="2 3" data-wait="1800" cx="824" cy="240" r="13"/>
+      <rect class="signal" x="805" y="125" width="38" height="65" rx="5"/><circle class="stop unlit" cx="824" cy="144" r="10"/><circle class="stop done show" data-on="2 3" data-wait="arrive" cx="824" cy="144" r="10"/><path class="check late mark" data-on="2 3" data-wait="arrive" stroke-width="3" d="M818.9 144.4L822.7 148.2L829.1 140.2"/><circle class="stop fault" cx="824" cy="171" r="10"/>
+    </svg>
+    <span class="highlight line" data-on="2" aria-hidden="true" style="left:-12px;top:129px;width:246px;height:30px"></span>
+    <pre><code><span class="line"><span class="key"># [tool].yaml</span></span>
+<span class="line" data-on="1"><span class="key">name:</span> example</span>
+<span class="line"><span class="key">source:</span>
+  <span class="key">driver:</span> [driver]</span>
+<b>[setting]: [value]</b>
+<span class="line"><span class="key">target:</span>
+  <span class="key">driver:</span> [driver]</span>
+<span class="line" data-on="3">  <span class="key">path:</span> [path]</span></code></pre>
+    <ol role="list" class="stages" aria-label="The route of [tool]" style="--x:886px">
+      <li class="line" data-on="1" data-time="2600" style="top:30px"><b>[Start]</b>[A short caption]</li>
+      <li class="line" data-on="2" data-time="3200" style="top:126px"><b>[Check]</b><span class="fault">[What a failure does]</span></li>
+      <li class="line" data-on="3" data-time="2600" style="top:222px"><b>[Finish]</b>[A short caption]</li>
     </ol>
   </div>
+
+  <div class="figure medium" style="height:232px">
+    <svg viewBox="0 0 932 232" width="932" height="232" aria-hidden="true">
+      <path class="track" d="M642 42V126"/><path class="track unlit" d="M642 126V210"/><path class="track done lit" data-on="2 3" data-wait="arrive" d="M642 126V210"/>
+      <path class="bar fault" d="M658 153H677M679 142V164"/>
+      <circle class="packet" data-on="3" data-path="642,153 642,210" r="9"/>
+      <g class="halo"><circle cx="642" cy="42" r="19"/><circle cx="642" cy="210" r="19"/></g>
+      <path class="wire" data-on="1" d="M140 42H630"/>
+      <path class="wire done" data-on="2" d="M187 126H626"/>
+      <path class="wire" data-on="3" d="M150 210H630"/>
+      <circle class="packet" data-on="1" data-wait="state" data-path="153,42 642,42" r="9"/><circle class="packet done" data-on="2" data-path="187,126 642,126" r="9"/>
+      <circle class="stop" cx="642" cy="42" r="13"/>
+      <circle class="stop unlit" cx="642" cy="210" r="13"/><circle class="stop done show" data-on="2 3" data-wait="1800" cx="642" cy="210" r="13"/>
+      <rect class="signal" x="623" y="107" width="38" height="65" rx="5"/><circle class="stop unlit" cx="642" cy="126" r="10"/><circle class="stop done show" data-on="2 3" data-wait="arrive" cx="642" cy="126" r="10"/><path class="check late mark" data-on="2 3" data-wait="arrive" stroke-width="3" d="M636.9 126.4L640.7 130.2L647.1 122.2"/><circle class="stop fault" cx="642" cy="153" r="10"/>
+    </svg>
+    <span class="highlight line" data-on="2" aria-hidden="true" style="left:-10px;top:113px;width:197px;height:26px"></span>
+    <pre><code><span class="line"><span class="key"># [tool].yaml</span></span>
+<span class="line" data-on="1"><span class="key">name:</span> example</span>
+<span class="line"><span class="key">source:</span>
+  <span class="key">driver:</span> [driver]</span>
+<b>[setting]: [value]</b>
+<span class="line"><span class="key">target:</span>
+  <span class="key">driver:</span> [driver]</span>
+<span class="line" data-on="3">  <span class="key">path:</span> [path]</span></code></pre>
+    <ol role="list" class="stages" aria-label="The route of [tool]" style="--x:694px">
+      <li class="line" data-on="1" data-time="2600" style="top:24px"><b>[Start]</b>[A short caption]</li>
+      <li class="line" data-on="2" data-time="3200" style="top:108px"><b>[Check]</b><span class="fault">[What a failure does]</span></li>
+      <li class="line" data-on="3" data-time="2600" style="top:192px"><b>[Finish]</b>[A short caption]</li>
+    </ol>
+  </div>
+
+  <ol role="list" class="figure narrow stages stop-list" aria-label="The route of [tool], with the config lines for each stop">
+    <li data-time="2600">
+      <span class="track" aria-hidden="true" style="top:1rem"></span>
+      <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="1" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+      <div class="stop-line line" data-on="1"><b>[Start]</b><span>[A short caption]</span></div>
+      <pre class="file-lines line" data-on="1"><code><span class="key">name:</span> example</code></pre>
+    </li>
+    <li data-time="3200">
+      <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span><span class="track unlit" aria-hidden="true" style="top:1rem"></span><span class="track done lit" data-on="2 3" data-wait="arrive" aria-hidden="true" style="top:1rem"></span>
+      <svg viewBox="0 0 54 110" width="54" height="110" aria-hidden="true"><path class="wire done" data-on="2" d="M14 16L43 50H52"/><path class="bar fault" d="M14 84H44M46 73V95"/><rect class="signal" x="0" y="1" width="28" height="98" rx="5"/><circle class="stop unlit" cx="14" cy="16" r="8"/><circle class="stop done show" data-on="2 3" data-wait="arrive" cx="14" cy="16" r="8"/><path class="check late mark" data-on="2 3" data-wait="arrive" stroke-width="2.5" d="M9.8 16.4L13 19.5L18.2 12.8"/><circle class="stop fault" cx="14" cy="84" r="8"/></svg>
+      <div class="stop-line line" data-on="2"><b>[Check]</b></div>
+      <div class="file-lines"><pre class="highlighted"><code><span class="highlight line" data-on="2" aria-hidden="true"></span><span>[setting]: [value]</span></code></pre></div>
+      <p class="fault line" data-on="2" style="margin-top:.5625rem">[What a failure does]</p>
+    </li>
+    <li data-time="2600">
+      <span class="track unlit" aria-hidden="true" style="bottom:auto;height:1rem"></span><span class="track done lit" data-on="2 3" data-wait="1800" aria-hidden="true" style="--for:100ms;bottom:auto;height:1rem"></span>
+      <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="3" d="M14 16L43 50H50"/><circle class="stop unlit" cx="14" cy="16" r="11"/><circle class="stop done show" data-on="2 3" data-wait="1800" cx="14" cy="16" r="11"/></svg>
+      <div class="stop-line line" data-on="3"><b>[Finish]</b><span>[A short caption]</span></div>
+      <pre class="file-lines line" data-on="3"><code><span class="key">path:</span> [path]</code></pre>
+    </li>
+  </ol>
+
+  <div class="controls" data-copy="#config .figure pre" data-copy-label="Copy config"></div>
 </section>
 
-<section class="band" id="compare">
-  <h2>Choosing the right approach</h2>
-  <p class="lead">[When another tool is the better choice.]</p>
-  <table class="stack compare">
-    <thead><tr><th scope="col">Alternative</th><th scope="col">Better suited to</th><th scope="col">What [tool] does differently</th></tr></thead>
-    <tbody>
-      <tr>
-        <th scope="row" data-l="Alternative">[Name, linked]</th>
-        <td data-l="Better for">[Its real strengths.]</td>
-        <td data-l="[tool]">[The difference, without a claim to be better.]</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<section class="band tint" id="start">
-  <h2>Get started</h2>
-  <div class="split">
-    <div>
-      <h3>1. [Configure]</h3>
-      <pre><code># [file name]
-[a complete, working configuration]</code></pre>
-      <p>[Where credentials come from.]</p>
+<section class="route" id="how">
+  <div class="route-head cols">
+    <h2 id="why">Why we built [tool], and how it works</h2>
+    <div class="aside">
+      <p>[The engineering problem, and why it is hard to handle by hand.]</p>
+      <p>[What the reader follows down the line. The panels hold the problems, each at the stop that answers it.]</p>
     </div>
-    <div>
-      <h3>2. [Run]</h3>
-      <pre><code>[the safest command first]</code></pre>
-      <p>[Requirements, and what the command changes.]</p>
+  </div>
+
+  <ol role="list" class="stops">
+    <li>
+      <div class="stretch">
+        <span class="rail first" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><path class="wire" d="M160 70L275 185H335"/><circle class="stop" cx="160" cy="70" r="29"/></svg>
+        <h3 class="stop-name">[Start]</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>name, source</code><i class="leader" aria-hidden="true"></i></p>
+            <div class="panel">
+              <h4>[A problem in a few words]</h4>
+              <p>[What goes wrong without the tool.]</p>
+            </div>
+          </div>
+          <div class="aside">
+            <p>[What happens at this stop.]</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- The gate: the check that protects the reader's data. Leave it out if the tool has none. -->
+    <li class="gate on-mint">
+      <div class="stretch">
+        <span class="rail first" aria-hidden="true"></span>
+        <span class="rail done" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><path class="wire" d="M160 70L275 185H335"/></svg>
+        <span class="siding" aria-hidden="true"></span>
+        <span class="lamps" aria-hidden="true"></span>
+        <h3 class="stop-name">[Check]</h3>
+        <div class="stop-body cols">
+          <div>
+            <p class="setting"><code>[setting]</code><i class="leader" aria-hidden="true"></i></p>
+            <p class="outcome">[Failed check]</p>
+            <p>[What stops, and what stays unchanged.]</p>
+          </div>
+          <div class="aside">
+            <p>[What is compared, and when.]</p>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <div class="stretch after-gate">
+        <span class="rail done" aria-hidden="true"></span>
+        <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><circle class="stop done" cx="160" cy="70" r="29"/></svg>
+        <div class="cols">
+          <h3 class="stop-name">[Finish]</h3>
+          <p class="aside">[What happens at this stop.]</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+
+  <div class="route-end">
+    <div class="stretch">
+      <span class="rail done" aria-hidden="true"></span>
+      <span class="buffer done" aria-hidden="true"></span>
+      <p class="end-name">[When the run ends]</p>
+    </div>
+    <div class="two-up ruled">
+      <div>
+        <h3>If a step fails</h3>
+        <p>[What state the data is in, and what the reader should do.]</p>
+      </div>
+      <div>
+        <h3>[A second limit]</h3>
+        <p>[What the reader must know before running it.]</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <h2>Compatibility</h2>
-  <table>
-    <thead><tr><th scope="col"><span class="hide">Kind</span></th><th scope="col">Today</th><th scope="col">Planned</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Databases</th><td>[Supported now]</td><td>[Planned]</td></tr>
-    </tbody>
-  </table>
+<section class="band light" id="compare">
+  <h2>When another approach is the better choice</h2>
+  <div class="table-scroll" data-name="Comparison of alternatives">
+    <table>
+      <thead><tr><th scope="col" style="width:20%">Alternative</th><th scope="col" style="width:42%">Better suited to</th><th scope="col" style="width:38%">What [tool] does differently</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">[Name, linked]</th><td>[Its real strengths.]</td><td>[The difference, without a claim to be better.]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-cards">
+    <div>
+      <h3>[Name, linked]</h3>
+      <p><b>Better suited to</b>[Its real strengths.]</p>
+      <p><b>What [tool] does differently</b>[The difference, without a claim to be better.]</p>
+    </div>
+  </div>
 </section>
 
-<section class="band tint">
-  <h2>License</h2>
-  <p class="lead">[License, linked, and what it allows. If there is none yet, say so.]</p>
+<section class="band light tint open" id="start">
+  <div class="commands inner">
+    <div class="band-head cols">
+      <h2>Get started</h2>
+      <p class="aside">Save the <a href="#config">config</a> as <code>[tool].yaml</code> and set your own values. [Where credentials come from.]</p>
+    </div>
+    <!-- Below 1000px the drawing has only parts of the file, so the complete file is here -->
+    <div class="narrow">
+      <pre data-name="The complete config"><code># [tool].yaml
+name: example
+source:
+  driver: [driver]
+[setting]: [value]
+target:
+  driver: [driver]
+  path: [path]</code></pre>
+    </div>
+    <div class="command cols">
+      <pre><code><span>[the command that installs it]</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">[What it requires.]</p>
+    </div>
+    <div class="command cols">
+      <pre><code><span>[the safest command, such as a dry run]</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">[What it checks.]</p>
+    </div>
+  </div>
+  <div class="command run cols on-mint">
+    <pre><code><span>[the command that does the work]</span><i class="leader" aria-hidden="true"></i></code></pre>
+    <p class="aside">[What it changes or deletes.]</p>
+  </div>
 </section>
+
+<div class="band light sections">
+  <section id="compatibility">
+    <h2>Compatibility</h2>
+    <div class="table-scroll" data-name="Compatibility"><table>
+      <thead><tr><th scope="col" style="width:22%">Kind</th><th scope="col" style="width:41%">Supported today</th><th scope="col" style="width:37%">Planned</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Databases</th><td><span class="supported">[What works now]</span></td><td><span class="planned">[What does not work yet]</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="minor" id="license">
+    <h2>License</h2>
+    <p>[The license, linked, and what it allows. If there is none yet, say so.]</p>
+  </section>
+</div>
 </main>
 
-<footer class="band">
-  <a class="brand" href="../"><img src="../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+<footer class="footer">
+  <a class="brand" href="../">[[logo 27 34]]<span>Tupora</span></a>
   <nav aria-label="Footer">
     <a href="../tp-archiver/">tp-archiver</a>
     <a href="../tp-tuner/">tp-tuner</a>
     <a href="../ghostfleet/">GhostFleet</a>
-    <a href="./">[tool]</a>
+    <a href="./" aria-current="page">[tool]</a>
     <a href="../design-system/">Design system</a>
     <a href="https://github.com/tupora">GitHub</a>
   </nav>
 </footer>
 </body>
 </html>
-      </script>
-    </div>
+    </script>
   </div>
 </section>
 
-<section class="band tint" id="writing">
+<section class="band light tint" id="writing">
   <h2>Writing</h2>
-  <p class="lead">Professional, plain and specific. Every claim must be true of the tool today.</p>
-  <table class="stack">
-    <thead><tr><th scope="col">Element</th><th scope="col">Rule</th><th scope="col">Write</th><th scope="col">Avoid</th></tr></thead>
+  <p class="lead">Professional, plain and specific, without slogans. Every claim must be true of the tool today.</p>
+  <div class="table-scroll" data-name="Writing rules"><table class="stack">
+    <thead><tr><th scope="col" style="width:14%">Element</th><th scope="col" style="width:38%">Rule</th><th scope="col" style="width:27%">Write</th><th scope="col">Avoid</th></tr></thead>
     <tbody>
-      <tr><th scope="row" data-l="Element">Headings</th><td data-l="Rule">Sentence case, no full stop. Name the subject or state the point. Use the same heading for the same section on every product page.</td><td data-l="Write">Choosing the right approach</td><td data-l="Avoid">Why Teams Love tp-archiver!</td></tr>
+      <tr><th scope="row" data-l="Element">Headings</th><td data-l="Rule">Sentence case, no full stop. Name the subject or state the point. Reuse the heading that the same section has on another tool page.</td><td data-l="Write">When another approach is the better choice</td><td data-l="Avoid">Why Teams Love tp-archiver!</td></tr>
       <tr><th scope="row" data-l="Element">Buttons</th><td data-l="Rule">Start with a verb and say where it leads. Two to four words. One label for one destination.</td><td data-l="Write">See the roadmap</td><td data-l="Avoid">Learn more</td></tr>
-      <tr><th scope="row" data-l="Element">Links</th><td data-l="Rule">The linked words describe the target without the rest of the sentence.</td><td data-l="Write">Read the failure model</td><td data-l="Avoid">Click here</td></tr>
-      <tr><th scope="row" data-l="Element">Status</th><td data-l="Rule">“Early stage” as a label and “early-stage” before a noun. Always “Pre-alpha”. Then say what the reader should do.</td><td data-l="Write">Early stage. Evaluate it on a copy of your data first.</td><td data-l="Avoid">Beta-ish, coming soon</td></tr>
-      <tr><th scope="row" data-l="Element">Planned work</th><td data-l="Rule">Use “planned”, “designed to” or “will”. Never the present tense, and never a date that is not agreed.</td><td data-l="Write">Applying changes is planned.</td><td data-l="Avoid">Applies changes automatically</td></tr>
-      <tr><th scope="row" data-l="Element">Risk</th><td data-l="Rule">Say what can be lost and when, before the command that can cause it.</td><td data-l="Write">By default, rows are deleted only after the copy is verified.</td><td data-l="Avoid">Completely safe</td></tr>
+      <tr><th scope="row" data-l="Element">Links</th><td data-l="Rule">The linked words describe the target without the rest of the sentence.</td><td data-l="Write">View the method and full results</td><td data-l="Avoid">Click here</td></tr>
+      <tr><th scope="row" data-l="Element">Status</th><td data-l="Rule">“Early stage” as a status, “early-stage” before a noun, and always “Pre-alpha”. Then say what the reader should do.</td><td data-l="Write">Early stage. Evaluate it on a copy of your data first.</td><td data-l="Avoid">Beta-ish, coming soon</td></tr>
+      <tr><th scope="row" data-l="Element">Planned work</th><td data-l="Rule">Use “planned”, “designed to” or “will”. Never the present tense, and never a date that is not agreed.</td><td data-l="Write">The rollout will stop.</td><td data-l="Avoid">Applies changes automatically</td></tr>
+      <tr><th scope="row" data-l="Element">Risk</th><td data-l="Rule">Say what can be lost and when, at the command that can cause it.</td><td data-l="Write">In archive mode, this deletes each chunk’s rows from MySQL after its copy is verified.</td><td data-l="Avoid">Completely safe</td></tr>
       <tr><th scope="row" data-l="Element">Numbers</th><td data-l="Rule">Give the conditions with the result, and include results that favor the other tool.</td><td data-l="Write">12.4 s, median of three runs</td><td data-l="Avoid">Up to 29% faster</td></tr>
-      <tr><th scope="row" data-l="Element">Names</th><td data-l="Rule">tp-archiver and tp-tuner in lower case, even at the start of a sentence. GhostFleet has two capitals.</td><td data-l="Write">tp-tuner is read-only.</td><td data-l="Avoid">TP-Tuner, Ghostfleet</td></tr>
+      <tr><th scope="row" data-l="Element">Names</th><td data-l="Rule">tp-archiver and tp-tuner in lower case, even at the start of a sentence. GhostFleet has two capitals. Put a name with a hyphen in <code>.nowrap</code> where it could break.</td><td data-l="Write">tp-tuner is read-only.</td><td data-l="Avoid">TP-Tuner, Ghostfleet</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
-<section class="band" id="motion">
+<section class="band light" id="motion">
   <h2>Motion</h2>
-  <p>Animation times, transitions and the diagram player belong to the <a href="../motion/">motion guide</a>. <code>components.css</code> sets how components look at rest. It also turns on smooth scrolling to a section, except when reduced motion is requested. Respect <code>prefers-reduced-motion</code> in anything new.</p>
+  <p>Times, transitions and the player of the wired drawing belong to the <a href="../motion/">motion guide</a>. <code>components.css</code> sets how components look at rest. It also turns on smooth scrolling to a section, except when reduced motion is requested. Respect <code>prefers-reduced-motion</code> in anything new.</p>
 </section>
 </main>
 
-<footer class="band">
-  <a class="brand" href="../../"><img src="../../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+<footer class="footer">
+  <a class="brand" href="../../"><svg viewBox="126 99 208 262" width="27" height="34" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
   <nav aria-label="Footer">
     <a href="../../tp-archiver/">tp-archiver</a>
     <a href="../../tp-tuner/">tp-tuner</a>
@@ -955,27 +1518,36 @@ checkpoint_timeout, so WAL fills up too fast
 <script>
 // Each example is written once, in a text/plain script. This shows it live in a frame and as HTML to copy.
 // It runs before site.js, which then adds the Copy buttons.
+//   data-title   the name of the example
+//   data-body    the class of its body. Without it: on-navy line-archiver, or none for a complete page.
+//   data-in      the example goes in a band with these classes
+//   data-css     extra styles for the frame only
+// [[logo 30 38]] in an example stands for the t mark at that size. Its path is taken from the header of this page.
 const url = path => new URL(path, location.href).href;
 const make = (tag, props = {}, ...children) => {
   const el = Object.assign(document.createElement(tag), props);
   el.append(...children);
   return el;
 };
-
+const logo = document.querySelector('.masthead .brand path').getAttribute('d');
 const styles = ['../color/colors.css', '../identity/typography.css', '../motion/motion.css', 'components.css'];
-// site.js adds the Copy buttons. motion.js plays the diagrams.
-const copyButtons = fetch(url('../../site.js')).then(reply => reply.text());
-const loaded = [];
+const scripts = ['../../site.js', '../motion/motion.js'];
+const base = `<base href="${url('../../tp-archiver/')}" target="_top">`;
+const examples = [];
+
 for (const demo of document.querySelectorAll('.ds-demo')) {
   const source = demo.querySelector('script');
-  const html = source.textContent.trim();
-  const { title, css = '' } = demo.dataset;
+  const html = source.textContent.trim()
+    .replaceAll('<\\/script>', '<\/script>')
+    .replace(/\[\[logo (\d+) (\d+)\]\]/g, (_, width, height) =>
+      `<svg viewBox="126 99 208 262" width="${width}" height="${height}" fill="currentColor" aria-hidden="true"><path d="${logo}"/></svg>`);
+  const { title, body = 'on-navy line-archiver', css = '' } = demo.dataset;
+  const band = demo.dataset.in && `band ${demo.dataset.in}`;
+  const complete = html.startsWith('<!DOCTYPE');
   const frame = make('iframe', { title: `Example: ${title}` });
   const box = make('div', { className: 'ds-frame' }, frame);
-  const pad = 'pad' in demo.dataset ? 'body{padding:24px}body>:first-child{margin-top:0}' : '';
 
-  frame.addEventListener('load', () => {
-    if (!frame.srcdoc) return;
+  const ready = () => {
     const doc = frame.contentDocument;
     const fit = () => { frame.style.height = `${Math.ceil(doc.body.getBoundingClientRect().height)}px`; };
     fit();
@@ -991,37 +1563,47 @@ for (const demo of document.querySelectorAll('.ds-demo')) {
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'nearest' });
     });
-  });
-  copyButtons.then(script => { frame.srcdoc = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
-<base href="${url('../../tp-tuner/')}" target="_top">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-${styles.map(path => `<link rel="stylesheet" href="${url(path)}">`).join('')}
-<style>${pad}${css}</style><script src="${url('../motion/motion.js')}" defer><\/script></head><body>${html}<script>${script}<\/script></body></html>`; });
+  };
 
-  loaded.push(new Promise(done => frame.addEventListener('load', () => { if (frame.srcdoc) done(); })));
+  const page = complete ? html.replace('<head>', `<head>\n${base}`) : `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>${base}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+${styles.map(path => `<link rel="stylesheet" href="${url(path)}?v=4">`).join('')}
+<style>.band{padding-block:28px}${css}</style>
+${scripts.map(path => `<script src="${url(path)}?v=4" defer><\/script>`).join('')}
+</head><body class="${body}">${band ? `<div class="${band}">${html}</div>` : html}</body></html>`;
+  examples.push(() => new Promise(done => {
+    frame.addEventListener('load', () => { ready(); done(); }, { once: true });
+    frame.srcdoc = page;
+  }));
 
-  const code = make('details', {}, make('summary', { textContent: 'HTML' }), make('pre', {}, make('code', { textContent: html })));
-  source.replaceWith(box, code);
+  const place = complete ? [] : [make('p', { className: 'ds-place' }, 'Goes in ', make('code', { textContent: band ? `<section class="${band}">` : `<body class="${body}">` }))];
+  const pre = make('pre', {}, make('code', { textContent: html }));
+  pre.dataset.name = `HTML of the example: ${title}`;
+  source.replaceWith(box, make('details', {}, make('summary', { textContent: 'HTML' }), ...place, pre));
 
-  if ('phone' in demo.dataset) {
-    const sizes = make('div', { className: 'ds-size' });
-    sizes.setAttribute('role', 'group');
-    sizes.setAttribute('aria-label', `Width of the example: ${title}`);
-    for (const [label, width] of [['Full width', ''], ['Phone, 375 px', '377px']]) {
-      const button = make('button', { type: 'button', textContent: label, ariaPressed: String(!width) });
-      button.addEventListener('click', () => {
-        box.style.width = width;
-        for (const other of sizes.children) other.ariaPressed = String(other === button);
-      });
-      sizes.append(button);
-    }
-    box.before(sizes);
+  const sizes = make('div', { className: 'ds-sizes' });
+  sizes.setAttribute('role', 'group');
+  sizes.setAttribute('aria-label', `Width of the example: ${title}`);
+  // 4px more than the width of the page in the frame, for its border
+  for (const [label, width] of [['Full width', ''], ['Tablet, 768px', '772px'], ['Phone, 375px', '379px']]) {
+    const button = make('button', { type: 'button', textContent: label, ariaPressed: String(!width) });
+    button.addEventListener('click', () => {
+      box.style.width = width;
+      box.classList.toggle('sized', width !== '');
+      for (const other of sizes.children) other.ariaPressed = String(other === button);
+    });
+    sizes.append(button);
   }
+  box.before(sizes);
 }
 
-// The examples grow as they load, which moves a section that was linked to directly.
-if (location.hash) Promise.all(loaded).then(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
+// One example loads after the other, so each finds the styles of the first in the cache.
+// They grow as they load, which moves a section that was linked to directly.
+(async () => {
+  for (const load of examples) await load();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+})();
 </script>
 </body>
 </html>

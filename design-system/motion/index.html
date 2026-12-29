@@ -5,641 +5,977 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion | Tupora design system</title>
 <meta name="description" content="Durations, easings, patterns and reduced-motion rules for animation on the Tupora website.">
+<link rel="canonical" href="https://tupora.github.io/design-system/motion/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tupora.github.io/design-system/motion/">
+<meta property="og:title" content="Tupora motion">
+<meta property="og:description" content="Durations, easings, patterns and reduced-motion rules for animation on the Tupora website.">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../color/colors.css">
-<link rel="stylesheet" href="../identity/typography.css">
-<link rel="stylesheet" href="../motion/motion.css">
-<link rel="stylesheet" href="../website/components.css">
-<script src="motion.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../color/colors.css?v=4">
+<link rel="stylesheet" href="../identity/typography.css?v=4">
+<link rel="stylesheet" href="../motion/motion.css?v=4">
+<link rel="stylesheet" href="../website/components.css?v=4">
 <style>
-/* Layout of this reference page only. Everything reusable is in motion.css. */
-.top .lead { color: #d3daf6; }
-.top .intro-text { padding-block: 48px 24px; }
-.toc { list-style: none; display: flex; flex-wrap: wrap; gap: 0 28px; margin: 28px 0 0; padding: 0; }
-.toc a { display: inline-block; padding: 10px 0; }
+  /* Only this page: the layout of the examples */
+  .opener { padding-bottom: var(--space-2); }
+  .opener.cols { --aside-wide: 30rem; }
+  .opener nav a { font-weight: var(--weight-bold); }
+  .band > .lead + * { margin-top: var(--space-6); }
+  .band .scene { padding: 0; }
+  .scene .stop-list:not(.narrow) { margin-top: 0; }
+  .pattern h3 { font-size: var(--text-title); }
+  .pattern.ruled { margin-top: var(--space-10); padding-top: var(--space-8); }
+  .pattern.ruled:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .pattern .terms { margin-top: var(--space-5); }
+  :is(p, td, tbody th, .terms) code { white-space: nowrap; }
+  .trial > * + * { margin-top: var(--space-5); }
+  /* Four examples in two pairs. The text of a pair shares a row, so its drawings are level. */
+  .pairs > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .pairs .scene { margin-top: var(--space-5); }
+  .screen { margin-top: var(--space-6); padding: clamp(18px, 3vw, 32px); border-radius: var(--radius-m); }
+  .index { display: flex; flex-wrap: wrap; gap: 0 var(--space-7); }
+  .index a { display: inline-flex; align-items: center; min-height: var(--control); }
+  .sub { margin-top: var(--space-10); }
+  .sub + * { margin-top: var(--space-4); }
 
-.demo { margin-top: 28px; padding: clamp(20px, 3vw, 36px); border: 1px solid light-dark(transparent, #33428a); border-radius: 24px; }
-.demo-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 24px clamp(28px, 4vw, 64px); }
-.demo svg { max-width: 480px; }
-.demo text { font-size: 18px; }
-.demo .small { font-size: 15px; }
-.version { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 24px; }
-.version button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--quiet); font: 600 15px Inter, Arial, sans-serif; cursor: pointer; }
-.version button:hover { text-decoration: underline; }
-.version button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+  /* The markup of an example, and the button that switches it to the reduced version */
+  .markup { grid-column: 1 / -1; }
+  .markup summary { width: fit-content; padding: 11px 0; font-weight: var(--weight-bold); line-height: 1.375rem; cursor: pointer; }
+  .markup summary:hover { text-decoration: underline 2px; text-underline-offset: 4px; }
+  .markup pre { max-height: 32.5rem; overflow: auto; }
+  .code > pre { padding-top: var(--space-12); } /* below the Copy button */
+  .command .code > pre { padding-top: 0; }
+  .controls button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  @media (width < 30em) { .scene .controls { min-height: calc(var(--control) * 2 + var(--space-2)); } } /* room for two rows */
 
-.pattern { margin-top: clamp(56px, 7vw, 88px); }
-.pattern h3 { font-size: 28px; margin: 0; }
-.spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 4vw, 56px); margin: 24px 0 0; font-size: 16px; }
-.spec code { white-space: nowrap; }
-.spec dt { font-weight: 700; }
-.spec dd { margin: 4px 0 0; color: var(--soft); }
+  /* What travels: the same shapes as in the drawings, standing still */
+  .kinds { margin-top: var(--space-4); }
+  .kinds li { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-1) 0; line-height: 1.5; }
+  .kinds svg { flex: none; width: 44px; height: 40px; fill: none; }
+  .kinds .plate { position: static; flex: none; width: 28px; height: 28px; margin: 0 8px; box-shadow: none; line-height: 30px; }
 
-.values { display: grid; gap: 28px; }
-.values p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0 0 16px; max-width: none; font-size: 16px; }
-.values b { color: var(--mint); }
-.limits { display: flex; justify-content: space-between; margin: 0; max-width: none; font-size: 15px; color: var(--quiet); }
+  /* The times compared: a packet on a track, from end to end */
+  .race { container-type: inline-size; overflow: clip; } /* a resize moves the packets to the new end of the track */
+  .race + .race { margin-top: var(--space-5); }
+  .race code { display: inline-block; margin-right: var(--space-2); }
+  .race span { position: relative; display: block; height: 26px; margin-top: var(--space-1); background: linear-gradient(var(--track) 0 0) 50% / calc(100% - 26px) 10px no-repeat; }
+  .race i { display: block; width: 26px; height: 26px; border: 4px solid var(--bg); border-radius: 50%; background: var(--white); }
+  .live .race i { transition: transform var(--for) var(--with); }
+  [data-motion="reduce"] .race i { transition: none; }
+  @media (prefers-reduced-motion: reduce) { [data-scene]:not([data-motion="full"]) .race i { transition: none; } }
+  .live .race.on i { transform: translateX(calc(100cqi - 100%)); }
 
-.races { display: grid; gap: 22px; max-width: 640px; }
-.race { container-type: inline-size; }
-.race code { display: block; margin-bottom: 8px; }
-.race i { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--mint); }
-.race span { display: block; border-radius: 999px; background: var(--chip); }
-.live .race i { transition: transform var(--for) var(--with); }
-.live .race.on i { transform: translateX(calc(100cqi - 100%)); }
+  /* One step on a scale of 2600 ms */
+  .budget li { display: grid; grid-template-columns: minmax(0, 29rem) minmax(0, 1fr); align-items: center; gap: var(--space-1) var(--space-6); padding: 10px 0; border-top: var(--line-thin) solid var(--line); line-height: 1.5; }
+  .budget li:first-child { border-top: 0; }
+  .budget i { display: block; width: calc((var(--until) - var(--from)) / 26 * 1%); height: 14px; margin-left: calc(var(--from) / 26 * 1%); background: var(--ink); }
+  .budget .rest-time i { border: 3px solid var(--ink); background: none; }
+  @media (width < 60em) { .budget li { grid-template-columns: minmax(0, 1fr); } }
 
-.budget { margin-top: 28px; padding: 0; list-style: none; }
-.budget li { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); align-items: center; gap: 6px 24px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 16px; }
-.budget i { display: block; height: 14px; border-radius: 999px; background: var(--soft); margin-left: calc(var(--from) / 42 * 1%); width: calc((var(--until) - var(--from)) / 42 * 1%); }
-.budget .rest i { background: var(--pill); }
-
-.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 48px); margin-top: 40px; }
-.pairs .demo { margin-top: 16px; }
-.pairs h3 { margin: 0; }
-.pairs p { margin-top: 6px; }
-
-.trial { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-top: 28px; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 24px; }
-.trial .button { min-height: 44px; border: 0; font: 600 17px/1.3 Inter, Arial, sans-serif; cursor: pointer; }
-.trial .code { flex: 1 1 320px; }
-.code .copy { min-width: 84px; }
-.points { margin: 24px 0 0; padding-left: 22px; }
-.points li { margin-top: 10px; max-width: 72ch; }
-.band > pre, .split pre { margin-top: 24px; }
-
-@media (max-width: 860px) {
-  .demo-body, .spec, .pairs { grid-template-columns: minmax(0, 1fr); }
-  .demo text { font-size: 18px; }
-  .demo .small { font-size: 16px; }
-}
-@media (max-width: 600px) {
-  .budget li { grid-template-columns: minmax(0, 1fr); }
-}
+  @media print { .race span, .race i, .budget i { print-color-adjust: exact; } }
+  @media (forced-colors: active) {
+    .race span, .race i { forced-color-adjust: none; }
+    .budget i { forced-color-adjust: none; background: CanvasText; }
+    .controls button[aria-pressed="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  }
 </style>
+<!-- The next two are also shown with the markup of the examples that need them. -->
+<style id="value-styles">
+  /* The value plates of tp-tuner. A plate slides down from its stop, --from away, and hangs from a .ride that is
+     as long as the way down. .rest is the 4 of the complete drawing. */
+  .plate { position: absolute; border-radius: var(--radius-s); background: var(--mint); box-shadow: 0 0 0 4px var(--bg); color: var(--navy); font-family: var(--font-mono); font-weight: var(--weight-bold); text-align: center; }
+  .plate[data-value]::before { content: attr(data-value); }
+  .plate.held { box-shadow: 0 -4px var(--bg), 0 4px var(--bg); } /* the branch of the limit ends at its side */
+  .stop-list .plate { left: 0; width: 1.75rem; height: 1.75rem; font-size: 1.0625rem; line-height: 1.875rem; }
+  .ride { position: absolute; left: 0; top: 1rem; bottom: 2.25rem; width: 1.75rem; }
+  .stop-list .ride .plate { bottom: -.875rem; width: 100%; }
+  .rest { transition: opacity var(--motion-state) var(--ease-state); }
+  @media screen {
+    .live .rest { opacity: 0; }
+    :is(.show, .late).ride { transition: opacity var(--motion-state) var(--ease-state), transform var(--for, var(--motion-travel)) var(--ease-travel); }
+    .live .show.ride:not(.on), .late.ride:not(.on) { transform: translateY(calc(var(--from) * (1 - var(--motion-draw)))); transition: opacity var(--motion-state) var(--ease-state), transform var(--motion-state) step-end; }
+    [data-scene]:not(.live) .late.ride { transition-delay: var(--motion-state) !important; }
+  }
+  .tile rect { fill: var(--mint); stroke: var(--bg); stroke-width: 8; paint-order: stroke; }
+  .tile text { fill: var(--navy); font: var(--weight-bold) 12px var(--font-mono); letter-spacing: -.5px; text-anchor: middle; }
+  .stop-list .caption { color: var(--quiet); font-size: var(--text-ui); font-weight: var(--weight-regular); }
+  @media print { .plate { print-color-adjust: exact; } }
+  @media (forced-colors: active) { .plate { forced-color-adjust: none; } }
+</style>
+<style id="change-styles">
+  /* The change of GhostFleet: an outlined square, and its mark on a stop that it has reached */
+  .change rect:first-child { fill: var(--bg); }
+  .change rect:last-child, .trace { stroke: var(--track); }
+  .line-ghostfleet .stop-list { --track-left: 2.1875rem; --text-x: 4.75rem; --size: 5.25rem; }
+  .line-ghostfleet .stop-list > li:not(:last-child) { padding-bottom: 1.25rem; }
+  .line-ghostfleet .stop-list svg .track { stroke-width: 10; }
+  .line-ghostfleet .stop-list > li > .track { top: 1.6875rem; bottom: -.3125rem; }
+  .line-ghostfleet .stop-list > .fan { padding-bottom: 6.0625rem; }
+  .stop-list > .fan > .split-end { top: auto; bottom: 0; width: 18.75rem; }
+  .stop-list > .fan > svg.packet { height: calc(100% - 2.1144rem); }
+  .db { position: absolute; bottom: 4px; white-space: nowrap; font-weight: var(--weight-heading); line-height: 1.625rem; }
+</style>
+<script src="../../site.js?v=4" defer></script>
+<script src="../motion/motion.js?v=4" defer></script>
 </head>
-<body>
+<body class="on-navy line-archiver">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero product band top">
-  <header>
-    <a class="brand" href="../../"><img src="../../assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Design system">
-      <a href="../">Overview</a>
-      <a href="../color/">Color</a>
-      <a href="../identity/">Identity</a>
-      <a href="./" aria-current="page">Motion</a>
-      <a href="../website/">Website</a>
-    </nav>
-  </header>
-  <div class="intro-text">
-    <h1>Motion</h1>
-    <p class="lead">Tupora uses motion to explain a process: where data goes, which step is active and what changed as a result. If a movement does not explain one of those, leave it out.</p>
-    <nav aria-label="On this page"><ul class="toc" role="list">
-      <li><a href="#tokens">Tokens</a></li>
-      <li><a href="#patterns">Patterns</a></li>
-      <li><a href="#diagram">Architecture diagrams</a></li>
-      <li><a href="#access">Accessibility</a></li>
-      <li><a href="#performance">Performance</a></li>
-      <li><a href="#examples">Do and don’t</a></li>
-    </ul></nav>
-  </div>
-</div>
+<header class="masthead">
+  <a class="brand" href="../../"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Design system">
+    <a href="../">Overview</a>
+    <a href="../color/">Color</a>
+    <a href="../identity/">Identity</a>
+    <a href="./" aria-current="page">Motion</a>
+    <a href="../website/">Website</a>
+  </nav>
+</header>
 
 <main id="main">
+<section class="opener cols">
+  <h1>Motion</h1>
+  <div class="aside">
+    <p>Tupora uses motion to explain a process: where data goes, which step is active and what changed as a result. If a movement does not explain one of those, leave it out.</p>
+    <nav class="actions" aria-label="On this page">
+      <a href="#tokens">Tokens</a>
+      <a href="#patterns">Patterns</a>
+      <a href="#diagram">Wired drawings</a>
+      <a href="#access">Accessibility</a>
+      <a href="#performance">Performance</a>
+      <a href="#examples">Do and don’t</a>
+    </nav>
+  </div>
+</section>
+
 <section class="band" id="purpose">
-  <div class="split">
-    <div>
-      <h2>What motion is for</h2>
-      <p class="lead">Every animation on the site has to answer one of three questions. The text and the drawing must already answer it without the animation.</p>
-    </div>
-    <ul class="facts" role="list">
-      <li><b>Where does the data go?</b> A packet travels along an arrow, from the part that sends it to the part that receives it.</li>
-      <li><b>Which step is active?</b> The step’s number and the parts it uses are highlighted together.</li>
-      <li><b>What changed?</b> A row appears, a check mark confirms a copy, or a setting moves to a new value.</li>
-    </ul>
+  <div class="band-head cols">
+    <h2>What motion is for</h2>
+    <p class="aside">Every animation answers one of three questions. The text and the complete drawing already answer it without the animation.</p>
   </div>
-</section>
-
-<section class="band tint" id="tokens">
-  <h2>Tokens</h2>
-  <p class="lead">All times are set in <code>motion.css</code>. The player reads them from there, and the drawings name their delays, so a change to a token reaches every drawing. Numbers do not follow the tokens: <code>data-time</code>, which sets the length of a single step, and the few <code>data-wait</code> values written in milliseconds.</p>
-  <table class="stack">
-    <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Reduced</th><th scope="col">When to use it</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Token"><code>--motion-fast</code></td><td data-l="Value">120 ms</td><td data-l="Reduced">No change</td><td data-l="Use">A control responds to a press. The response has to feel immediate.</td></tr>
-      <tr><td data-l="Token"><code>--motion-state</code></td><td data-l="Value">350 ms</td><td data-l="Reduced">120 ms</td><td data-l="Use">Something appears, disappears or changes color without moving.</td></tr>
-      <tr><td data-l="Token"><code>--motion-travel</code></td><td data-l="Value">1000 ms</td><td data-l="Reduced">0 ms</td><td data-l="Use">Something moves from one place to another and the eye has to follow it.</td></tr>
-      <tr><td data-l="Token"><code>--motion-step</code></td><td data-l="Value">4200 ms</td><td data-l="Reduced">No change</td><td data-l="Use">One step of a sequence, from its first movement to the start of the next step.</td></tr>
-      <tr><td data-l="Token"><code>--motion-notice</code></td><td data-l="Value">2000 ms</td><td data-l="Reduced">No change</td><td data-l="Use">A short confirmation such as “Copied” stays visible.</td></tr>
-      <tr><td data-l="Token"><code>--motion-arrive</code></td><td data-l="Value">900 ms</td><td data-l="Reduced">0 ms</td><td data-l="Use">Delay before a result appears, so that it lands as its packet arrives.</td></tr>
-      <tr><td data-l="Token"><code>--motion-stagger</code></td><td data-l="Value">700 ms</td><td data-l="Reduced">0 ms</td><td data-l="Use">Delay between items of the same kind in one step, such as databases in a batch.</td></tr>
-      <tr><td data-l="Token"><code>--ease-state</code></td><td data-l="Value"><code>ease</code></td><td data-l="Reduced">No change</td><td data-l="Use">State changes and presses. Starts at once and settles gently.</td></tr>
-      <tr><td data-l="Token"><code>--ease-travel</code></td><td data-l="Value"><code>ease-in-out</code></td><td data-l="Reduced">No change</td><td data-l="Use">Travel. Leaves one part slowly and arrives at the next one slowly, so both ends are noticed.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="arch demo" data-scene="Token comparison" data-play="manual">
-    <div class="figure races">
-      <div class="race" data-on="1" style="--for: var(--motion-fast); --with: var(--ease-state)"><code>--motion-fast, --ease-state</code><span><i></i></span></div>
-      <div class="race" data-on="1" style="--for: var(--motion-state); --with: var(--ease-state)"><code>--motion-state, --ease-state</code><span><i></i></span></div>
-      <div class="race" data-on="1" style="--for: var(--motion-travel); --with: var(--ease-travel)"><code>--motion-travel, --ease-travel</code><span><i></i></span></div>
-    </div>
-  </div>
-  <p class="note">All three dots cover the same distance, to compare speed. In use, only <code>--motion-travel</code> moves anything across a drawing.</p>
-
-  <h3 style="margin-top:56px">Time inside one step</h3>
-  <p>The last change must finish by 3200 ms. That leaves at least one second with nothing moving before the next step begins. This is a step with two packets:</p>
-  <ul class="budget" role="list">
-    <li><span>First packet, 0 to 1000 ms</span><i style="--from:0;--until:1000"></i></li>
-    <li><span>Its result, 900 to 1250 ms</span><i style="--from:900;--until:1250"></i></li>
-    <li><span>Second packet, 700 to 1700 ms</span><i style="--from:700;--until:1700"></i></li>
-    <li><span>Its result, 1600 to 1950 ms</span><i style="--from:1600;--until:1950"></i></li>
-    <li class="rest"><span>Still, 1950 to 4200 ms</span><i style="--from:1950;--until:4200"></i></li>
+  <ul class="facts" role="list">
+    <li><b>Where does the data go?</b>A packet leaves one stop, follows the track and arrives at the next one.</li>
+    <li><b>Which step is active?</b>The name of the stop is underlined, its wire gets thicker, and the text of the other steps fades back.</li>
+    <li><b>What changed?</b>A lamp lights in the gate, the track after it turns mint, or a plate with the new value slides out of its stop.</li>
   </ul>
-  <p>A reader gets through about 14 words in 4200 ms. If a step’s text is longer, give that step more time with <code>data-time</code>, for example 6000 ms for 20 words.</p>
 </section>
 
-<section class="band" id="patterns">
-  <h2>Patterns</h2>
-  <p class="lead">Each example plays once when it comes into view, then stops on its result. Select a step to see it alone, or use the switch above the drawing to compare the reduced version.</p>
+<section class="band light tint" id="tokens">
+  <h2>Tokens</h2>
+  <p class="lead">All shared times are set in <code>motion.css</code>. The player reads them from there, and the parts of a drawing name their delays, so a change to a token reaches every drawing. A time written as a number of milliseconds does not follow the tokens.</p>
+  <div class="table-scroll" data-name="Motion tokens">
+    <table>
+      <thead><tr><th scope="col" style="width:28%">Token</th><th scope="col" style="width:14%">Value</th><th scope="col" style="width:14%">Reduced</th><th scope="col" style="width:44%">When to use it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>--motion-fast</code></th><td>120 ms</td><td>No change</td><td>A control responds to a press.</td></tr>
+        <tr><th scope="row"><code>--motion-state</code></th><td>350 ms</td><td>120 ms</td><td>Something appears, disappears, fades back or gets thicker without moving.</td></tr>
+        <tr><th scope="row"><code>--motion-travel</code></th><td>1000 ms</td><td>0 ms</td><td>Something moves from one place to another and the eye has to follow it.</td></tr>
+        <tr><th scope="row"><code>--motion-step</code></th><td>4200 ms</td><td>No change</td><td>One step that has no <code>data-time</code> of its own.</td></tr>
+        <tr><th scope="row"><code>--motion-notice</code></th><td>2000 ms</td><td>No change</td><td>A short confirmation, such as “Copied”, stays visible.</td></tr>
+        <tr><th scope="row"><code>--motion-arrive</code></th><td>900 ms</td><td>0 ms</td><td>Delay before a result appears, so that it lands as its packet arrives.</td></tr>
+        <tr><th scope="row"><code>--motion-stagger</code></th><td>700 ms</td><td>0 ms</td><td>Delay between items of the same kind in one step, such as databases in a batch.</td></tr>
+        <tr><th scope="row"><code>--ease-state</code></th><td><code>ease</code></td><td>No change</td><td>State changes and presses.</td></tr>
+        <tr><th scope="row"><code>--ease-travel</code></th><td><code>ease-in-out</code></td><td>No change</td><td>Travel. A packet leaves slowly and arrives slowly, so both ends are noticed.</td></tr>
+        <tr><th scope="row"><code>--motion-grow</code></th><td>.6</td><td>1</td><td>The scale at which a check mark starts.</td></tr>
+        <tr><th scope="row"><code>--motion-press</code></th><td>.97</td><td>1</td><td>The scale of a pressed button.</td></tr>
+        <tr><th scope="row"><code>--motion-draw</code></th><td>0</td><td>1</td><td>The length at which a track starts to light up, as a share of the whole.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-cards">
+    <div><h3><code>--motion-fast</code></h3><p><b>120 ms, reduced: no change</b>A control responds to a press.</p></div>
+    <div><h3><code>--motion-state</code></h3><p><b>350 ms, reduced: 120 ms</b>Something appears, disappears, fades back or gets thicker without moving.</p></div>
+    <div><h3><code>--motion-travel</code></h3><p><b>1000 ms, reduced: 0 ms</b>Something moves from one place to another and the eye has to follow it.</p></div>
+    <div><h3><code>--motion-step</code></h3><p><b>4200 ms, reduced: no change</b>One step that has no <code>data-time</code> of its own.</p></div>
+    <div><h3><code>--motion-notice</code></h3><p><b>2000 ms, reduced: no change</b>A short confirmation, such as “Copied”, stays visible.</p></div>
+    <div><h3><code>--motion-arrive</code></h3><p><b>900 ms, reduced: 0 ms</b>Delay before a result appears, so that it lands as its packet arrives.</p></div>
+    <div><h3><code>--motion-stagger</code></h3><p><b>700 ms, reduced: 0 ms</b>Delay between items of the same kind in one step, such as databases in a batch.</p></div>
+    <div><h3><code>--ease-state</code></h3><p><b><code>ease</code>, reduced: no change</b>State changes and presses.</p></div>
+    <div><h3><code>--ease-travel</code></h3><p><b><code>ease-in-out</code>, reduced: no change</b>Travel. A packet leaves slowly and arrives slowly, so both ends are noticed.</p></div>
+    <div><h3><code>--motion-grow</code></h3><p><b>.6, reduced: 1</b>The scale at which a check mark starts.</p></div>
+    <div><h3><code>--motion-press</code></h3><p><b>.97, reduced: 1</b>The scale of a pressed button.</p></div>
+    <div><h3><code>--motion-draw</code></h3><p><b>0, reduced: 1</b>The length at which a track starts to light up, as a share of the whole.</p></div>
+  </div>
 
-  <article class="pattern" id="state">
-    <h3>State change</h3>
-    <p>Shows that a part is idle, active or no longer acting. Nothing moves, and the part keeps its place and size.</p>
-    <div class="arch demo" data-scene="State change" data-play="once">
-      <div class="demo-body">
-        <div>
-          <svg viewBox="0 0 400 124" role="img" aria-label="One component shown in three states: idle, active and set aside.">
-            <g class="fades" data-on="3">
-              <rect class="node" data-on="2" x="90" y="6" width="220" height="112" rx="16"/>
-              <text class="mid" x="200" y="56">Component</text>
-              <text class="small mid show" data-on="1" x="200" y="86">Idle</text>
-              <text class="small mid show late" data-on="2" x="200" y="86">Active</text>
-              <text class="small mid show late" data-on="3" x="200" y="86">Set aside</text>
+  <h3 class="sub">The times compared</h3>
+  <p>All three packets cover the same distance. In a drawing, a packet travels with the third one. The first two are for changes in place. The reduced version shows only where the packets end.</p>
+  <div class="screen on-navy">
+    <div class="scene" data-scene="The times compared" data-play="manual" data-time="1600">
+      <div class="figure" style="margin-top:0">
+        <div class="race" data-on="1" style="--for:var(--motion-fast);--with:var(--ease-state)"><code>--motion-fast</code> <code>--ease-state</code><span><i></i></span></div>
+        <div class="race" data-on="1" style="--for:var(--motion-state);--with:var(--ease-state)"><code>--motion-state</code> <code>--ease-state</code><span><i></i></span></div>
+        <div class="race" data-on="1" style="--for:var(--motion-travel);--with:var(--ease-travel)"><code>--motion-travel</code> <code>--ease-travel</code><span><i></i></span></div>
+      </div>
+      <div class="controls"></div>
+    </div>
+  </div>
+
+  <h3 class="sub">Time inside one step</h3>
+  <p>The steps on the product pages last 2400 to 4000 ms. Give each step its own <code>data-time</code>, and end it with a moment in which nothing moves, so the caption can be read. This is the step Read of <span class="nowrap">tp-archiver</span>, which lasts 2600 ms:</p>
+  <ul class="budget" role="list">
+    <li><span>The wire lights and other text fades back, 0 to 350 ms</span><i style="--from:0;--until:350"></i></li>
+    <li><span>The rows travel, 350 to 1350 ms</span><i style="--from:350;--until:1350"></i></li>
+    <li><span>The sign appears on the stop, 1250 to 1600 ms</span><i style="--from:1250;--until:1600"></i></li>
+    <li class="rest-time"><span>Nothing changes, 1600 to 2600 ms</span><i style="--from:1600;--until:2600"></i></li>
+  </ul>
+</section>
+
+<section id="patterns">
+<div class="band">
+  <h2>Patterns</h2>
+  <p class="lead">Each example is taken from a drawing on a product page and shortened. The first one plays once when it comes into view, as the product pages do. The others wait for the Play button. Select the name of a stop to see its step alone, or press Reduced motion to play the reduced version.</p>
+  <ul class="index" role="list">
+    <li><a href="#sequence">Stops and steps</a></li>
+    <li><a href="#state">Wires and text</a></li>
+    <li><a href="#packet">Packets</a></li>
+    <li><a href="#sign">Signs</a></li>
+    <li><a href="#verify">Gate</a></li>
+    <li><a href="#remove">Track after the check</a></li>
+    <li><a href="#value">Value plate</a></li>
+    <li><a href="#rollout">Split</a></li>
+    <li><a href="#rollback">Stopped attempt</a></li>
+    <li><a href="#feedback">Buttons and links</a></li>
+    <li><a href="#entrance">Entrance</a></li>
+  </ul>
+
+  <article class="pattern two-up ruled" id="sequence">
+    <div>
+      <h3>One run, then the complete drawing</h3>
+      <p>The drawing opens complete. A run plays its steps once, one stop after another, and ends on the complete drawing again.</p>
+      <ul class="terms" role="list">
+        <li><b>Stops.</b> The name of each stop is a button. It shows that step and stays on it, until the reader presses Play or Replay.</li>
+        <li><b>Controls.</b> Play becomes Pause during a run. The player puts its buttons in the <code>div.controls</code> of the scene. It is empty in the page and keeps their space.</li>
+        <li><b>Reduced motion.</b> The run does not start by itself. Play still shows the steps one after another.</li>
+        <li><b>Build it.</b> One <code>li</code> for each step, with the name in a <code>b</code> and the length in <code>data-time</code>. An item without a <code>b</code> is not a step.</li>
+      </ul>
+    </div>
+    <div class="scene line-archiver" data-scene="Stops and steps" data-play="once" data-rest="drawing">
+      <ol role="list" class="figure stages stop-list" aria-label="The first three stops of tp-archiver">
+        <li data-time="2000">
+          <span class="track" aria-hidden="true" style="top:1rem"></span>
+          <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+          <div class="stop-line line" data-on="1"><b>Start</b><span>CronJob, Argo, CI or cron</span></div>
+        </li>
+        <li data-time="2000">
+          <span class="track" aria-hidden="true"></span>
+          <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+          <div class="stop-line line" data-on="2"><b>Read</b><span>Up to 1,000 rows by default</span></div>
+        </li>
+        <li data-time="2000">
+          <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+          <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+          <div class="stop-line line" data-on="3"><b>Write</b><span>One file per chunk</span></div>
+        </li>
+      </ol>
+      <div class="controls"></div>
+    </div>
+  </article>
+
+  <article class="pattern two-up ruled" id="state">
+    <div>
+      <h3>A wire lights, and other text fades back</h3>
+      <p>Shows which lines of a file or a command control the active stop. Nothing moves, and every part keeps its place.</p>
+      <ul class="terms" role="list">
+        <li><b>Wire.</b> A wire gets thicker while its step uses it, and the other wires fade to 50%. A mint wire starts at a line on mint, or ends at a result.</li>
+        <li><b>Text.</b> Text of the other steps fades to 70%, so it can still be read. Text that belongs to no step, with <code>line</code> but no <code>data-on</code>, fades during the whole run.</li>
+        <li><b>Timing.</b> <code>--motion-state</code> with <code>--ease-state</code>, on opacity and stroke width.</li>
+        <li><b>Reduced motion.</b> The same change in 120 ms.</li>
+        <li><b>Build it.</b> <code>wire</code> on a path or a <code>bracket</code>, <code>line</code> on text, and <code>data-on</code> with the numbers of the steps.</li>
+      </ul>
+    </div>
+    <div class="scene line-tuner" data-scene="Wires and text" data-play="manual" data-rest="drawing">
+      <ol role="list" class="figure stages stop-list" aria-label="Two stops of tp-tuner, with the flags that control them">
+        <li data-time="2400">
+          <span class="track" aria-hidden="true" style="top:1rem"></span>
+          <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="1" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+          <div class="stop-line line" data-on="1"><b>Read the statistics</b></div>
+          <div class="file-lines"><span class="bracket wire" data-on="1" aria-hidden="true"></span><pre class="line" data-on="1"><code>--source prometheus</code><code>--window 7d</code></pre></div>
+        </li>
+        <li data-time="2400">
+          <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+          <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire done" data-on="2" d="M14 16L43 50H54"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+          <div class="stop-line line" data-on="2"><b>Apply the rules</b></div>
+          <div class="file-lines"><pre class="highlighted"><code><span class="highlight line" data-on="2" aria-hidden="true"></span><span>--ram 8GB --cpus 4 <span class="nowrap">--storage ssd</span></span></code></pre></div>
+        </li>
+      </ol>
+      <div class="controls"></div>
+    </div>
+  </article>
+
+  <article class="pattern two-up ruled" id="packet">
+    <div>
+      <h3>A packet on a track, and a sign on the stop</h3>
+      <p>Shows direction and content. In each step the packet travels to the stop of that step, and the stop then shows what it does.</p>
+      <ul class="kinds" role="list">
+        <li><svg viewBox="0 0 44 40" aria-hidden="true"><circle class="bead" cx="22" cy="20" r="9"/></svg><span>A dot is a command, or the work that goes on to the next stop. It is mint when it comes from the line on mint.</span></li>
+        <li><svg viewBox="0 0 44 40" aria-hidden="true"><g class="rows" transform="translate(22 20)"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g></svg><span>Three bars are rows, in <span class="nowrap">tp-archiver</span>.</span></li>
+        <li><span class="plate" aria-hidden="true">2</span><span>A plate is the value of a setting, in tp-tuner.</span></li>
+        <li class="line-ghostfleet"><svg viewBox="0 0 44 40" aria-hidden="true"><use href="#change-small" x="22" y="20"/></svg><span>An outlined square is a schema change, in GhostFleet. It is not filled, because the design is planned.</span></li>
+      </ul>
+      <ul class="terms" role="list">
+        <li><b>Path.</b> The packet leaves from behind one stop and ends behind the next. It fades in and out over the first and last 24 px at most.</li>
+        <li id="sign"><b>Sign.</b> A dot for a command, three bars for rows and a check mark for the finished delete. It appears as the packet arrives and leaves before the next packet does.</li>
+        <li><b>Timing.</b> <code>--motion-travel</code> with <code>--ease-travel</code> over the whole path. The packet waits <code>state</code>, so the wire lights first, and the sign waits <code>state arrive</code>. For a path much longer than the others, set <code>data-for</code>.</li>
+        <li><b>Reduced motion.</b> No packet. The wire lights, and the sign appears at once.</li>
+        <li><b>Build it.</b> <code>packet</code> with <code>data-path</code>, drawn around 0,0 or around x = 14 in the list. <code>sign late</code> for the sign. Put a packet on a track before the stops in the markup, so it passes behind them. A packet on a wire may end on top of its stop, as in the first step here.</li>
+      </ul>
+    </div>
+    <div class="scene line-archiver" data-scene="Packets and signs" data-play="manual" data-rest="drawing">
+      <ol role="list" class="figure stages stop-list" aria-label="The first three stops of tp-archiver, with lines of the job file">
+        <li data-time="2600">
+          <span class="track" aria-hidden="true" style="top:1rem"></span>
+          <!-- The rows of step 2 start here, one stop before their own. The stop is drawn later, so they leave from behind it. -->
+          <svg class="packet" data-on="2" data-wait="state" data-path="0,30 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+          <!-- Step 1: a command follows the wire, and the sign appears as it arrives. -->
+          <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true">
+            <circle class="halo" cx="14" cy="16" r="16"/>
+            <path class="wire" data-on="1" d="M14 16L43 50H50"/>
+            <circle class="stop" cx="14" cy="16" r="11"/>
+            <circle class="sign late" data-on="1" data-wait="state arrive" data-leave="0" cx="14" cy="16" r="4.5"/>
+            <circle class="packet" data-on="1" data-wait="state" data-path="50,50 43,50 14,16" r="8"/>
+          </svg>
+          <div class="stop-line line" data-on="1"><b>Start</b><span>CronJob, Argo, CI or cron</span></div>
+          <pre class="file-lines line" data-on="1"><code><span class="key">name:</span> orders</code></pre>
+        </li>
+        <li data-time="2600">
+          <span class="track" aria-hidden="true"></span>
+          <svg class="packet" data-on="3" data-wait="state" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+          <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="2" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="2" data-wait="state arrive" data-leave="state" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+          <div class="stop-line line" data-on="2"><b>Read</b><span>Up to 1,000 rows by default</span></div>
+          <div class="file-lines"><span class="bracket wire" data-on="2" aria-hidden="true"></span><pre class="line" data-on="2"><code><span class="key">source:</span></code><code class="in"><span class="key">driver:</span> mysql</code><code class="in"><span class="key">table:</span> orders</code></pre></div>
+        </li>
+        <li data-time="2600">
+          <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+          <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="3" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="3" data-wait="state arrive" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+          <div class="stop-line line" data-on="3"><b>Write</b><span>One file per chunk</span></div>
+          <div class="file-lines"><span class="bracket wire" data-on="3" aria-hidden="true"></span><pre class="line" data-on="3"><code><span class="key">sink:</span></code><code class="in"><span class="key">driver:</span> s3</code><code class="in"><span class="key">bucket:</span> my-archive</code></pre></div>
+        </li>
+      </ol>
+      <div class="controls"></div>
+    </div>
+  </article>
+
+  <article class="pattern two-up ruled" id="verify">
+    <div>
+      <h3>A gate with two lamps</h3>
+      <p>Shows that the tool checks its work here, and how the check ends. The mint lamp lights only after the rows have arrived.</p>
+      <ul class="terms" role="list">
+        <li><b>Lamps.</b> Mint means the run goes on. Coral is level with the words that say what a failed check leads to, and its branch ends at a bar. A lamp is never the only signal: the mint one gets a check mark as it lights, and the coral one has its words.</li>
+        <li><b>Which one lights.</b> In tp-archiver’s drawing the check succeeds, and the coral lamp and its branch are always visible. In tp-tuner’s the value meets a limit, so the mint lamp goes out as the coral one lights, as in <a href="#value">the value plate</a>.</li>
+        <li><b>Timing.</b> <code>--motion-state</code> for both lamps. The check mark also grows from 60% to its full size, once.</li>
+        <li><b>Reduced motion.</b> The lamp and the check mark appear at full size in 120 ms.</li>
+        <li><b>Build it.</b> <code>signal</code> for the box, an <code>unlit</code> lamp under a <code>done show</code> lamp, <code>check late mark</code> for the check mark, and <code>bar fault</code> for the branch.</li>
+      </ul>
+    </div>
+    <div class="scene line-archiver" data-scene="Gate" data-play="manual" data-rest="drawing">
+      <ol role="list" class="figure stages stop-list" aria-label="Write and Verify, two stops of tp-archiver">
+        <li data-time="1600">
+          <span class="track" aria-hidden="true" style="top:1rem"></span>
+          <svg class="packet" data-on="2" data-wait="stagger" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+          <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+          <div class="stop-line line" data-on="1"><b>Write</b><span>One file per chunk</span></div>
+        </li>
+        <li data-time="3200">
+          <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+          <svg viewBox="0 0 54 110" width="54" height="110" aria-hidden="true">
+            <path class="wire done" data-on="2" d="M14 16L43 50H52"/>
+            <path class="bar fault" d="M14 84H44M46 73V95"/>
+            <circle class="packet done" data-on="2" data-path="52,50 43,50 14,16" r="8"/>
+            <rect class="signal" x="0" y="1" width="28" height="98" rx="5"/>
+            <!-- The mint lamp is dark during a run, until the rows have arrived. -->
+            <circle class="stop unlit" cx="14" cy="16" r="8"/>
+            <circle class="stop done show" data-on="2" data-wait="stagger arrive" cx="14" cy="16" r="8"/>
+            <path class="check late mark" data-on="2" data-wait="stagger arrive" stroke-width="2.5" d="M9.8 16.4L13 19.5L18.2 12.8"/>
+            <!-- The coral lamp, level with the words that say what a failed check leads to -->
+            <circle class="stop fault" cx="14" cy="84" r="8"/>
+          </svg>
+          <div class="stop-line line" data-on="2"><b>Verify</b></div>
+          <div class="file-lines"><pre class="highlighted"><code><span class="highlight line" data-on="2" aria-hidden="true"></span><span>mode: archive</span></code></pre></div>
+          <p class="fault line" data-on="2" style="margin-top:.5625rem">Mismatch: the run stops</p>
+        </li>
+      </ol>
+      <div class="controls"></div>
+    </div>
+  </article>
+
+  <article class="pattern two-up ruled" id="remove">
+    <div>
+      <h3>A track that lights up after the check</h3>
+      <p>Shows what the check allows. In <span class="nowrap">tp-archiver</span> the way to Record and Delete stays dark until the copy is verified, and then lights up from the gate to the end.</p>
+      <ul class="terms" role="list">
+        <li><b>Order.</b> The lamp lights first and the track after it, so the drawing never shows a delete before the check.</li>
+        <li><b>Timing.</b> One movement of 1000 ms, shared by three pieces of track: 600, 300 and 100 ms. The first eases in, the second is linear and the last eases out.</li>
+        <li><b>Reduced motion.</b> The whole track fades to mint in 120 ms.</li>
+        <li><b>Build it.</b> A <code>track unlit</code>, and over it a <code>track done lit</code> with <code>--for</code> and <code>--with</code> for its share. Each stop on it has an <code>unlit</code> circle under a <code>done show</code> one.</li>
+      </ul>
+    </div>
+    <div class="scene line-archiver" data-scene="Track after the check" data-play="manual" data-rest="drawing">
+      <ol role="list" class="figure stages stop-list" aria-label="The last four stops of tp-archiver">
+        <li data-time="1600">
+          <span class="track" aria-hidden="true" style="top:1rem"></span>
+          <svg class="packet" data-on="2" data-wait="stagger" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+          <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+          <div class="stop-line line" data-on="1"><b>Write</b><span>One file per chunk</span></div>
+        </li>
+        <li data-time="3200">
+          <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+          <!-- Below the lamp: dark, and lit from step 2 to the last step, once the lamp is on -->
+          <span class="track unlit" aria-hidden="true" style="top:1rem"></span>
+          <span class="track done lit" data-on="2 3 4" data-wait="stagger travel" aria-hidden="true" style="--for:600ms;--with:ease-in;top:1rem"></span>
+          <svg class="packet" data-on="3" data-path="0,68 0,100%" aria-hidden="true"><circle class="bead" cx="14" r="8"/></svg>
+          <svg viewBox="0 0 54 110" width="54" height="110" aria-hidden="true"><path class="wire done" data-on="2" d="M14 16L43 50H52"/><path class="bar fault" d="M14 84H44M46 73V95"/><circle class="packet done" data-on="2" data-path="52,50 43,50 14,16" r="8"/><rect class="signal" x="0" y="1" width="28" height="98" rx="5"/><circle class="stop unlit" cx="14" cy="16" r="8"/><circle class="stop done show" data-on="2 3 4" data-wait="stagger arrive" cx="14" cy="16" r="8"/><path class="check late mark" data-on="2 3 4" data-wait="stagger arrive" stroke-width="2.5" d="M9.8 16.4L13 19.5L18.2 12.8"/><circle class="stop fault" cx="14" cy="84" r="8"/></svg>
+          <div class="stop-line line" data-on="2"><b>Verify</b></div>
+          <div class="file-lines"><pre class="highlighted"><code><span class="highlight line" data-on="2" aria-hidden="true"></span><span>mode: archive</span></code></pre></div>
+          <p class="fault line" data-on="2" style="margin-top:.5625rem">Mismatch: the run stops</p>
+        </li>
+        <li data-time="2400">
+          <!-- This piece goes on where the first one ends, after 700 + 1000 + 600 ms. -->
+          <span class="track unlit" aria-hidden="true"></span>
+          <span class="track done lit" data-on="2 3 4" data-wait="2300" aria-hidden="true" style="--for:300ms;--with:linear"></span>
+          <svg class="packet" data-on="4" data-path="0,0 0,100%" aria-hidden="true"><circle class="bead" cx="14" r="8"/></svg>
+          <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true">
+            <circle class="halo" cx="14" cy="16" r="16"/>
+            <circle class="stop unlit" cx="14" cy="16" r="11"/>
+            <circle class="stop done show" data-on="2 3 4" data-wait="2300" cx="14" cy="16" r="11"/>
+            <circle class="sign late" data-on="3" data-wait="arrive" data-leave="0" cx="14" cy="16" r="4.5"/>
+          </svg>
+          <div class="stop-line line" data-on="3"><b>Record</b><span>Manifest, then checkpoint</span></div>
+        </li>
+        <li data-time="2400">
+          <span class="track unlit" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+          <span class="track done lit" data-on="2 3 4" data-wait="2600" aria-hidden="true" style="--for:100ms;--with:ease-out;bottom:auto;height:1rem"></span>
+          <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="4" d="M14 16L43 50H50"/><circle class="stop unlit" cx="14" cy="16" r="11"/><circle class="stop done show" data-on="2 3 4" data-wait="2600" cx="14" cy="16" r="11"/><path class="check late mark" data-on="4" data-wait="arrive" stroke-width="3" d="M8.9 16.4L12.7 20.3L19.1 12.2"/></svg>
+          <div class="stop-line line" data-on="4"><b>Delete</b><span>Filter applied again</span></div>
+          <pre class="file-lines line" data-on="4"><code><span class="key">key:</span> id</code></pre>
+        </li>
+      </ol>
+      <div class="controls"></div>
+    </div>
+  </article>
+
+  <article class="pattern two-up ruled" id="value">
+    <div>
+      <h3>A value plate slides out of its stop</h3>
+      <p>Shows how one setting changes on its way through tp-tuner. Each stop puts its value on the line below it: 4 is read, 1.1 is the target, and the gate holds the value at 2.</p>
+      <ul class="terms" role="list">
+        <li><b>Values.</b> A plate shows only a value that the tool read, aimed for or recommended. Do not count through the numbers in between.</li>
+        <li><b>Order.</b> A plate lies over the track and under its stop, so it comes out from behind it. The 2 appears in its place, where the branch of the limit rejoins the line.</li>
+        <li><b>Timing.</b> <code>--motion-travel</code> with <code>--ease-travel</code>, or less with <code>--for</code> when the way is short. A plate waits <code>state arrive</code>, until the packet has reached the stop.</li>
+        <li><b>Reduced motion.</b> The plate fades in where it belongs, in 120 ms.</li>
+        <li><b>Build it.</b> A <code>plate</code> in a <code>ride</code>, and <code>--from</code> for the distance. Their styles are not in the shared files, because on the site only the tp-tuner page uses them. The markup starts with the styles that it needs.</li>
+      </ul>
+    </div>
+    <div class="scene line-tuner" data-scene="Value plate" data-play="manual" data-rest="drawing">
+      <ol role="list" class="figure stages stop-list" aria-label="Three stops of tp-tuner, with the value of random_page_cost">
+        <li data-time="2800">
+          <span class="track" aria-hidden="true" style="top:1rem"></span>
+          <!-- The run has its own copy of the 4 (.late). The one in the complete drawing is .rest, at the end of this item. -->
+          <span class="late ride" data-on="1 2 3" data-wait="state arrive" aria-hidden="true" style="--from:-100%"><span class="plate" data-value="4"></span></span>
+          <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="1" d="M14 16L43 50H50"/><circle class="packet" data-on="1" data-wait="state" data-path="50,50 43,50 14,16" r="8"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+          <div class="stop-line line" data-on="1"><b>Read the settings</b></div>
+          <div class="file-lines"><span class="bracket wire" data-on="1" aria-hidden="true"></span><pre class="line" data-on="1"><code><span class="key">engine:</span> postgres</code><code><span class="key">host:</span> db1.example.com</code></pre></div>
+          <p class="caption line" data-on="1"><code>random_page_cost</code> is 4</p>
+          <span class="rest plate" aria-hidden="true" style="bottom:1.375rem">4</span>
+        </li>
+        <li data-time="2800">
+          <span class="track" aria-hidden="true"></span>
+          <span class="show ride" data-on="2 3" data-wait="state arrive" aria-hidden="true" style="--from:-100%;--for:600ms;left:-.4375rem;width:2.625rem"><span class="plate">1.1</span></span>
+          <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire done" data-on="2" d="M14 16L43 50H54"/><circle class="packet done" data-on="2" data-wait="state" data-path="54,50 43,50 14,16" r="8"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+          <div class="stop-line line" data-on="2"><b>Apply the rules</b></div>
+          <div class="file-lines"><pre class="highlighted"><code><span class="highlight line" data-on="2" aria-hidden="true"></span><span>--ram 8GB --cpus 4 <span class="nowrap">--storage ssd</span></span></code></pre></div>
+          <p class="caption line" data-on="2">Target for SSD storage: 1.1</p>
+        </li>
+        <li data-time="3200" style="min-height:7.25rem">
+          <span class="track" aria-hidden="true" style="bottom:auto;height:6rem"></span>
+          <svg viewBox="0 0 54 120" width="54" height="120" overflow="visible" aria-hidden="true">
+            <path class="bar unlit" d="M14 51H36L44 59V90L36 98H19"/>
+            <path class="bar fault show" data-on="3" data-wait="arrive" d="M14 51H36L44 59V90L36 98H19"/>
+            <circle class="packet" data-on="3" data-wait="arrive" data-path="14,51 36,51 44,59 44,90 36,98 14,98" r="8"/>
+            <rect class="signal" x="0" y="1.5" width="28" height="65" rx="5"/>
+            <circle class="stop unlit" cx="14" cy="17" r="8"/><circle class="stop unlit" cx="14" cy="51" r="8"/>
+            <!-- The mint lamp goes out as the coral one lights. -->
+            <circle class="stop done show" data-on="1 2" data-leave="arrive" cx="14" cy="17" r="8"/>
+            <circle class="stop fault show" data-on="3" data-wait="arrive" cx="14" cy="51" r="8"/>
+            <!-- The 1.1 passes under the edge of the gate, because this svg cuts it off there. -->
+            <svg x="1.5" y="3" width="25" height="62"><g class="packet tile" data-on="3" data-path="12.5,-37 12.5,48"><rect x="-12" y="-9" width="24" height="18" rx="4"/><text dy=".35em">1.1</text></g></svg>
+          </svg>
+          <div class="stop-line line" data-on="3"><b>Check the limits</b></div>
+          <p class="fault line" data-on="3" style="margin-top:.3125rem">Lowest allowed: 2, half of 4</p>
+          <span class="show held plate" data-on="3" data-wait="arrive arrive" aria-hidden="true" style="top:5.25rem">2</span>
+        </li>
+      </ol>
+      <div class="controls"></div>
+    </div>
+  </article>
+</div>
+
+<svg class="hide" id="change-shapes" aria-hidden="true">
+  <g id="change-small" class="change" stroke-width="3.5"><rect x="-12" y="-12" width="24" height="24" rx="5.5"/><rect x="-7" y="-7" width="14" height="14" rx="2.5"/></g>
+  <g id="change-tiny" class="change" stroke-width="3"><rect x="-9.5" y="-9.5" width="19" height="19" rx="4.5"/><rect x="-5.5" y="-5.5" width="11" height="11" rx="2"/></g>
+</svg>
+
+<div class="band on-ghost line-ghostfleet">
+  <article class="pattern two-up ruled" id="rollout">
+    <div>
+      <h3>A track that splits</h3>
+      <p>Shows the order in which databases change. This is GhostFleet’s planned design and not a working feature, so every stop is hollow and the track is dashed.</p>
+      <ul class="terms" role="list">
+        <li><b>Mark.</b> A packet leaves a small mark on each stop that it has reached. It stays until the end of the step, so the finished stops can be counted.</li>
+        <li><b>Timing.</b> One <code>--motion-stagger</code> between databases of a batch. The name of a database comes back to full strength as its packet arrives.</li>
+        <li><b>Reduced motion.</b> All marks of the batch appear together. The order of the stops remains, because each has its own step.</li>
+        <li><b>Build it.</b> One packet for each branch, all on the same step, with <code>arrive</code>, <code>stagger arrive</code> and <code>stagger stagger arrive</code>. Each mark waits one <code>arrive</code> longer than its packet. The markup starts with the styles and the shapes that it needs, and belongs on a page with <code>on-ghost line-ghostfleet</code> on its body.</li>
+      </ul>
+    </div>
+    <div class="scene" data-scene="Split, planned design" data-play="manual" data-rest="drawing">
+      <ol role="list" class="figure stages stop-list" aria-label="Two planned stops of GhostFleet: Canary, then Roll out to databases 2, 3 and 4">
+        <li data-time="2000">
+          <span class="track" aria-hidden="true" style="top:6.25rem"></span>
+          <svg class="packet" data-on="2" data-path="0,68 0,100%" aria-hidden="true"><use href="#change-small" x="14"/></svg>
+          <svg viewBox="0 0 84 110" width="84" height="110" overflow="visible" aria-hidden="true"><rect class="signal" stroke-dasharray="7 4.02" x="27.5" y="1.5" width="25" height="97" rx="5"/><path class="bar fault" stroke-dasharray="5 3" d="M54 84H67"/><path class="bar fault" d="M69 73V95"/><circle class="stop hollow" cx="40" cy="16" r="6.5"/><g class="trace" stroke-width="1.8"><rect class="late mark" data-on="1 2" data-wait="state" x="37.9" y="13.9" width="4.2" height="4.2" rx="1"/></g><circle class="stop hollow fault" cx="40" cy="84" r="6.5"/></svg>
+          <div class="stop-line line" data-on="1"><b>Canary</b><span>DB 1 first</span></div>
+          <p class="fault line" data-on="1" style="margin-top:2.5rem">Unhealthy: the rollout stops</p>
+        </li>
+        <li class="fan" data-time="4000">
+          <span class="track" aria-hidden="true" style="bottom:6.0625rem"></span>
+          <svg class="split-end" viewBox="0 0 300 97" width="300" height="97" aria-hidden="true"><path class="track" d="M40 2.6V10.4M40 15.6V23.4M40 28.6V36.4M40 41.6V49.4M40 54.6V62.4"/><path class="track" stroke-dasharray="14.04 5.19 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 5.2 7.8 999" d="M40 19.5L65.54 45.05H195.55L229.67 79.17"/><path class="track" stroke-dasharray="16.89 5.23 7.8 999" d="M104.54 45.05L138.67 79.17"/></svg>
+          <!-- One packet for each database. Each leaves one stagger after the one before it. -->
+          <svg class="packet" data-on="2" data-wait="arrive" data-path="0,-100% 0,0" aria-hidden="true"><svg y="100%" overflow="visible"><use href="#change-small" x="14"/></svg></svg>
+          <svg class="packet" data-on="2" data-wait="stagger arrive" data-path="0,-100% 0,-59.67 25.54,-34.12 64.54,-34.12 98.67,0" aria-hidden="true"><svg y="100%" overflow="visible"><use href="#change-small" x="14"/></svg></svg>
+          <svg class="packet" data-on="2" data-wait="stagger stagger arrive" data-path="0,-100% 0,-59.67 25.54,-34.12 155.55,-34.12 189.67,0" aria-hidden="true"><svg y="100%" overflow="visible"><use href="#change-small" x="14"/></svg></svg>
+          <svg viewBox="0 0 84 32" width="84" height="32" overflow="visible" aria-hidden="true"><circle class="halo" cx="40" cy="16" r="13"/><circle class="stop hollow" cx="40" cy="16" r="9"/><g class="trace" stroke-width="2.2"><rect class="late mark" data-on="2" data-wait="arrive" x="37" y="13" width="6" height="6" rx="1"/></g></svg>
+          <div class="stop-line line" data-on="2"><b>Roll out</b><span>In limited batches</span></div>
+          <svg class="split-end" viewBox="0 0 300 97" width="300" height="97" aria-hidden="true">
+            <g class="halo"><circle cx="40" cy="79.17" r="14"/><circle cx="138.67" cy="79.17" r="14"/><circle cx="229.67" cy="79.17" r="14"/></g>
+            <g class="stop hollow"><circle cx="40" cy="79.17" r="9"/><circle cx="138.67" cy="79.17" r="9"/><circle cx="229.67" cy="79.17" r="9"/></g>
+            <!-- The mark that each packet leaves on its stop -->
+            <g class="trace" stroke-width="2.2">
+              <rect class="late mark" data-on="2" data-wait="arrive arrive" x="37" y="76.17" width="6" height="6" rx="1"/>
+              <rect class="late mark" data-on="2" data-wait="stagger arrive arrive" x="135.67" y="76.17" width="6" height="6" rx="1"/>
+              <rect class="late mark" data-on="2" data-wait="stagger stagger arrive arrive" x="226.67" y="76.17" width="6" height="6" rx="1"/>
             </g>
           </svg>
-        </div>
-        <ol class="stages" role="list">
-          <li><b>Idle</b>The part is present but has no role in this step.</li>
-          <li><b>Active</b>The outline turns mint while the part is working.</li>
-          <li><b>Set aside</b>The part fades to 70% once another has replaced it.</li>
-        </ol>
-      </div>
+          <span class="db line" data-on="2" data-wait="arrive arrive" style="left:3.75rem">DB 2</span> <span class="db line" data-on="2" data-wait="stagger arrive arrive" style="left:9.9169rem">DB 3</span> <span class="db line" data-on="2" data-wait="stagger stagger arrive arrive" style="left:15.6044rem">DB 4</span>
+        </li>
+      </ol>
+      <div class="controls"></div>
     </div>
-    <dl class="spec">
-      <div><dt>Timing</dt><dd><code>--motion-state</code> with <code>--ease-state</code>, on opacity and stroke color.</dd></div>
-      <div><dt>Reduced version</dt><dd>The same fade in 120 ms, with no delay.</dd></div>
-      <div><dt>Build it</dt><dd>Add <code>node</code>, <code>chip</code>, <code>edge</code>, <code>show</code> or <code>fades</code>, plus <code>data-on</code>. Always pair the color with a word or a step number.</dd></div>
-    </dl>
   </article>
 
-  <article class="pattern" id="sequence">
-    <h3>Step sequence</h3>
-    <p>Links a numbered list to the parts of a drawing, one step at a time. The list is also the manual control: each title is a button.</p>
-    <div class="arch demo" data-scene="Step sequence" data-play="once">
-      <div class="demo-body">
-        <div>
-          <svg viewBox="0 0 400 92" role="img" aria-label="tp-tuner reads statistics, applies its rules and prints a report.">
-            <path class="edge" data-on="2" d="M118 46h19m-7-7 7 7-7 7"/>
-            <path class="edge" data-on="3" d="M262 46h19m-7-7 7 7-7 7"/>
-            <rect class="node" data-on="1" x="1" y="6" width="110" height="80" rx="16"/><text class="mid" x="56" y="52">Statistics</text>
-            <rect class="node" data-on="2" x="145" y="6" width="110" height="80" rx="16"/><text class="mid" x="200" y="52">Rules</text>
-            <rect class="node" data-on="3" x="289" y="6" width="110" height="80" rx="16"/><text class="mid" x="344" y="52">Report</text>
+  <article class="pattern two-up ruled" id="rollback">
+    <div>
+      <h3>An attempt that is stopped</h3>
+      <p>Shows that something was refused, and that it changed nothing. Worker A loses its lease and worker B takes the next one. What worker A sends after that ends at a coral bar. This is also planned.</p>
+      <ul class="terms" role="list">
+        <li><b>Order.</b> Worker B has the change before the late attempt leaves worker A, so the drawing gives the reason before the refusal.</li>
+        <li><b>Timing.</b> A refusal has the speed of any other packet, or less time on a shorter path. The bar gets thicker as it stops the attempt, and the attempt rests against it until the step ends.</li>
+        <li><b>Reduced motion.</b> The attempt appears at rest against the bar.</li>
+        <li><b>Build it.</b> A <code>packet</code>, then a <code>late</code> copy where it stops, with <code>data-leave="0"</code> so it is gone when the next step starts. The markup needs the same page as the split above.</li>
+        <li><b>Rollback.</b> The drawing has no rollback, which is a later phase of the roadmap. If you add one, do not suggest that it restores dropped data: that still requires a backup.</li>
+      </ul>
+    </div>
+    <div class="scene" data-scene="Stopped attempt, planned design" data-play="manual" data-rest="drawing">
+      <ol role="list" class="figure stages stop-list" aria-label="Three planned stops of GhostFleet: Claim, Take over and Roll out">
+        <li data-time="2000">
+          <span class="track" aria-hidden="true"></span>
+          <svg class="packet" data-on="2" data-path="0,0 0,100%" aria-hidden="true"><use href="#change-small" x="14"/></svg>
+          <svg viewBox="0 0 84 32" width="84" height="32" overflow="visible" aria-hidden="true"><circle class="halo" cx="40" cy="16" r="13"/><circle class="stop hollow" cx="40" cy="16" r="9"/><g class="trace" stroke-width="2.2"><rect class="late mark" data-on="1" data-wait="state" data-leave="0" x="37" y="13" width="6" height="6" rx="1"/></g></svg>
+          <div class="stop-line line" data-on="1"><b>Claim</b><span>One worker, one lease</span></div>
+        </li>
+        <li data-time="3800">
+          <span class="track" aria-hidden="true" style="top:5.625rem"></span>
+          <svg viewBox="0 0 84 90" width="84" height="90" overflow="visible" aria-hidden="true">
+            <path class="track" d="M40 34V42"/>
+            <path class="track unlit" stroke-dasharray="0 18 8 5 8 5 8 5 8 5 8 99" d="M12.4 16V51L40 78.6V82.6"/>
+            <path class="track show" data-on="2 3" data-wait="1500" stroke-dasharray="0 18 8 5 8 5 8 5 8 5 8 99" d="M12.4 16V51L40 78.6V82.6"/>
+            <!-- The attempt at rest against the bar -->
+            <use class="late" href="#change-tiny" data-on="2" data-wait="2650" data-leave="0" x="40" y="36"/>
           </svg>
-        </div>
-        <ol class="stages" role="list">
-          <li><b>Read</b>tp-tuner reads the server’s own statistics.</li>
-          <li><b>Apply the rules</b>Each rule compares a setting with its target.</li>
-          <li><b>Report</b>Prints the recommendation. The server is not changed.</li>
-        </ol>
-      </div>
-    </div>
-    <dl class="spec">
-      <div><dt>Timing</dt><dd><code>--motion-step</code> per step. Use three to six steps.</dd></div>
-      <div><dt>Reduced version</dt><dd>Does not start by itself. It opens on the last step, and the reader selects a step or presses Play.</dd></div>
-      <div><dt>Build it</dt><dd>An <code>ol.stages</code> with one <code>li</code> per step and the title in <code>b</code>. The player turns each title into a button.</dd></div>
-    </dl>
-  </article>
-
-  <article class="pattern" id="packet">
-    <h3>Data packet along a path</h3>
-    <p>Shows direction and content. A dot is a request or a command. Three bars are rows. The packet starts inside the sender and ends inside the receiver.</p>
-    <div class="arch demo" data-scene="Data packet" data-play="once">
-      <div class="demo-body">
-        <div>
-          <svg viewBox="0 0 400 232" role="img" aria-label="A scheduler starts tp-archiver. Rows go from MySQL to tp-archiver, and from tp-archiver to storage.">
-            <path class="edge" data-on="1" d="M157 29h55m-8-8 8 8-8 8"/>
-            <path class="edge" data-on="2" d="M157 186h28V66h27m-8-8 8 8-8 8"/>
-            <path class="edge" data-on="3" d="M310 97v35m-8-8 8 8 8-8"/>
-            <rect class="node" data-on="1" x="1" y="1" width="150" height="56" rx="16"/><text class="mid" x="76" y="35">Scheduler</text>
-            <rect class="node" data-on="1 2 3" x="220" y="1" width="179" height="90" rx="16"/><text x="238" y="34">tp-archiver</text>
-            <rect class="node" data-on="2" x="1" y="140" width="150" height="91" rx="16"/><text x="19" y="173">MySQL</text>
-            <rect class="node" data-on="3" x="220" y="140" width="179" height="91" rx="16"/><text x="238" y="173">Storage</text>
-            <g class="old"><circle cx="27" cy="201" r="8"/><rect x="42" y="193" width="50" height="16" rx="8"/><rect x="99" y="193" width="34" height="16" rx="8"/></g>
-            <g class="old show" data-on="2 3" data-wait="arrive"><circle cx="246" cy="62" r="8"/><rect x="261" y="54" width="50" height="16" rx="8"/><rect x="318" y="54" width="34" height="16" rx="8"/></g>
-            <g class="old show" data-on="3" data-wait="arrive"><circle cx="246" cy="201" r="8"/><rect x="261" y="193" width="50" height="16" rx="8"/><rect x="318" y="193" width="34" height="16" rx="8"/></g>
-            <circle class="packet" data-on="1" data-path="143,29 232,29" r="9"/>
-            <g class="packet" data-on="2" data-path="130,186 185,186 185,66 244,66"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-            <g class="packet" data-on="3" data-path="310,76 310,166"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
+          <!-- The late attempt of worker A leaves after 2100 ms and travels for 800 ms. -->
+          <svg class="packet" data-on="2" data-wait="2100" data-for="800" data-path="0,0 0,20" aria-hidden="true"><use href="#change-tiny" x="14"/></svg>
+          <svg class="packet" data-on="3" data-path="-27.6,0 -27.6,35 0,62.6 0,100%" aria-hidden="true"><use href="#change-small" x="14"/></svg>
+          <svg viewBox="0 0 84 90" width="84" height="90" overflow="visible" aria-hidden="true">
+            <!-- The bar, and its thicker copy for the moment in which it stops the attempt -->
+            <path class="bar fault" d="M30 47H50"/>
+            <path class="bar fault late" data-on="2" data-wait="2800" data-leave="0" style="stroke-width:9" d="M30 47H50"/>
+            <rect class="signal" stroke-dasharray="7 4.15" x="-.1" y="3.5" width="52.6" height="25" rx="12.5"/>
+            <circle class="stop hollow" cx="12.4" cy="16" r="6"/><circle class="stop hollow" cx="40" cy="16" r="6"/>
+            <g class="trace" stroke-width="1.8">
+              <!-- Worker B has the change after 1500 ms. Until 2600 ms worker A shows it too: a packet that stays in its place. -->
+              <rect class="late mark" data-on="2" data-wait="1500" data-leave="0" x="10.4" y="14" width="4" height="4" rx="1"/>
+              <rect class="packet" data-on="2" data-wait="arrive" data-for="1700" data-path="40,16 40,16.01" x="-2" y="-2" width="4" height="4" rx="1"/>
+            </g>
           </svg>
-        </div>
-        <ol class="stages" role="list">
-          <li><b>Start</b>A scheduler starts the job. The dot is a command.</li>
-          <li><b>Read</b>Rows leave MySQL as bars and follow the bend.</li>
-          <li><b>Write</b>The rows appear in storage as the packet arrives.</li>
-        </ol>
-      </div>
+          <div class="stop-line line" data-on="2"><b>Take over</b><span>If a lease is lost</span></div>
+          <p class="fault line" data-on="2">Worker A: lease lost</p>
+        </li>
+        <li data-time="2000">
+          <svg viewBox="0 0 84 32" width="84" height="32" overflow="visible" aria-hidden="true"><circle class="halo" cx="40" cy="16" r="13"/><circle class="stop hollow" cx="40" cy="16" r="9"/><g class="trace" stroke-width="2.2"><rect class="late mark" data-on="3" data-wait="arrive" x="37" y="13" width="6" height="6" rx="1"/></g></svg>
+          <div class="stop-line line" data-on="3"><b>Roll out</b><span>In limited batches</span></div>
+        </li>
+      </ol>
+      <div class="controls"></div>
     </div>
-    <dl class="spec">
-      <div><dt>Timing</dt><dd><code>--motion-travel</code> with <code>--ease-travel</code>, over the whole path and not per segment. The result waits <code>--motion-arrive</code>.</dd></div>
-      <div><dt>Reduced version</dt><dd>No packet. The arrow is highlighted to show the direction, and the result appears at once.</dd></div>
-      <div><dt>Build it</dt><dd>Add <code>packet</code>, <code>data-on</code> and <code>data-path</code>. Draw it last, centered on 0,0. For a second packet, add <code>data-wait="stagger"</code>.</dd></div>
-    </dl>
+  </article>
+</div>
+
+<div class="band light">
+  <article class="pattern two-up ruled" id="feedback">
+    <div>
+      <h3>Button and link feedback</h3>
+      <p>Confirms that a control was pressed. Try these with a pointer, or with Tab and Space.</p>
+      <ul class="terms" role="list">
+        <li><b>Timing.</b> A press shrinks the button to 97% in <code>--motion-fast</code>. Hover and focus styles change at once. “Copied”, or the check mark in place of the copy icon, stays for <code>--motion-notice</code>.</li>
+        <li><b>Reduced motion.</b> No shrinking. The underline, the focus outline and the confirmation are unchanged.</li>
+        <li><b>Build it.</b> Add <code>press</code> to a button. The Enter key acts at once, without the shrink, so the result must also be visible.</li>
+        <li><b>Leave out.</b> Never delay or fade a focus outline, and never move a link on hover.</li>
+      </ul>
+    </div>
+    <div class="trial">
+      <div class="controls"><button class="press" type="button">Press and hold</button></div>
+      <p><a href="#feedback">Hover or focus this link</a></p>
+      <div class="command"><pre><code><span>tp-archiver validate</span><i class="leader" aria-hidden="true"></i></code></pre></div>
+      <pre data-name="The button of this example"><code>&lt;button class="press" type="button"&gt;Press and hold&lt;/button&gt;</code></pre>
+    </div>
   </article>
 
-  <article class="pattern" id="verify">
-    <h3>Verify and confirm</h3>
-    <p>Shows that a check has finished, and how it ended. The mark appears only after the data has traveled back, never at the same time as the copy.</p>
-    <div class="arch demo" data-scene="Verify" data-play="once">
-      <div class="demo-body">
-        <div>
-          <svg viewBox="0 0 400 230" role="img" aria-label="tp-archiver reads two chunks back from storage. The first matches its checksum. The second does not, so the run stops.">
-            <path class="edge" data-on="1" d="M173 84h48m-8-8 8 8-8 8"/>
-            <path class="edge" data-on="3" d="M173 164h48m-8-8 8 8-8 8"/>
-            <rect class="node" data-on="1 3" x="1" y="1" width="166" height="228" rx="16"/><text x="19" y="34">Storage</text>
-            <rect class="node" data-on="1 2 3 4" x="229" y="1" width="170" height="228" rx="16"/><text x="247" y="34">tp-archiver</text>
-            <rect class="chip" data-on="1 2" x="18" y="62" width="132" height="44" rx="22"/><text class="small mid" x="84" y="90">Chunk 1</text>
-            <rect class="chip" data-on="3 4" x="18" y="142" width="132" height="44" rx="22"/><text class="small mid" x="84" y="170">Chunk 2</text>
-            <g class="mark" data-on="2 3 4"><circle class="old" cx="262" cy="84" r="14"/><path class="tick" d="m256 84 4 5 8-9"/></g>
-            <text class="small show" data-on="2 3 4" x="288" y="89">Match</text>
-            <path class="stop mark" data-on="4" d="m254 156 16 16m0-16-16 16"/>
-            <text class="small show" data-on="4" x="288" y="169">Mismatch</text>
-            <g class="packet" data-on="1" data-path="140,84 255,84"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-            <g class="packet" data-on="3" data-path="140,164 255,164"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-          </svg>
-        </div>
-        <ol class="stages" role="list">
-          <li><b>Read back</b>tp-archiver reads the first file back from storage.</li>
-          <li><b>Match</b>The SHA-256 checksums are equal, so the copy is confirmed.</li>
-          <li><b>Next chunk</b>The second file is read back the same way.</li>
-          <li><b>Mismatch</b>The run stops, and this chunk’s rows stay in MySQL.</li>
-        </ol>
-      </div>
-    </div>
-    <dl class="spec">
-      <div><dt>Timing</dt><dd><code>--motion-state</code>. The mark fades in and grows from 60% to full size, once. It does not bounce or repeat.</dd></div>
-      <div><dt>Reduced version</dt><dd>The mark fades in at full size in 120 ms.</dd></div>
-      <div><dt>Build it</dt><dd>Add <code>mark</code> to a group with a <code>tick</code>, or to a <code>stop</code> path. Put the result in words beside it. Show success and failure at the same speed.</dd></div>
-    </dl>
-  </article>
-
-  <article class="pattern" id="remove">
-    <h3>Remove and delete</h3>
-    <p>Shows that rows are gone, and where they were. Rows fade out and leave a dashed outline, and the other rows do not close the gap.</p>
-    <div class="arch demo" data-scene="Remove" data-play="once">
-      <div class="demo-body">
-        <div>
-          <svg viewBox="0 0 400 226" role="img" aria-label="A MySQL table with four rows. After the copy is verified, two archived rows are deleted. A third archived row stays because it no longer matches the filter.">
-            <rect class="node" data-on="1 2 3" x="1" y="1" width="398" height="224" rx="16"/><text x="19" y="35">MySQL</text>
-            <g class="mark" data-on="1 2 3"><circle class="old" cx="262" cy="29" r="14"/><path class="tick" d="m256 29 4 5 8-9"/></g>
-            <text class="small show" data-on="1 2 3" x="284" y="34">Copy verified</text>
-            <g class="row"><circle cx="30" cy="74" r="9"/><rect x="48" y="65" width="98" height="18" rx="9"/><rect x="155" y="65" width="66" height="18" rx="9"/>
-              <circle cx="30" cy="194" r="9"/><rect x="48" y="185" width="84" height="18" rx="9"/><rect x="141" y="185" width="80" height="18" rx="9"/></g>
-            <g class="empty"><circle cx="30" cy="114" r="8"/><rect x="49" y="106" width="70" height="16" rx="8"/><rect x="129" y="106" width="91" height="16" rx="8"/>
-              <circle cx="30" cy="154" r="8"/><rect x="49" y="146" width="106" height="16" rx="8"/><rect x="165" y="146" width="40" height="16" rx="8"/></g>
-            <g class="old show" data-on="1"><circle cx="30" cy="114" r="9"/><rect x="48" y="105" width="72" height="18" rx="9"/><rect x="128" y="105" width="93" height="18" rx="9"/>
-              <circle cx="30" cy="154" r="9"/><rect x="48" y="145" width="108" height="18" rx="9"/><rect x="164" y="145" width="42" height="18" rx="9"/></g>
-            <g class="old show" data-on="1 2"><circle cx="30" cy="194" r="9"/><rect x="48" y="185" width="84" height="18" rx="9"/><rect x="141" y="185" width="80" height="18" rx="9"/></g>
-            <text class="small show" data-on="3" x="238" y="199">No longer matches</text>
-          </svg>
-        </div>
-        <ol class="stages" role="list">
-          <li><b>Verified</b>Three mint rows have a confirmed copy in the archive.</li>
-          <li><b>Delete</b>Rows that still match the filter are removed together.</li>
-          <li><b>Keep</b>A row that no longer matches the filter stays.</li>
-        </ol>
-      </div>
-    </div>
-    <dl class="spec">
-      <div><dt>Timing</dt><dd><code>--motion-state</code>, on opacity. Rows of one chunk leave together, because they are deleted together.</dd></div>
-      <div><dt>Reduced version</dt><dd>The rows fade in 120 ms. The outline stays, so the result looks the same.</dd></div>
-      <div><dt>Build it</dt><dd>Draw an <code>empty</code> outline, then the rows on top with <code>show</code>. End their <code>data-on</code> at the step before the delete. Never start with the delete.</dd></div>
-    </dl>
-  </article>
-
-  <article class="pattern" id="value">
-    <h3>Value change on a slider</h3>
-    <p>Shows how far a recommendation is from the current value, and in which direction. The white ring marks the current value and never moves.</p>
-    <div class="arch demo" data-scene="Value change" data-play="once">
-      <div class="demo-body">
-        <div>
-          <div class="figure values">
-            <div><p><code>effective_cache_size</code><span>4096 <span class="show" data-on="2 3" data-wait="arrive">to <b>6144 MB</b></span></span></p><span class="slider" data-on="2 3" style="--to:79.2"><i></i></span></div>
-            <div><p><code>checkpoint_completion_target</code><span>0.5 <span class="show" data-on="2 3" data-wait="arrive">to <b>0.9</b></span></span></p><span class="slider" data-on="2 3" style="--to:92.4"><i></i></span></div>
-            <div><p><code>random_page_cost</code><span>4 <span class="show" data-on="2 3" data-wait="arrive">to <b>2</b></span></span></p><span class="slider" data-on="2 3" style="--to:0"><i></i></span></div>
-            <p class="limits"><span>Half</span><span>Current value</span><span>Double</span></p>
-          </div>
-        </div>
-        <ol class="stages" role="list">
-          <li><b>Current</b>Every setting starts in the middle, at its present value.</li>
-          <li><b>Recommended</b>The knob moves to the new value, then the number appears.</li>
-          <li><b>Limit</b>No run moves a setting past half or double.</li>
-        </ol>
-      </div>
-    </div>
-    <dl class="spec">
-      <div><dt>Timing</dt><dd><code>--motion-travel</code> with <code>--ease-travel</code>. The number appears after <code>--motion-arrive</code>.</dd></div>
-      <div><dt>Reduced version</dt><dd>The knob is at the new value at once. The ring and the bar still show the distance.</dd></div>
-      <div><dt>Build it</dt><dd><code>slider</code> with <code>--to</code> from 0 to 100. Do not count through the numbers in between: they were never recommended.</dd></div>
-    </dl>
-  </article>
-
-  <article class="pattern" id="rollout">
-    <h3>Staged rollout</h3>
-    <p>Shows the order in which databases change. One goes first, and the next batch starts only after the check mark. This is GhostFleet’s planned design, not a working feature.</p>
-    <div class="arch ink demo" data-scene="Staged rollout" data-play="once">
-      <div class="demo-body">
-        <div>
-          <svg viewBox="0 0 400 190" role="img" aria-label="Planned design: a change reaches the canary database first, then databases 2 and 3, then database 4. Each is checked before the next batch.">
-            <rect class="node" data-on="1 2" x="1" y="1" width="88" height="140" rx="16"/><rect class="node" data-on="3" x="104" y="1" width="88" height="140" rx="16"/><rect class="node" data-on="3" x="208" y="1" width="88" height="140" rx="16"/><rect class="node" data-on="4" x="311" y="1" width="88" height="140" rx="16"/>
-            <text class="small mid" x="45" y="28">Canary</text><text class="small mid" x="148" y="28">DB 2</text><text class="small mid" x="252" y="28">DB 3</text><text class="small mid" x="355" y="28">DB 4</text>
-            <g class="row"><rect x="17" y="44" width="56" height="12" rx="6"/><rect x="17" y="66" width="38" height="12" rx="6"/><rect x="17" y="88" width="48" height="12" rx="6"/><rect x="120" y="44" width="56" height="12" rx="6"/><rect x="120" y="66" width="38" height="12" rx="6"/><rect x="120" y="88" width="48" height="12" rx="6"/><rect x="224" y="44" width="56" height="12" rx="6"/><rect x="224" y="66" width="38" height="12" rx="6"/><rect x="224" y="88" width="48" height="12" rx="6"/><rect x="327" y="44" width="56" height="12" rx="6"/><rect x="327" y="66" width="38" height="12" rx="6"/><rect x="327" y="88" width="48" height="12" rx="6"/></g>
-            <rect class="old show" data-on="1 2 3 4" x="17" y="110" width="56" height="12" rx="6"/>
-            <rect class="old show" data-on="3 4" x="120" y="110" width="56" height="12" rx="6"/>
-            <rect class="old show" data-on="3 4" data-wait="stagger" x="224" y="110" width="56" height="12" rx="6"/>
-            <rect class="old show" data-on="4" x="327" y="110" width="56" height="12" rx="6"/>
-            <g class="mark" data-on="2 3 4"><circle class="old" cx="45" cy="169" r="14"/><path class="tick" d="m39 169 4 5 8-9"/></g>
-            <g class="mark" data-on="3 4" data-wait="stagger arrive"><circle class="old" cx="148" cy="169" r="14"/><path class="tick" d="m142 169 4 5 8-9"/></g>
-            <g class="mark" data-on="3 4" data-wait="stagger arrive"><circle class="old" cx="252" cy="169" r="14"/><path class="tick" d="m246 169 4 5 8-9"/></g>
-            <g class="mark" data-on="4" data-wait="arrive"><circle class="old" cx="355" cy="169" r="14"/><path class="tick" d="m349 169 4 5 8-9"/></g>
-          </svg>
-        </div>
-        <ol class="stages" role="list">
-          <li><b>Canary</b>One database takes the change first.</li>
-          <li><b>Check</b>The rollout waits until the canary is healthy.</li>
-          <li><b>First batch</b>Two databases change in turn, then both are checked.</li>
-          <li><b>Last batch</b>The remaining database follows.</li>
-        </ol>
-      </div>
-    </div>
-    <dl class="spec">
-      <div><dt>Timing</dt><dd><code>--motion-state</code> per database, <code>--motion-stagger</code> between databases in a batch, and one step per batch.</dd></div>
-      <div><dt>Reduced version</dt><dd>A batch changes together. The order between batches remains, because each batch is its own step.</dd></div>
-      <div><dt>Build it</dt><dd>One <code>show</code> bar and one <code>mark</code> per database. Give each batch its own step number.</dd></div>
-    </dl>
-  </article>
-
-  <article class="pattern" id="rollback">
-    <h3>Halt and roll back</h3>
-    <p>Shows a rollout that stops. The databases that were never reached must look untouched, and the canary must end where it began. This is also planned, not a working feature.</p>
-    <div class="arch ink demo" data-scene="Rollback" data-play="once">
-      <div class="demo-body">
-        <div>
-          <svg viewBox="0 0 400 190" role="img" aria-label="Planned design: the canary database is unhealthy after a change. The rollout stops before the other three databases, and the canary returns to its starting schema.">
-            <rect class="node" data-on="1 2 4" x="1" y="1" width="88" height="140" rx="16"/><rect class="node" x="104" y="1" width="88" height="140" rx="16"/><rect class="node" x="208" y="1" width="88" height="140" rx="16"/><rect class="node" x="311" y="1" width="88" height="140" rx="16"/>
-            <text class="small mid" x="45" y="28">Canary</text><text class="small mid" x="148" y="28">DB 2</text><text class="small mid" x="252" y="28">DB 3</text><text class="small mid" x="355" y="28">DB 4</text>
-            <g class="row"><rect x="17" y="44" width="56" height="12" rx="6"/><rect x="17" y="66" width="38" height="12" rx="6"/><rect x="17" y="88" width="48" height="12" rx="6"/><rect x="120" y="44" width="56" height="12" rx="6"/><rect x="120" y="66" width="38" height="12" rx="6"/><rect x="120" y="88" width="48" height="12" rx="6"/><rect x="224" y="44" width="56" height="12" rx="6"/><rect x="224" y="66" width="38" height="12" rx="6"/><rect x="224" y="88" width="48" height="12" rx="6"/><rect x="327" y="44" width="56" height="12" rx="6"/><rect x="327" y="66" width="38" height="12" rx="6"/><rect x="327" y="88" width="48" height="12" rx="6"/></g>
-            <g class="empty show late" data-on="4"><rect x="18" y="111" width="54" height="10" rx="5"/></g>
-            <rect class="old show" data-on="1 2 3" x="17" y="110" width="56" height="12" rx="6"/>
-            <path class="stop mark" data-on="2 3" d="m37 161 16 16m0-16-16 16"/>
-            <text class="small mid show" data-on="3 4" x="148" y="174">Untouched</text><text class="small mid show" data-on="3 4" x="252" y="174">Untouched</text><text class="small mid show" data-on="3 4" x="355" y="174">Untouched</text>
-            <text class="small mid show late" data-on="4" data-wait="state" x="45" y="174">Restored</text>
-          </svg>
-        </div>
-        <ol class="stages" role="list">
-          <li><b>Canary</b>One database takes the change first.</li>
-          <li><b>Unhealthy</b>The check fails, and a stop mark appears.</li>
-          <li><b>Halt</b>No other database is changed.</li>
-          <li><b>Roll back</b>The canary returns to its starting schema.</li>
-        </ol>
-      </div>
-    </div>
-    <dl class="spec">
-      <div><dt>Timing</dt><dd>The same as a rollout. Do not make a rollback slower or more dramatic than the change it reverses.</dd></div>
-      <div><dt>Reduced version</dt><dd>The same four steps with 120 ms fades.</dd></div>
-      <div><dt>Build it</dt><dd>Fade the change out over an <code>empty</code> outline, as for a delete. Never suggest that a rollback restores dropped data: that needs a backup.</dd></div>
-    </dl>
-  </article>
-
-  <article class="pattern" id="feedback">
-    <h3>Button and link feedback</h3>
-    <p>Confirms that a control was pressed. Try these with a pointer, or with Tab and Space. They do not play by themselves.</p>
-    <div class="trial" data-scope="feedback">
-      <button class="button press" type="button">Press and hold</button>
-      <a href="#feedback">Hover or focus this link</a>
-      <div class="code"><button class="copy press" type="button" aria-live="polite">Copy</button><pre tabindex="0"><code>&lt;link rel="stylesheet" href="/design-system/motion/motion.css"&gt;</code></pre></div>
-    </div>
-    <dl class="spec">
-      <div><dt>Timing</dt><dd>A press shrinks the button to 97% in <code>--motion-fast</code>. Hover and focus styles change at once. “Copied” stays for <code>--motion-notice</code>.</dd></div>
-      <div><dt>Reduced version</dt><dd>No shrinking. The underline, the focus outline and “Copied” are unchanged.</dd></div>
-      <div><dt>Build it</dt><dd>Add <code>press</code> to a button. The Enter key acts at once, without the shrink, so the result must also be visible. Never delay or fade a focus outline, and never move a link on hover.</dd></div>
-    </dl>
-  </article>
-
-  <article class="pattern" id="entrance">
+  <article class="pattern ruled" id="entrance">
     <h3>Entrance</h3>
-    <p>There is no entrance pattern. Headings, text, tables and cards are in place when the page loads and do not fade or slide in on scroll. An entrance says nothing about data or steps, it delays reading, and it hides content if the script fails. A part that appears inside a drawing is a <a href="#state">state change</a>.</p>
+    <p class="lead">There is no entrance pattern. Headings, text, tables and drawings are in place when the page loads and do not fade or slide in on scroll. An entrance says nothing about data or steps, it delays reading, and it hides content if the script fails.</p>
   </article>
+</div>
 </section>
 
-<section class="band tint" id="diagram">
-  <h2>Build an architecture diagram</h2>
-  <p class="lead">A diagram is one inline SVG and one numbered list. Three attributes connect them. This one repeats until it is paused, like the diagrams on the product pages.</p>
+<section class="band" id="diagram">
+  <h2>Build a wired drawing</h2>
+  <p class="lead">A wired drawing is a file or a command with a wire from its lines to the stops that they control. It has three arrangements, and only the one on screen plays. This one runs once, like the drawings on the product pages.</p>
 
-  <div class="arch demo" data-scene="Architecture diagram">
-    <div class="demo-body">
-      <div>
-        <svg viewBox="0 0 400 110" role="img" aria-label="tp-archiver reads rows from MySQL and writes them to storage.">
-          <path class="edge" data-on="1" d="M105 58h20m-7-7 7 7-7 7"/>
-          <path class="edge" data-on="2" d="M275 58h20m-7-7 7 7-7 7"/>
-          <rect class="node" data-on="1" x="1" y="1" width="98" height="108" rx="16"/>
-          <text class="mid" x="50" y="36">MySQL</text>
-          <rect class="node" data-on="1 2" x="131" y="1" width="138" height="108" rx="16"/>
-          <text class="mid" x="200" y="36">tp-archiver</text>
-          <rect class="node" data-on="2" x="301" y="1" width="98" height="108" rx="16"/>
-          <text class="mid" x="350" y="36">Storage</text>
-          <rect class="row" x="20" y="80" width="60" height="16" rx="8"/>
-          <rect class="old show" data-on="1 2" data-wait="arrive" x="165" y="80" width="70" height="16" rx="8"/>
-          <rect class="old show" data-on="2" data-wait="arrive" x="320" y="80" width="60" height="16" rx="8"/>
-          <g class="packet" data-on="1" data-path="70,58 160,58"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-          <g class="packet" data-on="2" data-path="240,58 330,58"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-        </svg>
-      </div>
-      <ol class="stages" role="list">
-        <li><b>Read</b>Reads up to 1,000 matching rows by default.</li>
-        <li data-time="6000"><b>Write</b>Writes the chunk to S3 or a local path as one file, in Parquet or JSONL format.</li>
+  <div class="scene line-archiver" data-scene="Part of a job file and its route" data-play="once" data-rest="drawing">
+    <!-- From 1264px. Lines of the file are 32px high and stops are three lines apart. -->
+    <div class="figure wide" style="height:290px">
+      <svg viewBox="0 0 1200 290" width="1200" height="290" aria-hidden="true">
+        <!-- 1. The track, and the packets that travel on it -->
+        <path class="track" d="M824 48V240"/>
+        <g class="packet rows" data-on="2" data-wait="state" data-path="824,82 824,144"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+        <g class="packet rows" data-on="3" data-wait="state" data-path="824,144 824,240"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+        <!-- 2. The ground around each stop -->
+        <g class="halo"><circle cx="824" cy="48" r="19"/><circle cx="824" cy="144" r="19"/><circle cx="824" cy="240" r="19"/></g>
+        <!-- 3. Wires, level with the middle of a line of the file, and the packet that follows one -->
+        <path class="wire" data-on="1" d="M209 48H812"/>
+        <path class="wire" data-on="2" d="M246 80H255V176H246M255 144H812"/>
+        <path class="wire" data-on="3" d="M307 208H316V272H307M316 240H812"/>
+        <circle class="packet" data-on="1" data-wait="state" data-path="222,48 824,48" r="9"/>
+        <!-- 4. Stops, and the sign that each one shows while it works -->
+        <g class="stop"><circle cx="824" cy="48" r="13"/><circle cx="824" cy="144" r="13"/><circle cx="824" cy="240" r="13"/></g>
+        <circle class="sign late" data-on="1" data-wait="state arrive" data-leave="0" cx="824" cy="48" r="3.5"/>
+        <path class="sign late" data-on="2" data-wait="state arrive" data-leave="state" d="M818 139H830M818 144H826M818 149H828"/>
+        <path class="sign late" data-on="3" data-wait="state arrive" d="M818 235H830M818 240H826M818 245H828"/>
+      </svg>
+      <pre><code><span class="line"><span class="key">jobs:</span></span>
+<span class="line" data-on="1">  - <span class="key">name:</span> orders</span>
+<span class="line" data-on="2">    <span class="key">source:</span>
+      <span class="key">driver:</span> mysql
+      <span class="key">table:</span> orders
+      <span class="key">key:</span> id</span>
+<span class="line" data-on="3">    <span class="key">sink:</span>
+      <span class="key">driver:</span> s3
+      <span class="key">bucket:</span> my-archive</span></code></pre>
+      <!-- top is the middle of the stop less 18px -->
+      <ol role="list" class="stages" aria-label="The first three stops of tp-archiver" style="--x:886px">
+        <li class="line" data-on="1" data-time="2600" style="top:30px"><b>Start</b>CronJob, Argo, CI or cron</li>
+        <li class="line" data-on="2" data-time="2600" style="top:126px"><b>Read</b>Up to 1,000 rows by default</li>
+        <li class="line" data-on="3" data-time="2600" style="top:222px"><b>Write</b>One file per chunk</li>
       </ol>
     </div>
+
+    <!-- From 1000 to 1263px: the same parts, with lines of 28px -->
+    <div class="figure medium" style="height:256px">
+      <svg viewBox="0 0 932 256" width="932" height="256" aria-hidden="true">
+        <path class="track" d="M642 42V210"/>
+        <g class="packet rows" data-on="2" data-wait="state" data-path="642,76 642,126"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+        <g class="packet rows" data-on="3" data-wait="state" data-path="642,126 642,210"><rect x="-14" y="-14" width="28" height="28" rx="5"/><path d="M-8 -9H8M-8 0H3M-8 9H5.5"/></g>
+        <g class="halo"><circle cx="642" cy="42" r="19"/><circle cx="642" cy="126" r="19"/><circle cx="642" cy="210" r="19"/></g>
+        <path class="wire" data-on="1" d="M170 42H630"/>
+        <path class="wire" data-on="2" d="M199 70H208V154H199M208 126H630"/>
+        <path class="wire" data-on="3" d="M248 182H257V238H248M257 210H630"/>
+        <circle class="packet" data-on="1" data-wait="state" data-path="183,42 642,42" r="9"/>
+        <g class="stop"><circle cx="642" cy="42" r="13"/><circle cx="642" cy="126" r="13"/><circle cx="642" cy="210" r="13"/></g>
+        <circle class="sign late" data-on="1" data-wait="state arrive" data-leave="0" cx="642" cy="42" r="3.5"/>
+        <path class="sign late" data-on="2" data-wait="state arrive" data-leave="state" d="M636 121H648M636 126H644M636 131H646"/>
+        <path class="sign late" data-on="3" data-wait="state arrive" d="M636 205H648M636 210H644M636 215H646"/>
+      </svg>
+      <pre><code><span class="line"><span class="key">jobs:</span></span>
+<span class="line" data-on="1">  - <span class="key">name:</span> orders</span>
+<span class="line" data-on="2">    <span class="key">source:</span>
+      <span class="key">driver:</span> mysql
+      <span class="key">table:</span> orders
+      <span class="key">key:</span> id</span>
+<span class="line" data-on="3">    <span class="key">sink:</span>
+      <span class="key">driver:</span> s3
+      <span class="key">bucket:</span> my-archive</span></code></pre>
+      <ol role="list" class="stages" aria-label="The first three stops of tp-archiver" style="--x:694px">
+        <li class="line" data-on="1" data-time="2600" style="top:24px"><b>Start</b>CronJob, Argo, CI or cron</li>
+        <li class="line" data-on="2" data-time="2600" style="top:108px"><b>Read</b>Up to 1,000 rows by default</li>
+        <li class="line" data-on="3" data-time="2600" style="top:192px"><b>Write</b>One file per chunk</li>
+      </ol>
+    </div>
+
+    <!-- Below 1000px: a list, in which each stop is followed by its lines of the file -->
+    <ol role="list" class="figure narrow stages stop-list" aria-label="The first three stops of tp-archiver, with the config lines for each stop">
+      <li data-time="2600">
+        <span class="track" aria-hidden="true" style="top:1rem"></span>
+        <svg class="packet" data-on="2" data-wait="state" data-path="0,30 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+        <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="1" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/><circle class="sign late" data-on="1" data-wait="state arrive" data-leave="0" cx="14" cy="16" r="4.5"/><circle class="packet" data-on="1" data-wait="state" data-path="50,50 43,50 14,16" r="8"/></svg>
+        <div class="stop-line line" data-on="1"><b>Start</b><span>CronJob, Argo, CI or cron</span></div>
+        <pre class="file-lines line" data-on="1"><code><span class="key">name:</span> orders</code></pre>
+      </li>
+      <li data-time="2600">
+        <span class="track" aria-hidden="true"></span>
+        <svg class="packet" data-on="3" data-wait="state" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+        <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="2" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="2" data-wait="state arrive" data-leave="state" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+        <div class="stop-line line" data-on="2"><b>Read</b><span>Up to 1,000 rows by default</span></div>
+        <div class="file-lines"><span class="bracket wire" data-on="2" aria-hidden="true"></span><pre class="line" data-on="2"><code><span class="key">source:</span></code><code class="in"><span class="key">driver:</span> mysql</code><code class="in"><span class="key">table:</span> orders</code><code class="in"><span class="key">key:</span> id</code></pre></div>
+      </li>
+      <li data-time="2600">
+        <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+        <svg viewBox="0 0 54 60" width="54" height="60" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><path class="wire" data-on="3" d="M14 16L43 50H50"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="3" data-wait="state arrive" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+        <div class="stop-line line" data-on="3"><b>Write</b><span>One file per chunk</span></div>
+        <div class="file-lines"><span class="bracket wire" data-on="3" aria-hidden="true"></span><pre class="line" data-on="3"><code><span class="key">sink:</span></code><code class="in"><span class="key">driver:</span> s3</code><code class="in"><span class="key">bucket:</span> my-archive</code></pre></div>
+      </li>
+    </ol>
+
+    <div class="controls"></div>
   </div>
 
-  <div class="split">
+  <div class="two-up ruled">
     <div>
-      <h3>The code</h3>
-      <pre class="output" tabindex="0" style="margin-top:0"><code>&lt;section class="arch" data-scene="How it works"&gt;
-  &lt;svg viewBox="0 0 400 110" role="img"
-       aria-label="tp-archiver reads rows from
-       MySQL and writes them to storage."&gt;
-
-    &lt;!-- 1. arrows --&gt;
-    &lt;path class="edge" data-on="1"
-          d="M105 58h20m-7-7 7 7-7 7"/&gt;
-
-    &lt;!-- 2. parts and their names --&gt;
-    &lt;rect class="node" data-on="1"
-          x="1" y="1" width="98" height="108" rx="16"/&gt;
-    &lt;text class="mid" x="50" y="36"&gt;MySQL&lt;/text&gt;
-    &lt;rect class="node" data-on="1 2"
-          x="131" y="1" width="138" height="108" rx="16"/&gt;
-    &lt;text class="mid" x="200" y="36"&gt;tp-archiver&lt;/text&gt;
-
-    &lt;!-- 3. the result, as the packet arrives --&gt;
-    &lt;rect class="old show" data-on="1 2" data-wait="arrive"
-          x="165" y="80" width="70" height="16" rx="8"/&gt;
-
-    &lt;!-- 4. packets last, so they pass over the parts.
-         Three bars are rows. For a command, use a dot:
-         &lt;circle class="packet" r="9" …/&gt; --&gt;
-    &lt;g class="packet" data-on="1" data-path="70,58 160,58"&gt;
-      &lt;rect x="-24" y="-17" width="48" height="9" rx="4.5"/&gt;
-      &lt;rect x="-24" y="-4" width="36" height="9" rx="4.5"/&gt;
-      &lt;rect x="-24" y="9" width="42" height="9" rx="4.5"/&gt;
-    &lt;/g&gt;
-  &lt;/svg&gt;
-
-  &lt;ol class="stages" role="list"&gt;
-    &lt;li&gt;&lt;b&gt;Read&lt;/b&gt;Reads up to 1,000 matching rows
-        by default.&lt;/li&gt;
-    &lt;li data-time="6000"&gt;&lt;b&gt;Write&lt;/b&gt;Writes the chunk…&lt;/li&gt;
-  &lt;/ol&gt;
-&lt;/section&gt;</code></pre>
+      <h3>Attributes</h3>
+      <ul class="terms" role="list">
+        <li><b><code>data-scene="Name"</code></b> On the scene. Starts the player, and names the controls for screen readers.</li>
+        <li><b><code>data-play="manual"</code></b> On the scene. It waits for the Play button. With <code>once</code>, or without the attribute, it plays one time when it comes into view.</li>
+        <li><b><code>data-rest="drawing"</code></b> On the scene. It opens and ends on the complete drawing. Without it, a scene that plays by itself opens on its first step, any other opens on its last, and both stay on the last step at the end.</li>
+        <li><b><code>data-motion="reduce"</code></b> On the scene or around it. Shows the reduced version, whatever the system setting is. <code>full</code> shows the full version.</li>
+        <li><b><code>data-on="2 3"</code></b> On a part. The steps in which it is active.</li>
+        <li><b><code>data-wait="arrive"</code></b> On a part. How long it waits before it changes: <code>state</code>, <code>travel</code>, <code>arrive</code>, <code>stagger</code>, several of these added up, or a number of milliseconds.</li>
+        <li><b><code>data-leave="state"</code></b> On a part. How long it waits in the step after its last, for a part that leaves with a packet.</li>
+        <li><b><code>data-path="0,0 0,100%"</code></b> On a packet. The points it travels along. 100% is the packet’s own height, for a track that grows with its text.</li>
+        <li><b><code>data-for="1700"</code></b> On a packet. It travels for 1700 ms, on a path much longer than the others.</li>
+        <li><b><code>data-time="2600"</code></b> On a step in the list, or on a scene without a list. The step lasts 2600 ms.</li>
+      </ul>
     </div>
     <div>
-      <h3>The attributes</h3>
-      <ul class="facts" role="list">
-        <li><b><code>data-on="1 2"</code></b><br>The steps in which this part is active. It changes on at the first and off after the last. If the part also has <code>data-wait</code>, list consecutive steps.</li>
-        <li><b><code>data-wait="arrive"</code></b><br>How long to wait before the part changes: <code>arrive</code> for the result of a packet, <code>stagger</code> for a second item, or <code>stagger arrive</code> for the result of a second packet. A number in milliseconds also works, but it does not follow the tokens.</li>
-        <li><b><code>data-path="70,58 160,58"</code></b><br>Points in SVG units for a packet to follow, at least two. Use the arrow’s corners, and start and end inside the parts.</li>
-        <li><b><code>data-time="6000"</code></b><br>On a step in the list: how long it lasts, when the text needs more than 4200 ms.</li>
-        <li><b><code>data-scene="Name"</code></b><br>On the container: starts the player and names the controls for screen readers.</li>
-        <li><b><code>data-play="once"</code></b><br>On the container: <code>loop</code> is the default, <code>once</code> stops on the last step, and <code>manual</code> waits for the Play button.</li>
+      <h3>Classes</h3>
+      <ul class="terms" role="list">
+        <li><b><code>figure</code></b> One arrangement. With <code>wide</code> it is 1200px, with <code>medium</code> 932px, and <code>narrow</code> is the list.</li>
+        <li><b><code>stages</code></b> The list of stops. The player turns the name in each <code>b</code> into a button.</li>
+        <li><b><code>track</code>, <code>halo</code>, <code>stop</code>, <code>wire</code>, <code>signal</code>, <code>sign</code></b> The parts of the drawing. They take their colors from the line of the page.</li>
+        <li><b><code>done</code>, <code>unlit</code>, <code>fault</code>, <code>hollow</code></b> Mint, not reached yet, coral, and planned.</li>
+        <li><b><code>line</code></b> Text that fades back while a step does not use it.</li>
+        <li><b><code>show</code></b> Visible only in its steps during a run, and always in the complete drawing. A run begins with the complete drawing, so a part that appears in the first step needs <code>late</code>.</li>
+        <li><b><code>late</code></b> Visible only in its steps during a run, and never in the complete drawing.</li>
+        <li><b><code>lit</code></b> A track that lights up from its top end. <code>--for</code> and <code>--with</code> share one movement between two pieces.</li>
+        <li><b><code>mark</code></b> A check mark that grows as it appears.</li>
+        <li><b><code>packet</code></b> What travels. It is visible only on its way.</li>
       </ul>
     </div>
   </div>
-  <h3 style="margin-top:48px">Before you publish a diagram</h3>
-  <ul class="points" role="list">
-    <li>Turn off JavaScript. Every part must be visible and nothing may overlap. Add <code>late</code> to a part that would cover another.</li>
-    <li>Read the list alone. It must describe the whole process without the drawing.</li>
-    <li>Write an <code>aria-label</code> that describes the process, not the shapes.</li>
-    <li>Match the tool. Do not draw a step it does not perform, and label planned behavior as planned.</li>
-  </ul>
-</section>
 
-<section class="band" id="access">
-  <h2>Accessibility</h2>
-  <p class="lead">These rules apply to every animation, without exceptions.</p>
-  <div class="split">
-    <ul class="facts" role="list">
-      <li><b>Pause is always visible.</b> Anything that starts by itself has a Pause button directly below it. Pause freezes the picture at once, including a packet that is already moving.</li>
-      <li><b>The keyboard can do everything.</b> Play, Replay and each step are ordinary buttons. Tab reaches them, Enter or Space presses them, and focus stays where it was.</li>
-      <li><b>Selecting a step stops the sequence.</b> The reader has taken control, so the drawing stays on that step.</li>
-      <li><b>Nothing flashes.</b> No part changes more than three times in one second. The fastest repeat in this system is one change every 700 ms.</li>
-    </ul>
-    <ul class="facts" role="list">
-      <li><b>Content does not depend on motion.</b> The list explains the process, and without JavaScript the drawing shows every part.</li>
-      <li><b>Color is never the only signal.</b> The active step also has <code>aria-current</code>, and results are written in words.</li>
-      <li><b>Changes are not announced.</b> A playing sequence must not interrupt a screen reader, so the drawing has one fixed description.</li>
-      <li><b>Reduced motion is respected.</b> With that system setting, nothing starts by itself, packets are not drawn, and states change with a 120 ms fade.</li>
+  <div class="two-up ruled">
+    <div>
+      <h3>Order in the markup</h3>
+      <p>What comes later is drawn on top: tracks, the packets on them, halos, wires, the packets on those, stops, signs, the box of the gate, and last its lamps and check mark. A packet then passes under a stop, and the ground around a stop covers the end of the track.</p>
+    </div>
+    <div>
+      <h3>From a script</h3>
+      <p>Each scene has <code>play()</code>, <code>pause()</code>, <code>replay()</code>, <code>go(step)</code> and <code>reset()</code>. <code>go</code> shows one step and stays on it, which helps while you draw.</p>
+      <pre data-name="Showing one step" style="margin-top:var(--space-4)"><code>document.querySelector('[data-scene]').scene.go(2)</code></pre>
+    </div>
+  </div>
+
+  <div class="ruled">
+    <h3>Before you publish a drawing</h3>
+    <ul class="facts" role="list" style="margin-top:var(--space-4)">
+      <li><b>Turn off JavaScript</b>The drawing must be complete, and nothing may overlap. Add <code>late</code> to a part that belongs only to a run.</li>
+      <li><b>Read the list alone</b>The svg is hidden from screen readers, so the names and captions of the stops must describe the process without it.</li>
+      <li><b>Go through it step by step</b>Select each stop in each arrangement, then play the whole run in full and in reduced motion.</li>
+      <li><b>Match the tool</b>Do not draw a step that it does not perform. Draw a planned stop hollow, and say in words that it is planned.</li>
     </ul>
   </div>
 </section>
 
-<section class="band tint" id="performance">
+<section class="band light" id="access">
+  <h2>Accessibility</h2>
+  <p class="lead">These rules apply to every animation, without exceptions.</p>
+  <div class="two-up">
+    <ul class="terms" role="list">
+      <li><b>Pause is always there.</b> A drawing that starts by itself has a Pause button directly below it. Pause freezes the picture at once, including a packet that is on its way.</li>
+      <li><b>The keyboard can do everything.</b> Play, Replay and the name of each stop are ordinary buttons. Focus stays where it was.</li>
+      <li><b>Selecting a stop ends the run.</b> The reader has taken control, so the drawing stays on that step.</li>
+      <li><b>Nothing flashes.</b> No part changes more than three times in one second.</li>
+      <li><b>Faded text stays readable.</b> At 70% it keeps a contrast of 4.5:1 or more on navy and on GhostFleet ink.</li>
+    </ul>
+    <ul class="terms" role="list">
+      <li><b>Content does not depend on motion.</b> Without JavaScript the drawing is complete and has no buttons. A printed page shows the complete drawing too.</li>
+      <li><b>Color is never the only signal.</b> The name of the active stop is underlined and has <code>aria-current</code>, a mint lamp gets a check mark as it lights, and a failed check is written in words.</li>
+      <li><b>Changes are not announced.</b> A run must not interrupt a screen reader. The list of stops is the description, and it does not change.</li>
+      <li><b>Reduced motion is respected.</b> With that system setting nothing starts by itself, packets are not drawn, nothing slides or grows, and states change in 120 ms.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band light tint" id="performance">
   <h2>Performance</h2>
-  <table class="stack compare">
-    <thead><tr><th scope="col">Property</th><th scope="col">Use</th><th scope="col">Reason</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Property"><code>transform</code>, <code>opacity</code></td><td data-l="Use">Always the first choice. Move with <code>translate</code>, fill a bar with <code>scaleX</code>.</td><td data-l="Reason">The browser does not have to calculate the layout again.</td></tr>
-      <tr><td data-l="Property"><code>stroke</code>, <code>background-color</code></td><td data-l="Use">Allowed for a state change on a small part, such as an outline or a step number.</td><td data-l="Reason">Only a small area is painted again, for a third of a second.</td></tr>
-      <tr><td data-l="Property"><code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code></td><td data-l="Use">Never.</td><td data-l="Reason">Each frame moves other content and calculates the layout again.</td></tr>
-      <tr><td data-l="Property"><code>filter</code>, <code>box-shadow</code></td><td data-l="Use">Never.</td><td data-l="Reason">Both are slow to paint, and neither explains anything here.</td></tr>
-    </tbody>
-  </table>
-  <ul class="points" role="list">
-    <li>Keep to three packets in one step. The browser may paint moving SVG parts on the main thread.</li>
-    <li>Stop work that nobody can see. The player pauses when less than 40% of a drawing is visible, or when the tab is in the background, and then continues from the same point.</li>
-    <li>Do not add <code>will-change</code>. These drawings are small, and it keeps memory in use between steps.</li>
-    <li>Let only one sequence play on a screen at a time. Two compete for attention, even when the browser can handle both.</li>
-  </ul>
+  <div class="two-up" style="margin-top:var(--space-5)">
+    <div>
+      <h3>What may change over time</h3>
+      <ul class="terms" role="list">
+        <li><b><code>transform</code>, <code>opacity</code></b> Always the first choice, because the browser does not have to calculate the layout again.</li>
+        <li><b><code>stroke-width</code></b> Only for a wire that lights. Its ends stay in their place, and the area to paint is small.</li>
+        <li><b><code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>, <code>margin</code></b> Never. Each frame would move other content.</li>
+        <li><b><code>filter</code>, <code>box-shadow</code></b> Never. Both are slow to paint, and neither explains anything here.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>How much, and when</h3>
+      <ul class="terms" role="list">
+        <li><b>Few packets.</b> No step on the product pages has more than four.</li>
+        <li><b>Work stops when nobody can see it.</b> A run pauses while the drawing is off screen or the tab is in the background, and then goes on from the same point.</li>
+        <li><b>A run starts when it can be followed.</b> At least 40% of the drawing is in view, or most of the window is filled with it. If the next stop is below the window, the run waits until the reader scrolls there.</li>
+        <li><b>One run at a time.</b> Two on one screen compete for attention. A product page has one drawing that plays.</li>
+        <li><b>No <code>will-change</code>.</b> The drawings are small, and it keeps memory in use between steps.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section class="band" id="examples">
   <h2>Do and don’t</h2>
-  <p class="lead">These examples play only when you press Play.</p>
-  <div class="pairs">
+  <p class="lead">The two sides look the same at rest and in the reduced version. Press Play in the full version to see the difference.</p>
+  <div class="two-up pairs" style="--row-gap:var(--space-10)">
     <div>
-      <h3>Do: let the result follow the data</h3>
-      <p>The row appears as the packet arrives.</p>
-      <div class="arch demo" data-scene="Do: result follows the data" data-play="manual" data-time="2000">
-        <svg viewBox="0 0 300 108" role="img" aria-label="Two parts, From and To. Rows travel from From to To, and a row appears in To as they arrive.">
-          <path class="edge" data-on="1" d="M122 56h48m-8-8 8 8-8 8"/>
-          <rect class="node" x="1" y="1" width="114" height="106" rx="16"/><text class="mid" x="58" y="32">From</text><rect class="old" x="23" y="79" width="70" height="16" rx="8"/>
-          <rect class="node" x="178" y="1" width="121" height="106" rx="16"/><text class="mid" x="239" y="32">To</text><rect class="old show" data-on="1" data-wait="arrive" x="204" y="79" width="70" height="16" rx="8"/>
-          <g class="packet" data-on="1" data-path="80,56 212,56"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-        </svg>
+      <h3>Do: let the result follow the packet</h3>
+      <p>The sign appears on Write as the rows arrive.</p>
+      <div class="scene" data-scene="Do: the result follows the packet" data-play="manual" data-rest="drawing">
+        <ol role="list" class="figure stages stop-list" aria-label="Read, then Write">
+          <li data-time="800">
+            <span class="track" aria-hidden="true" style="top:1rem"></span>
+            <svg class="packet" data-on="2" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+            <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="1" data-leave="0" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+            <div class="stop-line line" data-on="1" style="min-height:4.5rem"><b>Read</b></div>
+          </li>
+          <li data-time="2400">
+            <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+            <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="2" data-wait="arrive" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+            <div class="stop-line line" data-on="2"><b>Write</b></div>
+          </li>
+        </ol>
+        <div class="controls"></div>
       </div>
     </div>
     <div>
       <h3>Don’t: show the result first</h3>
-      <p>The row is there before the packet, so the movement contradicts the drawing.</p>
-      <div class="arch demo" data-scene="Don’t: result appears first" data-play="manual" data-time="2000">
-        <svg viewBox="0 0 300 108" role="img" aria-label="Incorrect example with two parts, From and To. A row appears in To before the rows from From arrive.">
-          <path class="edge" data-on="1" d="M122 56h48m-8-8 8 8-8 8"/>
-          <rect class="node" x="1" y="1" width="114" height="106" rx="16"/><text class="mid" x="58" y="32">From</text><rect class="old" x="23" y="79" width="70" height="16" rx="8"/>
-          <rect class="node" x="178" y="1" width="121" height="106" rx="16"/><text class="mid" x="239" y="32">To</text><rect class="old show" data-on="1" x="204" y="79" width="70" height="16" rx="8"/>
-          <g class="packet" data-on="1" data-path="80,56 212,56"><rect x="-24" y="-17" width="48" height="9" rx="4.5"/><rect x="-24" y="-4" width="36" height="9" rx="4.5"/><rect x="-24" y="9" width="42" height="9" rx="4.5"/></g>
-        </svg>
+      <p>The sign is on Write before the rows are, so the movement contradicts the drawing.</p>
+      <div class="scene" data-scene="Don’t: the result appears first" data-play="manual" data-rest="drawing">
+        <ol role="list" class="figure stages stop-list" aria-label="Incorrect example: Read, then Write">
+          <li data-time="800">
+            <span class="track" aria-hidden="true" style="top:1rem"></span>
+            <svg class="packet" data-on="2" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+            <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="1" data-leave="0" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+            <div class="stop-line line" data-on="1" style="min-height:4.5rem"><b>Read</b></div>
+          </li>
+          <li data-time="2400">
+            <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+            <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/><path class="sign late" data-on="1 2" d="M9 11.8H19M9 16H15.7M9 20.2H17.4"/></svg>
+            <div class="stop-line line" data-on="2"><b>Write</b></div>
+          </li>
+        </ol>
+        <div class="controls"></div>
       </div>
     </div>
     <div>
-      <h3>Do: leave an outline after a delete</h3>
-      <p>The reader can still see what was removed.</p>
-      <div class="arch demo" data-scene="Do: outline after a delete" data-play="manual" data-time="1000">
-        <svg viewBox="0 0 300 92" role="img" aria-label="A deleted row leaves a dashed outline.">
-          <rect class="node" x="1" y="1" width="298" height="90" rx="16"/>
-          <rect class="row" x="21" y="24" width="200" height="16" rx="8"/><g class="empty"><rect x="22" y="53" width="238" height="14" rx="7"/></g><rect class="old show" data-on="1" x="21" y="52" width="240" height="16" rx="8"/>
-          <g data-on="2"></g>
-        </svg>
+      <h3>Do: open the track after the check</h3>
+      <p>The lamp lights, and then the track turns mint.</p>
+      <div class="scene" data-scene="Do: the track opens after the check" data-play="manual" data-rest="drawing">
+        <ol role="list" class="figure stages stop-list" aria-label="Write, Verify, then Record">
+          <li data-time="800">
+            <span class="track" aria-hidden="true" style="top:1rem"></span>
+            <svg class="packet" data-on="2" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+            <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+            <div class="stop-line line" data-on="1"><b>Write</b></div>
+          </li>
+          <li data-time="2800">
+            <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span><span class="track unlit" aria-hidden="true" style="top:1rem"></span><span class="track done lit" data-on="2 3" data-wait="travel" aria-hidden="true" style="--for:600ms;top:1rem"></span>
+            <svg viewBox="0 0 54 110" width="54" height="110" aria-hidden="true"><path class="bar fault" d="M14 84H44M46 73V95"/><rect class="signal" x="0" y="1" width="28" height="98" rx="5"/><circle class="stop unlit" cx="14" cy="16" r="8"/><circle class="stop done show" data-on="2 3" data-wait="arrive" cx="14" cy="16" r="8"/><path class="check late mark" data-on="2 3" data-wait="arrive" stroke-width="2.5" d="M9.8 16.4L13 19.5L18.2 12.8"/><circle class="stop fault" cx="14" cy="84" r="8"/></svg>
+            <div class="stop-line line" data-on="2"><b>Verify</b></div>
+            <p class="fault line" data-on="2" style="margin-top:2.5rem">Mismatch: the run stops</p>
+          </li>
+          <li data-time="1600">
+            <span class="track unlit" aria-hidden="true" style="bottom:auto;height:1rem"></span><span class="track done show" data-on="2 3" data-wait="1600" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+            <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop unlit" cx="14" cy="16" r="11"/><circle class="stop done show" data-on="2 3" data-wait="1600" cx="14" cy="16" r="11"/></svg>
+            <div class="stop-line line" data-on="3"><b>Record</b></div>
+          </li>
+        </ol>
+        <div class="controls"></div>
       </div>
     </div>
     <div>
-      <h3>Don’t: let a row vanish</h3>
-      <p>Anyone who looked away for a moment cannot tell that something was deleted.</p>
-      <div class="arch demo" data-scene="Don’t: row vanishes" data-play="manual" data-time="1000">
-        <svg viewBox="0 0 300 92" role="img" aria-label="Incorrect example: a deleted row leaves nothing behind.">
-          <rect class="node" x="1" y="1" width="298" height="90" rx="16"/>
-          <rect class="row" x="21" y="24" width="200" height="16" rx="8"/><rect class="old show" data-on="1" x="21" y="52" width="240" height="16" rx="8"/>
-          <g data-on="2"></g>
-        </svg>
+      <h3>Don’t: open it before the check</h3>
+      <p>The track is already mint while the rows are still on their way to the check.</p>
+      <div class="scene" data-scene="Don’t: the track opens first" data-play="manual" data-rest="drawing">
+        <ol role="list" class="figure stages stop-list" aria-label="Incorrect example: Write, Verify, then Record">
+          <li data-time="800">
+            <span class="track" aria-hidden="true" style="top:1rem"></span>
+            <svg class="packet" data-on="2" data-path="0,0 0,100%" aria-hidden="true"><g class="rows"><rect x="-1" y="-12" width="30" height="24" rx="4"/><path d="M4.6 -6.5H23.4M4.6 0H17.6M4.6 6.5H20.5"/></g></svg>
+            <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop" cx="14" cy="16" r="11"/></svg>
+            <div class="stop-line line" data-on="1"><b>Write</b></div>
+          </li>
+          <li data-time="2800">
+            <span class="track" aria-hidden="true" style="bottom:auto;height:1rem"></span><span class="track unlit" aria-hidden="true" style="top:1rem"></span><span class="track done lit" data-on="2 3" aria-hidden="true" style="--for:600ms;top:1rem"></span>
+            <svg viewBox="0 0 54 110" width="54" height="110" aria-hidden="true"><path class="bar fault" d="M14 84H44M46 73V95"/><rect class="signal" x="0" y="1" width="28" height="98" rx="5"/><circle class="stop unlit" cx="14" cy="16" r="8"/><circle class="stop done show" data-on="2 3" data-wait="arrive" cx="14" cy="16" r="8"/><path class="check late mark" data-on="2 3" data-wait="arrive" stroke-width="2.5" d="M9.8 16.4L13 19.5L18.2 12.8"/><circle class="stop fault" cx="14" cy="84" r="8"/></svg>
+            <div class="stop-line line" data-on="2"><b>Verify</b></div>
+            <p class="fault line" data-on="2" style="margin-top:2.5rem">Mismatch: the run stops</p>
+          </li>
+          <li data-time="1600">
+            <span class="track unlit" aria-hidden="true" style="bottom:auto;height:1rem"></span><span class="track done show" data-on="2 3" data-wait="600" aria-hidden="true" style="bottom:auto;height:1rem"></span>
+            <svg viewBox="0 0 54 32" width="54" height="32" aria-hidden="true"><circle class="halo" cx="14" cy="16" r="16"/><circle class="stop unlit" cx="14" cy="16" r="11"/><circle class="stop done show" data-on="2 3" data-wait="600" cx="14" cy="16" r="11"/></svg>
+            <div class="stop-line line" data-on="3"><b>Record</b></div>
+          </li>
+        </ol>
+        <div class="controls"></div>
       </div>
     </div>
   </div>
-  <table class="stack why">
-    <thead><tr><th scope="col">Do</th><th scope="col">Don’t</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Do">Show the order the tool follows: copy, verify, record, then delete.</td><td data-l="Don’t">Merge two steps to make the animation shorter.</td></tr>
-      <tr><td data-l="Do">Move the knob from the old value to the new one, and then show the new number.</td><td data-l="Don’t">Count up through numbers that no tool reported.</td></tr>
-      <tr><td data-l="Do">Use the same speed for success and failure.</td><td data-l="Don’t">Shake, pulse or blink to make an error look urgent.</td></tr>
-      <tr><td data-l="Do">Leave the hero illustration and the product cards still.</td><td data-l="Don’t">Add floating dots, parallax or a background that moves.</td></tr>
-    </tbody>
-  </table>
+
+  <div class="two-up ruled">
+    <div>
+      <h3>Also do</h3>
+      <ul class="terms" role="list">
+        <li>Show the order the tool follows: write, verify, record, then delete.</li>
+        <li>Slide a new value out of its stop, at its final number.</li>
+        <li>End a run on the complete drawing, at full strength.</li>
+        <li>Use the same speed for success and failure.</li>
+        <li>Leave openers, routes and tables still.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Also don’t</h3>
+      <ul class="terms" role="list">
+        <li>Merge two steps to make the run shorter.</li>
+        <li>Count up through numbers that no tool reported.</li>
+        <li>Leave text faded when nothing is playing.</li>
+        <li>Shake, pulse or blink to make an error look urgent.</li>
+        <li>Add floating dots, parallax or a background that moves.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 </main>
 
-<footer class="band">
-  <a class="brand" href="../../"><img src="../../assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+<footer class="footer">
+  <a class="brand" href="../../"><svg viewBox="126 99 208 262" width="27" height="34" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
   <nav aria-label="Footer">
     <a href="../../tp-archiver/">tp-archiver</a>
     <a href="../../tp-tuner/">tp-tuner</a>
@@ -649,50 +985,45 @@
   </nav>
 </footer>
 
+<script>
+// The markup under an example is the example itself, read here before motion.js and site.js change the page.
+// Three examples also need styles or shapes that are not in the shared files, so their markup starts with those.
+const needs = { value: '#value-styles', rollout: '#change-styles, #change-shapes', rollback: '#change-styles, #change-shapes' };
+const source = el => {
+  const lines = el.outerHTML.replace(/><\/(path|circle|rect|use)>/g, '/>').split('\n');
+  const indent = lines.at(-1).search(/\S/);
+  return lines.map((line, i) => i && line.search(/\S/) >= indent ? line.slice(indent) : line).join('\n');
+};
+for (const scene of document.querySelectorAll('.pattern > .scene, #diagram > .scene')) {
+  const extra = needs[scene.parentElement.id];
+  const markup = document.createElement('details');
+  markup.className = 'markup';
+  markup.innerHTML = '<summary>Markup of this example</summary><pre><code></code></pre>';
+  const pre = markup.querySelector('pre');
+  pre.dataset.name = `Markup: ${scene.dataset.scene}`;
+  pre.firstChild.textContent = [...(extra ? document.querySelectorAll(extra) : []), scene].map(source).join('\n');
+  scene.after(markup);
+}
+</script>
 <script type="module">
-// This page only: a switch on every example between the full and the reduced version.
+// A button on every example that switches it between the full and the reduced version, and plays it. motion.js has run.
 const system = matchMedia('(prefers-reduced-motion: reduce)');
-for (const demo of document.querySelectorAll('.demo')) {
-  const group = document.createElement('div');
-  group.className = 'version';
-  group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', `${demo.dataset.scene} version`);
-  const buttons = [['full', 'Full motion'], ['reduce', 'Reduced motion']].map(([value, text]) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = text;
-    button.addEventListener('click', () => {
-      demo.dataset.motion = value;
-      demo.scene.reset();
-      mark();
-    });
-    group.append(button);
-    return [value, button];
+for (const root of document.querySelectorAll('[data-scene]')) {
+  const button = document.createElement('button');
+  const reduced = () => root.dataset.motion ? root.dataset.motion === 'reduce' : system.matches;
+  const mark = () => button.setAttribute('aria-pressed', reduced());
+  button.type = 'button';
+  button.className = 'press';
+  button.textContent = 'Reduced motion';
+  button.addEventListener('click', () => {
+    root.dataset.motion = reduced() ? 'full' : 'reduce';
+    mark();
+    root.scene.replay();
   });
-  const mark = () => {
-    const now = demo.dataset.motion ?? (system.matches ? 'reduce' : 'full');
-    for (const [value, button] of buttons) button.setAttribute('aria-pressed', value === now);
-  };
   system.addEventListener('change', mark);
   mark();
-  demo.prepend(group);
+  root.querySelector('.controls').append(button);
 }
-
-const copy = document.querySelector('.copy');
-let copyTimer;
-copy.addEventListener('click', async () => {
-  const code = copy.nextElementSibling;
-  try {
-    await navigator.clipboard.writeText(code.textContent);
-    copy.textContent = 'Copied';
-  } catch {
-    getSelection().selectAllChildren(code);
-    copy.textContent = 'Selected';
-  }
-  const stay = getComputedStyle(copy).getPropertyValue('--motion-notice');
-  clearTimeout(copyTimer);
-  copyTimer = setTimeout(() => { copy.textContent = 'Copy'; }, parseFloat(stay));
-});
 </script>
 </body>
 </html>

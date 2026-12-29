@@ -4,22 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Tupora</title>
+<meta name="theme-color" content="#0B1747">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/design-system/color/colors.css?v=3">
-<link rel="stylesheet" href="/design-system/identity/typography.css?v=3">
-<link rel="stylesheet" href="/design-system/motion/motion.css?v=3">
-<link rel="stylesheet" href="/design-system/website/components.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/design-system/color/colors.css?v=4">
+<link rel="stylesheet" href="/design-system/identity/typography.css?v=4">
+<link rel="stylesheet" href="/design-system/motion/motion.css?v=4">
+<link rel="stylesheet" href="/design-system/website/components.css?v=4">
+<style>
+  /* A line with one stop. It ends at a buffer, level with the middle of the button, also when the button wraps.
+     The rail runs on behind the buffer, and the ground covers it there. */
+  .last-stop { padding: 0 var(--gutter) var(--band-y); }
+  .last-stop .stretch { --top: clamp(56px, 8vw, 104px); padding-bottom: 0; }
+  .last-stop .rail { bottom: var(--space-2); }
+  .last-stop .actions { position: relative; margin-top: var(--space-8); }
+  .last-stop .buffer, .last-stop .actions::before { left: calc(var(--line-x) - var(--text-x) - var(--unit) * .6); }
+  .last-stop .buffer { top: calc(50% - var(--unit) * .17); }
+  .last-stop .actions::before { content: ""; position: absolute; top: 50%; bottom: 0; width: calc(var(--unit) * 1.2); background: var(--bg); print-color-adjust: exact; forced-color-adjust: none; }
+</style>
 </head>
-<body>
-<div class="hero band">
-  <header><a class="brand" href="/"><img src="/assets/logo-white.svg" alt="" width="32" height="40">Tupora</a></header>
-  <main class="intro">
-    <h1>Page not found</h1>
-    <p>The page you requested does not exist. All Tupora tools are listed on the home page.</p>
-    <p class="actions"><a class="button" href="/">Go to the home page</a></p>
-  </main>
-  <img class="rows" src="/assets/rows.svg?v=2" alt="">
-</div>
+<body class="on-navy home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="/"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Main">
+    <a class="line-archiver" href="/tp-archiver/">tp-archiver</a>
+    <a class="line-tuner" href="/tp-tuner/">tp-tuner</a>
+    <a class="line-ghostfleet" href="/ghostfleet/">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="route last-stop line-archiver">
+  <div class="stretch">
+    <span class="rail" aria-hidden="true"></span>
+    <svg class="station" viewBox="0 0 350 200" aria-hidden="true"><circle class="halo" cx="160" cy="70" r="39"/><path class="wire" d="M160 70H335"/><circle class="stop" cx="160" cy="70" r="29"/></svg>
+    <h1 class="stop-name">Page not found</h1>
+    <p class="lead">The page you requested does not exist. All Tupora tools are listed on the home page.</p>
+    <p class="actions"><span class="buffer" aria-hidden="true"></span><a class="button" href="/">Go to the home page</a></p>
+  </div>
+</main>
 </body>
 </html>

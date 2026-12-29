@@ -4,11 +4,15 @@
    Colors and type sizes come from the first two. States that change over time
    (.live, .on, .packet) and all transitions are in motion.css.
 
-   1 Tokens            6 Cards                 11 Up to 1000px
-   2 Base              7 Tables                12 Up to 860px
-   3 Page frame        8 Code                  13 Up to 480px
-   4 Hero              9 Lists
-   5 Buttons, labels  10 Architecture diagram */
+   1 Tokens            6 Wired drawing         11 Stops and tracks
+   2 Base              7 The route             12 Smaller screens and larger text
+   3 Page frame        8 Sections and lists    13 Print and forced colors
+   4 Opener            9 Tables
+   5 Columns          10 Commands and files
+
+   Breakpoints are in em, so a larger browser text size also moves a page to its
+   narrower arrangement: 79em is 1264px, 62.5em is 1000px, 60em is 960px and
+   43.75em is 700px at the default text size. */
 
 
 /* 1 Tokens ------------------------------------------------------------- */
@@ -20,104 +24,101 @@
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
+  --space-7: 28px;
   --space-8: 32px;
   --space-10: 40px;
   --space-12: 48px;
-  --space-14: 56px;
 
   /* Page: use --gutter only as inline padding on a full-width element */
-  --page: 1240px;
-  --gutter: max(var(--space-4), 5%, calc((100% - var(--page)) / 2));
-  --band-y: clamp(48px, 7vw, 96px);
-  --hero-y: clamp(40px, 6vw, 80px);
-  --column-gap: clamp(32px, 5vw, 80px);
+  --page: 1200px;
+  --gutter: max(clamp(20px, 4vw, 32px), calc((100% - var(--page)) / 2));
+  --band-y: clamp(46px, 4.5vw, 64px);
+  --column-gap: clamp(32px, 4vw, 56px);
+
+  /* The measure of the route: tracks are .34 of it wide, a stop is .58. The second part only counts with larger text. */
+  --unit: max(clamp(28px, 4.2vw, 54px), min(1.6rem, 7.5vw));
 
   /* Radius */
   --radius-s: 4px;
-  --radius-m: 16px;
-  --radius-l: 24px;
-  --radius-full: 999px;
+  --radius-m: 6px;
 
   /* Lines and controls */
-  --line-thin: 1px;
-  --line-strong: 2px;
+  --line-thin: 2px;
+  --line-strong: 3px;
   --control: 44px;
 }
 
+/* Roles that only the website needs. --leader is the line from a command to its note. */
+:root, .light {
+  --leader: light-dark(var(--navy-200), var(--navy-600));
+  --link-hover: light-dark(var(--blue-600), var(--blue-300));
+}
+.on-navy, .on-ghost {
+  --leader: var(--navy-600);
+  --unlit: var(--navy-500);
+  --key: var(--navy-200);
+  --link-hover: var(--navy-100);
+}
+.on-ghost { --leader: var(--neutral-600); --unlit: var(--neutral-500); }
+.on-ghost .light { --leader: light-dark(var(--navy-200), var(--neutral-600)); }
+.on-mint, .on-white { --leader: var(--navy); --link-hover: var(--navy); }
+
+/* Each tool has a line. The class goes on body, on a link in the header, or on any part that shows that line.
+   --track is its color, --track-y fills a vertical track and --track-x a horizontal one. */
+.line-archiver { --track: var(--white); --track-y: var(--white); --track-x: var(--white); }
+.line-tuner { --track: var(--mint); --track-y: var(--mint); --track-x: var(--mint); }
+.line-ghostfleet {
+  --track: var(--navy-200);
+  --dashes: linear-gradient(transparent 20%, var(--navy-200) 20% 80%, transparent 80%) 0 0;
+  --track-y: var(--dashes) / 100% calc(var(--unit) * .33333) repeat round;
+  --track-x: linear-gradient(90deg, transparent 19.5%, var(--navy-200) 19.5% 80.5%, transparent 80.5%) 0 0 / 18px 100% round;
+}
+.line-ghostfleet .stop-list { --track-y: var(--dashes) / 100% .8125rem repeat round; }
+body.line-tuner, body.home { --focus: var(--mint); --link-hover: var(--mint); }
+
 
 /* 2 Base --------------------------------------------------------------- */
-* { box-sizing: border-box; min-width: 0; }
+*, ::before, ::after { box-sizing: border-box; }
+* { min-width: 0; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   overflow-x: clip;
+  overflow-wrap: break-word; /* a long name must not widen the page with larger text */
   background: var(--bg);
   color: var(--ink);
   font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-sans);
 }
 
-h1, h2, h3 { margin: 0; font-weight: var(--weight-bold); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); text-wrap: balance; }
-h1 { font-size: var(--text-h1); }
-h2 { font-size: var(--text-h2); }
-h3 { margin-bottom: var(--space-4); font-size: var(--text-h3); line-height: var(--leading-h3); letter-spacing: var(--tracking-h3); }
+h1, h2, h3, h4 { margin: 0; font-weight: var(--weight-heading); line-height: var(--leading-h3); text-wrap: balance; }
+h1 { font-size: var(--text-h1); font-weight: var(--weight-black); line-height: 1; letter-spacing: var(--tracking-h1); }
+h2 { font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); }
+h3 { font-size: var(--text-h3); }
+h4 { font-size: var(--text-h4); }
 
-p { margin: var(--space-4) 0 0; max-width: var(--measure); }
-.lead { font-size: var(--text-lead); color: var(--soft); }
-.note { font-size: var(--text-small); color: var(--soft); }
+p { margin: 0; }
+p, td { text-wrap: pretty; }
+:is(p, table) + p, .table-scroll + p { margin-top: var(--space-3); }
+h2 + p, .lead { margin-top: var(--space-4); }
+h3 + p { margin-top: 6px; }
+.lead { max-width: var(--measure); font-size: var(--text-lead); }
+.note { max-width: 96ch; margin-top: var(--space-6); color: var(--soft); font-size: var(--text-ui); }
+:is(p, table, .table-scroll) + .note { margin-top: var(--space-3); }
+.nowrap { white-space: nowrap; }
 
-code, pre { font-family: var(--font-mono); }
+:where(ul, ol)[role="list"] { margin: 0; padding: 0; list-style: none; }
+
+code, pre { font-family: var(--font-mono); font-variant-ligatures: none; }
 code { font-size: var(--text-code-inline); }
-pre { font-size: var(--text-code); line-height: var(--leading-code); }
-pre code { font-size: inherit; }
-:is(p, li, td) code { overflow-wrap: anywhere; }
 
-a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+a { color: var(--link); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { color: var(--link-hover); text-decoration-thickness: 4px; }
 
-/* One focus style. A brand surface changes only its color. */
+/* One focus style. A surface changes only its color. */
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-a:focus-visible { border-radius: var(--radius-s); }
 
 .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-/* Brand surfaces look the same in light and dark mode. color-scheme makes every role inside
-   them resolve to a value that works there. The values match .on-navy, .on-ghost and .on-mint
-   in colors.css, so that these components need no extra class. */
-.hero, .arch, footer.band {
-  color-scheme: dark;
-  --bg: var(--navy);
-  --tint: var(--navy-800);
-  --ink: var(--white);
-  --link: var(--white);
-  --focus: var(--white);
-  background: var(--bg);
-  color: var(--ink);
-}
-.hero.ghost, .arch.ink, .products .ink {
-  color-scheme: dark;
-  --bg: var(--ghost);
-  --tint: var(--neutral-800);
-  --ink: var(--white);
-  --link: var(--white);
-  --focus: var(--white);
-  --soft: var(--neutral-200);
-  --line: var(--neutral-700);
-  --pill: var(--neutral-700);
-  --node: var(--neutral-800);
-  --chip: var(--neutral-700);
-  --edge: var(--neutral-400);
-  --quiet: var(--neutral-100);
-}
-.products .mint {
-  color-scheme: light;
-  --bg: var(--mint);
-  --tint: var(--mint-100);
-  --soft: var(--navy);
-  --line: var(--mint-400);
-  --edge: var(--navy);
-  --focus: var(--navy);
-}
 
 
 /* 3 Page frame --------------------------------------------------------- */
@@ -132,323 +133,632 @@ a:focus-visible { border-radius: var(--radius-s); }
 }
 .skip:focus { left: var(--space-4); top: var(--space-4); }
 
-.band { padding-block: var(--band-y); padding-inline: var(--gutter); }
-.tint { background: var(--tint); }
-
-.split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: var(--space-12) var(--column-gap);
-  margin-top: var(--space-12);
-}
-.band > .split:first-child { margin-top: 0; }
-
-.hero > header, footer.band {
+.masthead {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-1) var(--space-8);
+  padding: 14px var(--gutter);
 }
-.hero > header { position: relative; z-index: 1; }
-footer.band { padding-block: var(--space-8); }
 
 .brand {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-h3);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-heading);
+  gap: var(--space-3);
+  min-height: var(--space-12);
+  font-size: var(--text-title);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-name);
   text-decoration: none;
 }
-:is(.hero > header, footer.band) nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
-:is(.hero > header, footer.band) nav a { padding: var(--space-3) 0; font-size: var(--text-ui); line-height: 1.3; text-decoration: none; }
-:is(.hero > header, footer.band) nav a:is(:hover, [aria-current]) {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: .4em;
+.brand svg { flex: none; }
+.brand span { padding-top: 5px; } /* Overpass sits high in its line */
+
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2.6vw, 34px);
+  font-size: clamp(.9375rem, 1.3vw, 1.0625rem);
+  font-weight: var(--weight-semibold);
 }
-
-
-/* 4 Hero --------------------------------------------------------------- */
-.hero {
-  position: relative;
+.masthead nav a {
   display: flex;
   flex-direction: column;
-  min-height: min(720px, 92vh);
-  padding-top: var(--space-5);
-  overflow: hidden;
-}
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
-.hero .actions { margin-top: var(--space-8); font-size: var(--text-body); color: var(--ink); }
-
-/* Home and 404: text over the table-row drawing */
-.intro { position: relative; z-index: 1; width: min(46vw, 560px); margin-block: auto; padding-top: var(--space-12); }
-.intro p, .pair > div p { font-size: var(--text-lead); color: var(--quiet); }
-.home nav a { text-shadow: 0 0 6px var(--bg), 0 0 6px var(--bg); }
-.rows { position: absolute; top: 80px; left: max(54%, calc(50% + 40px)); height: 720px; max-width: none; }
-
-/* Product: text beside a figure */
-.product { min-height: 0; }
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: var(--space-10) var(--column-gap);
-  margin-top: var(--hero-y);
-}
-.pair > svg, .pair > img { width: 100%; height: auto; }
-.pair > img { max-width: 240px; justify-self: center; }
-.pair strong { color: var(--ink); }
-
-
-/* 5 Buttons and labels ------------------------------------------------- */
-.button {
-  display: inline-block;
-  padding: var(--space-3) var(--space-6);
-  border-radius: var(--radius-full);
-  background: var(--ink);
-  color: var(--bg);
-  font-weight: var(--weight-semibold);
-  line-height: 1.5;
+  justify-content: center;
+  gap: 3px;
+  min-height: var(--space-12);
   text-decoration: none;
 }
-.button:hover { text-decoration: underline; }
-.button:focus-visible { border-radius: var(--radius-full); }
-.hero.ghost .button { background: var(--mint); color: var(--ghost); }
+/* The bar under a link shows the tool's line: on its own page, and for every tool on the home page. */
+.masthead nav a::after { content: ""; height: 8px; }
+.masthead nav a[aria-current] { font-weight: var(--weight-black); }
+.masthead nav a[aria-current]::after,
+.home .masthead nav a::after { background: var(--track-x, none); }
 
-/* Release status, always with its word. A dashed outline means "not usable yet". */
-.status {
-  display: inline-block;
-  margin-inline-end: var(--space-1);
-  padding: 0 var(--space-3);
-  border: 1.5px solid;
-  border-radius: var(--radius-full);
-  background: var(--info-bg);
-  color: var(--info);
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-body);
-  letter-spacing: 0;
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-10);
+  padding: 36px var(--gutter);
+}
+.footer .brand { font-size: 1.5rem; letter-spacing: 0; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: var(--text-ui); }
+.footer nav a { display: flex; align-items: center; min-height: var(--control); }
+
+
+/* 4 Opener ------------------------------------------------------------- */
+/* What the tool is, its status and where to start. On a product page: .opener.cols */
+.opener { padding: clamp(28px, 2.8vw, 40px) var(--gutter) 0; }
+.opener.cols { --main: 30rem; gap: var(--space-5) var(--space-6); }
+.opener .aside > p:first-child { font-size: var(--text-lead); line-height: 1.45; }
+
+.tool-name { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 26px); }
+.tool-name svg { flex: none; width: var(--mark); height: auto; }
+.tool-name h1 {
+  padding-top: .08em;
+  font-size: var(--text-product);
+  line-height: .95;
+  letter-spacing: var(--tracking-product);
   white-space: nowrap;
-  vertical-align: middle;
 }
-.status.unready { border-style: dashed; }
+.status { margin-top: var(--space-5); font-size: var(--text-lead); }
+.status b { font-weight: var(--weight-heading); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) clamp(18px, 2vw, 26px); margin-top: var(--space-4); font-weight: var(--weight-bold); }
+.actions a:not(.button) { display: inline-flex; align-items: center; min-height: var(--control); padding-top: var(--space-1); }
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: var(--space-1) clamp(19px, 2vw, 24px) 0;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+.button:hover { color: var(--bg); text-decoration: underline 2px; }
+.line-tuner .button { background: var(--mint); }
 
 
-/* 6 Cards -------------------------------------------------------------- */
-.products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-12); }
-.products article { display: flex; flex-direction: column; padding: var(--space-8); border-radius: var(--radius-l); background: var(--tint); color: var(--ink); }
-.products :is(.mint, .ink) { background: var(--bg); }
-.products svg, .products img { align-self: flex-start; width: auto; max-width: 100%; height: 120px; margin-bottom: var(--space-8); }
-.products h3 { margin: 0; font-size: var(--text-title); }
-.products .more { margin-top: auto; padding-top: var(--space-6); font-weight: var(--weight-semibold); }
+/* 5 Columns ------------------------------------------------------------ */
+/* A main column and a narrower .aside that share a line while there is room, and stack when there is not.
+   --main is the width at which they stack, --aside-wide the width of the aside from 1264px. Both are in rem. */
+.cols {
+  --aside: var(--aside-wide, 27rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4) var(--space-6);
+}
+.cols > * { flex: 1 1 var(--main, 21.25rem); margin-top: 0; }
+.cols > .aside { flex: 0 1 var(--aside); }
+/* Two panels side by side, equally high */
+.cols.even { align-items: stretch; margin-top: var(--space-5); }
 
+/* Runs from a short line in the main column to the aside, at half the height of the line. It goes last in a flex line. */
+.leader { flex: 1 1 0; height: 0; margin: calc(1lh / 2 - 1px) 0 0 var(--space-4); border-top: var(--line-thin) solid var(--leader); }
+.on-mint .leader, .on-white .leader { border-top-width: var(--line-strong); }
 
-/* 7 Tables ------------------------------------------------------------- */
-table { width: 100%; margin-top: var(--space-8); border-collapse: collapse; font-size: var(--text-ui); line-height: var(--leading-table); }
-th { text-align: start; }
-thead th { padding: 0 var(--space-5) var(--space-2) 0; border-bottom: var(--line-strong) solid var(--ink); color: var(--soft); font-size: var(--text-small); font-weight: var(--weight-semibold); }
-td, tbody th { padding: var(--space-4) var(--space-5) var(--space-4) 0; border-bottom: var(--line-thin) solid var(--line); vertical-align: top; }
-tbody th { font-weight: var(--weight-bold); }
-#status tbody th { white-space: nowrap; }
+/* The heading of a section, with its introduction beside it */
+.band-head { --main: 30rem; --aside-wide: 30rem; gap: var(--space-3) var(--space-6); padding-bottom: var(--space-5); }
 
-.bench { margin-top: 0; font-variant-numeric: tabular-nums; }
-.bench tbody th { font-weight: var(--weight-regular); }
-.bench td:not(:first-child) { width: 31%; font-weight: var(--weight-semibold); }
-.bench i { display: block; width: var(--w); height: 10px; margin-top: var(--space-2); border-radius: var(--radius-full); background: var(--soft); }
-.bench td:nth-child(2) i { background: var(--chart-1); }
-
-@media (min-width: 861px) {
-  .why td { width: 50%; padding-right: var(--space-8); }
-  .compare td { width: 40%; padding-right: var(--space-8); }
-  .compare tr > :first-child { width: 20%; }
+/* Two equal parts, such as two questions or two tables */
+.two-up {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26.25rem, 100%), 1fr));
+  align-items: start;
+  gap: var(--row-gap, var(--space-6)) var(--column-gap);
 }
 
+/* Sections that share a band: 2 parts, 3 parts, or a full row below them */
+.sections { display: flex; flex-wrap: wrap; gap: var(--space-12) var(--column-gap); }
+.sections > * { flex: 3 1 30rem; }
+.sections > .minor { flex: 2 1 23.75rem; }
+.sections > .row {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--column-gap);
+  padding-top: var(--space-7);
+  border-top: var(--line-thin) solid var(--line);
+}
+.sections > .row > * { flex: 3 1 30rem; }
+.sections > .row > h2 { flex: 2 1 23.75rem; }
 
-/* 8 Code --------------------------------------------------------------- */
-pre { margin: 0; padding: var(--space-6); overflow-x: auto; border-radius: var(--radius-m); }
-.code { position: relative; border: var(--line-thin) solid light-dark(transparent, var(--navy-700)); border-radius: var(--radius-m); background: var(--navy); color: var(--navy-50); }
-.code + .code { margin-top: var(--space-4); }
-.code pre { padding-top: var(--space-14); }
-.code button {
-  --focus: var(--white);
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-  min-height: var(--control);
-  padding: 0 var(--space-4);
+/* The same content for one range of widths only. These three classes set nothing else. */
+.medium, .narrow { display: none; }
+@media (width < 79em) { .wide { display: none; } }
+@media (62.5em <= width < 79em) { .medium { display: block; } }
+@media (width < 62.5em) { .narrow { display: block; } }
+
+
+/* 6 Wired drawing ------------------------------------------------------ */
+/* A config file wired to the stops of a route. Three arrangements, each a .figure: .wide is 1200px, .medium 932px,
+   and .narrow holds the .stop-list. Lengths in .wide and .medium are px, because text and tracks have to meet.
+   The .stop-list uses rem, so its drawing grows with the text.
+   Parts of a track or a stop take their color from .done, .unlit or .fault, or else from the page's line. */
+.scene { padding: var(--space-6) var(--gutter) 0; }
+.scene > h2 {
+  padding-top: var(--space-6);
+  border-top: var(--line-thin) solid var(--line);
+  color: var(--quiet);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.scene > h2 code { color: var(--ink); white-space: nowrap; }
+
+.done { --c: var(--mint); }
+.unlit { --c: var(--unlit); }
+.fault { --c: var(--danger); color: var(--danger); font-weight: var(--weight-bold); }
+
+/* --wire is the width of a wire, and --wire-on its width while a step uses it. */
+.figure svg, .station { fill: none; stroke-linejoin: round; }
+svg .track { stroke: var(--c, var(--track)); stroke-width: 14; }
+svg .stop { fill: var(--c, var(--track)); }
+svg .stop.hollow { fill: var(--bg); stroke: var(--c, var(--track)); stroke-width: 5; } /* planned */
+svg .halo { fill: var(--bg); }                       /* the ground around a stop */
+svg .casing { stroke: var(--bg); }                   /* the ground beside a wire that crosses another */
+svg .wire { --wire: 3; --wire-on: 5; stroke: var(--c, var(--key)); stroke-width: var(--wire); }
+svg .wire.done { --wire: 6; --wire-on: 8; }
+svg .return { stroke: var(--navy-400); stroke-width: 10; }
+svg .arrow { fill: var(--navy-100); stroke: var(--bg); stroke-width: 5; paint-order: stroke; }
+svg .signal { fill: var(--bg); stroke: var(--ink); stroke-width: 4; }
+svg .bar { stroke: var(--c); stroke-width: 7; }      /* a short branch that ends at once */
+svg .sign { stroke: var(--bg); stroke-width: 3; stroke-linecap: round; } /* what a stop shows while it works */
+svg .check { stroke: var(--bg); }                    /* the check mark on a stop. Set its stroke-width in the svg. */
+svg circle.sign { fill: var(--bg); }
+svg :is(circle.packet, .bead) { fill: var(--c, var(--white)); stroke: var(--bg); stroke-width: 4; }
+svg .rows { stroke: var(--white); stroke-width: 6; stroke-linecap: round; } /* a packet of table rows */
+svg .rows rect { fill: var(--bg); stroke: none; }
+
+.figure { position: relative; margin-top: var(--space-4); }
+.figure.wide { width: 1200px; }
+.figure.medium { width: 932px; }
+.figure :is(svg, .highlight, .tag) { position: absolute; }
+.figure:is(.wide, .medium) > :is(svg, pre) { position: absolute; left: 0; top: 0; }
+.figure pre { padding: 0; overflow: visible; background: none; color: var(--ink); }
+.figure.wide pre { font-size: 20px; line-height: 32px; }
+.figure.medium pre { font-size: 16px; line-height: 28px; }
+.key { color: var(--key); }
+.figure pre b { color: var(--navy); font-weight: var(--weight-bold); }
+.highlight { border-radius: var(--radius-s); background: var(--mint); }
+.figure .tag { width: 112px; padding-top: 3px; background: var(--bg); font-size: 18px; font-weight: var(--weight-bold); line-height: 28px; text-align: center; }
+
+/* The stops. --x is their left edge, top is set on each. */
+:is(.wide, .medium) > .stages { color: var(--quiet); font-size: 17px; line-height: 24px; }
+:is(.wide, .medium) > .stages li { position: absolute; left: var(--x); white-space: nowrap; }
+:is(.wide, .medium) > .stages b {
+  display: block;
+  height: 33px;
+  padding-top: 3px;
+  color: var(--ink);
+  font-size: 29px;
+  font-weight: var(--weight-black);
+  line-height: 36px;
+  letter-spacing: var(--tracking-name);
+}
+.medium > .stages b { font-size: 27px; }
+
+/* The narrow figure is the .stop-list itself, or holds a command and then the .stop-list. */
+.figure.narrow { margin-top: var(--space-5); }
+.figure.narrow > pre { font-size: var(--text-small); line-height: var(--leading-code); white-space: pre-wrap; }
+.figure.narrow > .stop-list { margin-top: var(--space-6); }
+
+/* The list: each stop, its lines of the file, and the track beside them.
+   --track-left is the left edge of the track, --text-x the edge of the text, --size the width of an svg. */
+.stop-list { --track-left: .5625rem; --text-x: 3.375rem; }
+.stop-list > li { position: relative; padding: 0 0 var(--space-6) var(--text-x); }
+.stop-list > li:last-child { padding-bottom: 0; }
+/* It runs on for 1px beside the next stop, so no gap shows between them. */
+.stop-list > li > .track { position: absolute; left: var(--track-left); top: 0; bottom: 0; width: .625rem; margin-bottom: -1px; background: var(--c, var(--track-y)); }
+.stop-list > li > svg { left: 0; top: 0; width: var(--size, 3.375rem); height: auto; }
+/* What travels to the next stop is drawn around x = 14px, and that point is on the middle of the track. */
+.stop-list > li > svg.packet { left: calc(var(--track-left) + .3125rem - 14px); top: 1rem; width: 28px; height: 100%; overflow: visible; }
+.stop-list svg .wire { --wire: 2; --wire-on: 3.5; }
+.stop-list svg .wire.done { --wire: 4; --wire-on: 5.5; }
+.stop-list svg .stop.hollow { stroke-width: 4; }
+.stop-list svg .rows { stroke-width: 4.3; }
+.stop-list svg .signal { stroke-width: 3; }
+.stop-list svg .bar { stroke-width: 6; }
+.stop-list svg .sign { stroke-width: 2.6; }
+.stop-list svg circle.sign { stroke: none; }
+.stop-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); min-height: 2rem; padding-top: .125rem; font-size: var(--text-ui); line-height: 1.5rem; color: var(--quiet); }
+.stop-line b { color: var(--ink); font-size: 1.5625rem; font-weight: var(--weight-black); line-height: 2rem; letter-spacing: var(--tracking-name); }
+.file-lines { position: relative; margin-top: .125rem; }
+.stop-list pre { padding-left: .625rem; font-size: var(--text-small); line-height: var(--leading-code); white-space: pre-wrap; overflow-wrap: anywhere; }
+.stop-list pre code { display: block; padding-left: var(--indent, 2ch); text-indent: -2ch; }
+.stop-list .in { --indent: 4ch; }
+.stop-list pre.highlighted { padding-left: 0; }
+.stop-list .highlighted code { position: relative; display: inline-block; padding: 0 .625rem; color: var(--navy); font-weight: var(--weight-bold); text-indent: 0; }
+.highlighted .highlight { inset: 0; }
+.highlighted span:last-child { position: relative; }
+.stop-list li > p { margin-top: var(--space-2); font-weight: var(--weight-bold); line-height: 1.5rem; }
+/* A bracket around the lines that share one wire. It gets thicker while its step uses it. */
+.bracket, .bracket::after { position: absolute; border: solid var(--key); border-width: 2px 0 2px 2px; }
+.bracket { left: -.25rem; top: .875rem; bottom: .875rem; width: .4375rem; }
+.bracket::after { content: ""; inset: -3px 0 -3px -3px; border-width: 3.5px 0 3.5px 3.5px; }
+
+/* motion.js turns the name of a stop into a button that looks like the name. */
+.figure li button {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  font-size: var(--text-small);
-  font-weight: var(--weight-medium);
+  letter-spacing: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  text-underline-offset: 2px;
+  text-decoration-skip-ink: none;
   cursor: pointer;
 }
-.code button:hover { text-decoration: underline; }
-.output { background: var(--tint); }
-.tint .output { background: var(--bg); }
-
-
-/* 9 Lists -------------------------------------------------------------- */
-.facts { margin: 0; padding: 0; list-style: none; }
-.facts li { padding: var(--space-4) 0; border-top: var(--line-thin) solid var(--line); }
-.facts li:first-child { padding-top: 0; border-top: 0; }
-
-.phases { margin: var(--space-8) 0 0; padding: 0; list-style: none; counter-reset: phase; }
-.phases[start="0"] { counter-reset: phase -1; }
-.phases li {
-  counter-increment: phase;
-  display: grid;
-  grid-template-columns: 36px minmax(0, 260px) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-1) var(--space-4);
-  padding: var(--space-3) 0;
-  border-top: var(--line-thin) solid var(--line);
-}
-.phases li::before {
-  content: counter(phase);
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
-  background: var(--pill);
-  font-weight: var(--weight-semibold);
-}
-.phases .now::before { outline: 2px solid var(--ink); background: var(--mint); color: var(--navy); }
-.phases span { color: var(--soft); }
-.phases span b { color: var(--ink); }
-
-
-/* 10 Architecture diagram ---------------------------------------------- */
-/* motion.js plays the steps. motion.css holds the states and transitions. */
-.arch .lead, .arch .after p { color: var(--quiet); }
-.arch-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-12) var(--column-gap);
-  margin-top: var(--space-12);
+.figure li button::after { content: ""; position: absolute; inset: -6px -14px; }
+.figure li button:hover { text-decoration: underline 2px; }
+.figure li button[aria-current] { text-decoration: underline 4px; }
+/* The outline goes around the name and its caption, so it does not cross the caption. */
+@supports selector(:has(a)) {
+  .figure .line > b > button:focus-visible { outline: 0; }
+  .stages .line:has(> b > button:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
 }
 
-/* Text sizes in the drawing are SVG units. They scale with the drawing. */
-.arch svg { display: block; width: 100%; max-width: 640px; height: auto; }
-.arch text { fill: var(--ink); font: var(--weight-semibold) 18px var(--font-sans); }
-.arch .small { fill: var(--quiet); font-size: 15px; font-weight: var(--weight-medium); }
-.arch .mid { text-anchor: middle; }
-.arch .end { text-anchor: end; }
-.arch .value { fill: var(--mint); }
-.arch .node { fill: var(--node); stroke: var(--edge); stroke-width: 2; }
-.arch .maybe { stroke-dasharray: 7 6; }
-.arch .chip { fill: var(--chip); stroke: transparent; stroke-width: 2; }
-.arch .edge { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.arch .row { fill: var(--ink); }
-.arch .old, .arch .packet { fill: var(--mint); }
-.arch .empty { fill: none; stroke: var(--edge); stroke-width: 2; stroke-dasharray: 5 4; }
-.arch .tick { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.arch .stop { fill: none; stroke: var(--danger); stroke-width: 5; stroke-linecap: round; }
-
-.stages { margin: 0; padding: 0; list-style: none; counter-reset: stage; }
-.stages li {
-  counter-increment: stage;
-  position: relative;
-  padding: var(--space-4) 0 var(--space-4) var(--space-12);
-  border-top: var(--line-thin) solid var(--chip);
-  color: var(--quiet);
-  font-size: var(--text-ui);
-  line-height: 1.5;
-}
-.stages li:first-child { border-top: 0; }
-.stages li::before {
-  content: counter(stage);
-  position: absolute;
-  left: 0;
-  top: var(--space-4);
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-full);
-  background: var(--chip);
-  color: var(--ink);
-  font-weight: var(--weight-semibold);
-}
-.stages .now::before { background: var(--mint); color: var(--navy); }
-.stages .now { color: var(--ink); }
-.stages b, .stages button { display: block; color: var(--ink); font: var(--weight-semibold) var(--text-body)/1.8 var(--font-sans); }
-.stages button { width: 100%; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
-.stages button::after { content: ""; position: absolute; inset: 0; }
-.stages li:hover button { text-decoration: underline; text-underline-offset: .2em; }
-
-.arch .play {
+/* Play and Replay, and a Copy button from site.js. The empty group in the page keeps their space. */
+.controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); min-height: var(--control); margin-top: var(--space-4); }
+.controls button {
   min-height: var(--control);
-  margin-top: var(--space-5);
-  padding: 0 var(--space-6);
-  border: var(--line-strong) solid var(--edge);
-  border-radius: var(--radius-full);
+  padding: 3px var(--space-4) 0;
+  border: var(--line-thin) solid var(--edge);
+  border-radius: var(--radius-m);
   background: none;
   color: var(--ink);
-  font: var(--weight-semibold) var(--text-ui) var(--font-sans);
+  font: var(--weight-semibold) var(--text-small)/1.3 var(--font-sans);
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
-.arch .play:hover { border-color: var(--ink); }
+.on-ghost .controls button { border-color: var(--neutral-500); }
+.controls button:first-child { min-width: min(10.75rem, 100%); } /* the width of its longer text */
+.controls button:hover { background: var(--tint); }
+/* The list has only parts of the file. The complete file is then in a .narrow under Get started. */
+@media (width < 62.5em) { .controls .copy { display: none; } }
 
 
-/* 11 Up to 1000px: cards go to one column ------------------------------ */
-@media (max-width: 1000px) {
-  .products { grid-template-columns: minmax(0, 1fr); }
-  .products article { padding: var(--space-6); }
+/* 7 The route ---------------------------------------------------------- */
+/* The stops one below another, beside a track. Lengths are shares of --unit, and rem where they follow a line of text.
+   --line-x is the centre of the line and --text-x the left edge of the text, from the edge of the content. */
+.route { --line-x: calc(var(--unit) * 1.6); --text-x: calc(var(--unit) * 3.5); padding-top: clamp(44px, 4.6vw, 66px); }
+.line-tuner .route { --line-x: calc(var(--unit) * .5); --text-x: calc(var(--unit) * 2); --text-stop: max(clamp(1.625rem, 7.2vw, 1.875rem), min(3.6vw, 3rem)); }
+
+.route-head { padding: 0 var(--gutter) clamp(32px, 3.2vw, 44px); }
+.route-head.cols { --aside: 35rem; } /* at every width, unlike other asides */
+.route-head h2 { font-size: var(--text-route); }
+.route-head p + p { color: var(--quiet); }
+
+/* --gate-top is the space above the name in the gate and in the stretch after it. */
+.stops { --gate-top: 28px; }
+.stops > li, .route-end { padding-inline: var(--gutter); }
+/* --drop: with larger text a name is taller than its row, and the stop moves down by half of the difference. */
+.stretch {
+  --top: 0px;
+  --drop: max(0px, (var(--text-stop) * 1.12 - var(--unit) * 1.4) / 2);
+  position: relative;
+  padding: var(--top) 0 clamp(26px, 2.5vw, 32px) var(--text-x);
 }
+.stretch.after-gate, .gate .stretch { --top: var(--gate-top); }
+/* A part whose marks are placed from its end, for example level with its last line, because the text above can wrap.
+   Its left edge is the edge of the content, as in .stretch. */
+.from-end { --top: 0px; position: relative; margin-left: calc(var(--text-x) * -1); padding-left: var(--text-x); }
+
+/* Tracks. A track runs on for 1px under the next stretch, so no gap shows between them. */
+.rail { position: absolute; left: calc(var(--line-x) - var(--unit) * .17); top: 0; bottom: -1px; width: calc(var(--unit) * .34); background: var(--c, var(--track-y)); }
+.rail.first { top: calc(var(--unit) * .7 + var(--drop)); }
+.rail.return { left: calc(var(--unit) * .33); background: var(--navy-400); }
+.station { position: absolute; left: 0; top: calc(var(--top) + var(--drop)); width: var(--text-x); height: calc(var(--unit) * 2); }
+.station .wire { vector-effect: non-scaling-stroke; }
+.station .return { stroke-width: 34; }
+.station .stop.hollow { stroke-width: var(--ring, 13); }
+
+.stop-name {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--unit) * 1.4);
+  padding-top: .12em;
+  font-size: var(--text-stop);
+  font-weight: var(--weight-black);
+  line-height: 1;
+  letter-spacing: var(--tracking-stop);
+}
+.stop-name code { padding: .1em 0 0 var(--space-7); font-size: var(--text-setting); font-weight: var(--weight-regular); letter-spacing: 0; }
+.stop-name .leader { margin-top: 0; }
+.stop-body { margin-top: calc(var(--unit) * .45 - .9375rem); } /* the wire ends on the middle of the first line */
+.stop-body:has(> .setting) { row-gap: var(--space-1); }
+.route .aside { line-height: var(--leading-code); }
+.stop-body > .aside > p, .stop-body > p.aside { padding-top: 2px; }
+.route-head .aside { line-height: inherit; }
+/* The text beside the name of a stop starts on the line of the name. */
+.cols:has(> .stop-name) { row-gap: 0; }
+.stop-name + .aside { padding-top: calc(var(--unit) * .7 - .8125rem); }
+
+.setting { display: flex; font-size: var(--text-setting); line-height: 1.875rem; }
+.setting code { font-size: inherit; }
+.panel { margin-top: var(--space-4); padding: var(--space-4) clamp(14px, 2vw, 20px) var(--space-3); border-radius: var(--radius-m); background: var(--tint); }
+.cols > .panel { margin-top: 0; }
+.panel p { margin-top: 5px; color: var(--quiet); font-size: var(--text-ui); line-height: 1.5; }
+
+/* The gate: the band across the line where the tool checks its work.
+   --outcome is the middle of the .outcome line, where the second lamp and the branch of a failed check are. */
+.gate .stretch {
+  --outcome: calc(var(--unit) * 2.2 + var(--gate-top) + 1.6875rem + var(--drop) * 2);
+  padding-bottom: var(--space-8);
+}
+.gate .rail.first { top: 0; bottom: auto; height: calc(var(--unit) * .7 + var(--gate-top) + var(--drop)); }
+.gate .rail.first ~ .rail.done { top: calc(var(--unit) * .7 + var(--gate-top) + var(--drop)); }
+.gate .station .wire { --wire: 4; }
+.lamps {
+  --lamps-top: calc(var(--unit) * .29 + var(--gate-top) + var(--drop));
+  position: absolute;
+  left: calc(var(--line-x) - var(--unit) * .41);
+  top: var(--lamps-top);
+  width: calc(var(--unit) * .82);
+  height: calc(var(--outcome) + var(--unit) * .41 - var(--lamps-top));
+  border-radius: var(--radius-m);
+  background: var(--navy);
+}
+.lamps::before, .lamps::after { content: ""; position: absolute; left: calc(var(--unit) * .16); width: calc(var(--unit) * .5); height: calc(var(--unit) * .5); border-radius: 50%; }
+.lamps::before { top: calc(var(--unit) * .16); background: var(--mint); }
+.lamps::after { bottom: calc(var(--unit) * .16); background: var(--coral-300); }
+/* The branch where a failed check ends, up to its buffer */
+.siding { position: absolute; left: var(--line-x); top: calc(var(--outcome) - var(--unit) * .17); width: calc(var(--text-x) - var(--line-x) - var(--unit) * .3); height: calc(var(--unit) * .34); background: var(--danger); }
+.siding::after { content: ""; position: absolute; right: calc(var(--unit) * -.06); top: calc(var(--unit) * -.23); width: calc(var(--unit) * .26); height: calc(var(--unit) * .8); background: var(--danger); }
+.gate .setting { min-height: 2.625rem; font-size: var(--text-gate); font-weight: var(--weight-bold); }
+.gate .setting span { padding-top: 2px; } /* text sits higher in its line than code */
+.gate .outcome { margin-top: calc(var(--unit) * .35 - .55em); font-size: var(--text-outcome); font-weight: var(--weight-heading); line-height: 1.3; }
+.gate .outcome + p { max-width: 44ch; margin-top: 0; }
+.gate .stop-body > .aside > p, .gate .stop-body > p.aside { font-size: var(--text-h4); font-weight: var(--weight-semibold); }
+/* On mint the setting is heavier, and the line gets a navy edge. */
+.gate.on-mint .setting { font-weight: var(--weight-heading); }
+.gate.on-mint .rail:not(.return) { left: calc(var(--line-x) - var(--unit) * .17 - 3px); bottom: 0; width: calc(var(--unit) * .34 + 6px); border: solid var(--navy); border-width: 0 3px; }
+.gate.on-mint .rail.return { background: var(--navy-600); }
+.gate.on-mint .station .wire { stroke: var(--navy); }
+/* A planned gate: dashed and hollow. Its marks are in a .from-end that ends with .outcome and one line of text. */
+.gate.hollow { border: dashed var(--track); border-width: 3px 0; }
+.hollow .lamps { top: calc(var(--unit) * .29 + var(--drop)); bottom: calc(2.8125rem - var(--unit) * .41); height: auto; border: 3px dashed var(--ink); background: var(--bg); }
+.hollow .lamps::before, .hollow .lamps::after { margin: -3px; border: calc(var(--unit) * .12) solid var(--track); background: none; }
+.hollow .lamps::after { border-color: var(--danger); }
+.hollow .siding { left: calc(var(--line-x) + var(--unit) * .45); top: auto; bottom: calc(2.8125rem - var(--unit) * .17); width: calc(var(--text-x) - var(--line-x) - var(--unit) * .95); background: linear-gradient(90deg, var(--danger) 62%, transparent 62%) 0 0 / calc(var(--unit) * .3) 100% round; }
+.hollow .siding::after { right: calc(var(--unit) * -.26); }
+.hollow .leader { border-top: var(--line-strong) dashed var(--track); }
+.hollow .setting { min-height: 2.25rem; padding-top: 2px; }
+.hollow .outcome { margin-top: var(--space-3); line-height: 2.125rem; }
+.hollow .outcome + p { line-height: var(--leading-code); }
+
+/* The end of the line, and what follows the route */
+.route-end { padding-bottom: var(--band-y); }
+.route-end .stretch { min-height: calc(var(--unit) * 1.2); padding-bottom: 0; }
+.route-end .rail { bottom: auto; height: calc(var(--unit) * .7); }
+.buffer { position: absolute; left: calc(var(--line-x) - var(--unit) * .6); top: calc(var(--unit) * .53); width: calc(var(--unit) * 1.2); height: calc(var(--unit) * .34); background: var(--c, var(--track)); }
+.end-name { padding-top: calc(var(--unit) * .7 - .55em); font-size: var(--text-end); font-weight: var(--weight-heading); line-height: 1.3; }
 
 
-/* 12 Up to 860px: one column, stacked tables and phase lists ----------- */
-@media (max-width: 860px) {
-  .split, .pair, .arch-body { grid-template-columns: minmax(0, 1fr); }
+/* 8 Sections and lists ------------------------------------------------- */
+/* A band is a full-width section. On a page with a navy or ink ground, white bands are .band.light and
+   tinted ones .band.light.tint. Two sections on one ground: .joined takes the space off the first one. */
+.band { padding: var(--band-y) var(--gutter); }
+.tint, .light.tint { background: var(--tint); } /* the second is as strong as .on-ghost .light in colors.css */
+.joined { padding-bottom: 0; }
+/* Two bands can meet between two pixels. The second one covers the seam. */
+.light + .light { box-shadow: 0 -2px var(--bg); }
+.light + .tint { box-shadow: 0 -2px var(--tint); }
+/* A band with a part that runs from edge to edge: the other parts are .inner. */
+.band.open { padding-inline: 0; }
+.inner { padding-inline: var(--gutter); }
 
-  .hero { min-height: 0; }
-  .home { padding-bottom: 0; }
-  .intro { width: 100%; max-width: 620px; padding-top: var(--space-10); }
-  .rows { position: static; width: 128%; height: auto; margin: var(--space-10) 0 0 -14%; aspect-ratio: 2 / 1; object-fit: cover; }
-  .pair > svg { max-width: 560px; }
-  .pair > img { justify-self: start; }
+/* A part that a divider separates from the part above it. Add it to .cols, .two-up, .facts or a plain div. */
+.ruled { margin-top: var(--space-7); padding-top: var(--space-6); border-top: var(--line-thin) solid var(--line); }
+.tint .ruled { border-color: var(--leader); }
+.gate .ruled { border: solid var(--ink); border-width: var(--line-strong) 0 0; }
+.band-head + .ruled { margin-top: 0; }
+.ruled + .ruled { margin-top: var(--space-4); }
+.band-head.ruled { padding-bottom: 0; }
+.route-end .ruled { margin-top: clamp(28px, 3vw, 40px); }
+.route-end .ruled p { color: var(--quiet); }
 
-  .arch-body { row-gap: var(--space-6); }
-  .arch svg { margin-inline: auto; }
-  .arch text { font-size: 22px; }
-  .arch .small { font-size: 19px; }
+/* Short facts side by side */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15.625rem, 100%), 1fr));
+  gap: var(--space-6) clamp(24px, 3vw, 40px);
+  font-size: var(--text-ui);
+}
+.facts b { display: block; font-size: var(--text-lead); font-weight: var(--weight-heading); line-height: 1.4; }
+
+/* Rules one below another: each a bold term and its sentence */
+.terms { color: var(--quiet); line-height: 1.5; text-wrap: pretty; }
+h3 + .terms { margin-top: var(--space-3); }
+.terms > li { padding: .625rem 0; border-top: var(--line-thin) solid var(--line); }
+.terms > li:first-child { padding-top: 0; border-top: 0; }
+.terms > li:last-child { padding-bottom: 0; }
+.terms b { color: var(--ink); font-weight: var(--weight-heading); }
+
+
+/* 9 Tables ------------------------------------------------------------- */
+/* Each table is in a .table-scroll. It scrolls only when the words do not fit, and site.js then makes it a keyboard stop.
+   It is 6px wider on both sides, so it does not cut off the focus outline of a link in the first column. */
+table, .table-scroll { width: 100%; margin-top: var(--space-6); }
+table { border-collapse: separate; border-spacing: 0; }
+.table-scroll { position: relative; width: calc(100% + 12px); margin-inline: -6px; padding-inline: 6px; overflow-x: auto; } /* relative: a .hide inside it does not widen the page */
+.table-scroll > table { margin-top: 0; }
+h3 + .table-scroll { margin-top: var(--space-4); }
+th, td { padding: 15px clamp(10px, 2vw, 24px) 15px 0; border-top: var(--line-thin) solid var(--line); text-align: start; vertical-align: top; }
+thead th { padding-top: 0; padding-bottom: var(--space-3); border-top: 0; color: var(--soft); font-weight: var(--weight-bold); }
+tbody th { font-weight: var(--weight-heading); }
+.plain tbody th { font-weight: var(--weight-semibold); }
+.plain td b { font-weight: var(--weight-heading); }
+
+/* A table of sentences is followed by the same facts as .table-cards, which replace it up to 700px. */
+.table-scroll:has(+ .table-cards) tbody th { font-size: var(--text-lead); }
+.table-cards { display: none; margin-top: var(--space-6); }
+.table-cards > div { padding: var(--space-4) 0; border-top: var(--line-thin) solid var(--line); }
+.table-cards > div:last-child { padding-bottom: 0; }
+.table-cards h3 { font-size: 1.3125rem; overflow-wrap: anywhere; }
+.table-cards :is(p, h3 ~ div) { margin-top: 10px; }
+.table-cards h3 + p { margin-top: var(--space-2); }
+.table-cards :is(p, h3 ~ div) > b { display: block; color: var(--soft); font-weight: var(--weight-bold); }
+/* The link that names a row, in both: a target of 44px or more */
+tbody th a, .table-cards h3 a { display: inline-block; margin-block: -10px; padding-block: 10px; }
+
+/* Measured values. The bar repeats the number, on one scale: <i style="--w:47.7%"></i> */
+.bench { margin-top: var(--space-4); }
+.bench thead th { width: 30%; white-space: nowrap; }
+.bench thead th:first-child { width: 40%; }
+.bench tbody th { font-weight: var(--weight-semibold); }
+.bench i { display: block; width: var(--w); height: 14px; margin-top: var(--space-1); background: var(--ink); }
+.bench td:nth-child(3) i { border: 3px solid var(--ink); background: none; }
+
+/* A table of short facts, such as a list of tokens, without a second copy as cards. Up to 700px each row becomes a block,
+   and each cell shows its heading: <td data-l="Value">. */
+.stack :is(td, th) { font-size: var(--text-ui); }
+
+
+/* 10 Commands and files ------------------------------------------------ */
+/* A file or an output. site.js puts a pre that is not .output into .code, with a Copy button. */
+pre { margin: 0; padding: var(--space-5); overflow-x: auto; border-radius: var(--radius-m); background: var(--tint); font-size: .9375rem; line-height: 1.6; }
+.tint pre { background: var(--bg); }
+pre code { font-size: inherit; }
+.code { position: relative; }
+.copy {
+  min-height: var(--control);
+  min-width: 5rem;
+  padding: 3px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: var(--weight-semibold) var(--text-small)/1.3 var(--font-sans);
+  text-align: end;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.copy:hover { color: var(--link-hover); }
+.code > .copy { position: absolute; top: var(--space-2); right: var(--space-5); }
+
+/* A command, a leader and what it does. Each line of the command is a code element. */
+.command { --main: 30rem; --aside-wide: 30rem; gap: var(--space-1) var(--space-6); padding: var(--space-2) 0; }
+h3 + .command { margin-top: 6px; }
+.command > .aside { padding-top: 1px; line-height: var(--leading-code); }
+.command .code { display: flex; align-items: flex-start; }
+.command pre { padding: 0; overflow: visible; border-radius: 0; background: none; font-size: var(--text-code); line-height: var(--leading-code); white-space: pre-wrap; }
+.command .code > pre { flex: 1; }
+.command pre code { display: block; }
+.command pre > code:has(> .leader) { display: flex; }
+.command pre > code:not(:has(> .leader)), .command pre > code > span:not(.nowrap) { padding-left: 2ch; text-indent: -2ch; overflow-wrap: anywhere; }
+.command pre > .in { padding-left: 4ch; text-indent: -4ch; }
+/* Here the button is the copy icon, in the gap between the leader and the note. Its text is for screen readers. */
+.command .code > .copy { --icon: 1.125rem; top: calc((var(--leading-code) - var(--icon)) / 2); right: -15px; width: var(--icon); min-width: 0; height: var(--icon); min-height: 0; padding: 0; font-size: 0; }
+.command:not(:has(> .aside)) .code { padding-right: 1.625rem; } /* without a note there is no gap: the icon stays inside */
+.command:not(:has(> .aside)) .code > .copy { right: 0; }
+.command .copy::before { content: ""; display: block; height: var(--icon); background: currentColor; mask: url("../identity/icons/copy.svg") center / contain no-repeat; }
+.command .copy.copied::before { mask-image: url("../identity/icons/verify.svg"); }
+.command .copy::after { content: ""; position: absolute; inset: -13px -9px -13px -17px; }
+.command .leader { margin-right: 9px; }
+.command .output .leader { margin-right: 0; } /* an output has no button */
+.commands > .narrow { margin-bottom: var(--space-5); }
+
+/* The command that does the work, across the page */
+.run { padding: var(--space-5) var(--gutter); }
+.run pre { font-size: var(--text-run); font-weight: var(--weight-bold); }
+.run > .aside { font-weight: var(--weight-semibold); }
+.commands:has(+ .run) > :last-child { padding-bottom: var(--space-5); }
+.run + .commands { padding-top: var(--space-3); }
+.run + .commands > :last-child { padding-bottom: 0; }
+
+
+/* 11 Stops and tracks -------------------------------------------------- */
+/* What works today and what is planned, wherever both are listed: solid and hollow, always with a heading or a word */
+.supported, .planned { display: flex; gap: var(--space-3); }
+.supported::before, .planned::before { content: ""; flex: none; width: 1.125rem; height: 1.125rem; margin-top: calc((1lh - 1.125rem) / 2); border-radius: 50%; background: var(--ink); }
+.planned::before { border: 4px solid var(--ink); background: none; }
+
+/* A stop on a drawn line, placed with left and top. Hollow means planned. */
+.dot { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--track); box-shadow: 0 0 0 4px var(--bg); }
+.dot.hollow { border: 5px solid var(--track); background: var(--bg); box-shadow: none; }
+
+
+/* 12 Smaller screens and larger text ----------------------------------- */
+@media (width < 79em) {
+  .cols { --aside: 21.875rem; }
+}
+@media (width < 60em) {
+  .cols { --aside: 38.75rem; }
+  .leader { display: none; }
+  .command .code { padding-right: 1.625rem; }
+  .command .code > .copy { right: 0; }
+}
+@media (width <= 43.75em) {
+  .table-scroll:has(+ .table-cards) { display: none; }
+  .table-cards { display: block; }
+  td :is(.supported, .planned)::before { display: none; }
+  table:not(.bench) tr > :last-child { padding-right: 0; } /* the bars of a .bench need columns of one width */
 
   .stack thead { display: none; }
-  .stack, .stack tbody { display: block; }
-  .stack tr { display: block; padding-block: var(--space-4); border-bottom: var(--line-thin) solid var(--line); }
-  .stack :is(td, tbody th) { display: block; position: relative; padding: var(--space-1) 0 var(--space-1) 120px; border: 0; }
-  .stack :is(td, tbody th)::before { content: attr(data-l); position: absolute; left: 0; color: var(--soft); font-weight: var(--weight-regular); }
-
-  .phases li { grid-template-columns: 36px minmax(0, 1fr); }
-  .phases li::before { grid-row: span 2; }
-  .phases span { grid-column: 2; }
+  .stack :is(tbody, tr, td, th) { display: block; }
+  .stack tr { padding-block: var(--space-4); border-top: var(--line-thin) solid var(--line); }
+  .stack :is(td, th) { position: relative; padding: var(--space-1) 0 var(--space-1) 120px; border: 0; }
+  .stack :is(td, th)::before { content: attr(data-l); position: absolute; left: 0; color: var(--soft); font-weight: var(--weight-regular); }
+}
+/* Phones of 360px: the caption of a stop stays on the line of its name. */
+@media (width <= 23em) {
+  .stop-line { column-gap: var(--space-2); }
+  .stop-line span { font-size: var(--text-small); }
+  th, td { padding-right: var(--space-2); font-size: var(--text-small); }
+}
+/* Phones of 320px, and any phone with larger text. Names and captions wrap here, so a wire would miss its line.
+   In a command, a .nowrap moves to the next line as a whole before it breaks. */
+@media (width < 22em) {
+  .stop-list svg .wire, .station .wire { display: none; }
+  .nowrap { white-space: normal; }
+  pre code .nowrap { display: inline-block; max-width: 100%; text-indent: 0; }
+  .scene > h2 code, .stop-list .stop-line button { white-space: normal; overflow-wrap: anywhere; }
+  .tool-name { flex-wrap: wrap; }
+  .tool-name h1 { font-size: min(var(--text-product), 17vw); }
 }
 
 
-/* 13 Up to 480px: phones ----------------------------------------------- */
-@media (max-width: 480px) {
-  :is(.hero > header, footer.band) nav { column-gap: var(--space-3); }
-  td, thead th, tbody th { padding-right: var(--space-3); }
+/* 13 Print and forced colors ------------------------------------------- */
+/* On paper every ground is white, and the tracks and stops stay visible. */
+@media print {
+  body:is(.on-navy, .on-ghost) {
+    color-scheme: light;
+    --bg: var(--white);
+    --tint: var(--navy-50);
+    --ink: var(--navy-900);
+    --link: var(--navy-900);
+    --soft: var(--neutral-600);
+    --quiet: var(--neutral-600);
+    --key: var(--neutral-600);
+    --line: var(--navy-100);
+    --leader: var(--navy-200);
+  }
+  .line-archiver { --track: var(--navy); --track-y: var(--navy); --track-x: var(--navy); }
+  .copy { display: none; }
+  .rail, .buffer, .lamps, .siding, .dot, .bench i, .highlight, .stop-list .track, .masthead nav a::after, :is(.supported, .planned)::before { print-color-adjust: exact; }
 }
-/* The narrowest screens: long words in a table may break. */
-@media (max-width: 340px) { td, th { overflow-wrap: anywhere; } }
-/* On a tall phone the diagram stays in view while the steps scroll. */
-@media (max-width: 480px) and (min-height: 700px) {
-  .arch-body > div { position: sticky; top: 0; z-index: 1; padding-block: var(--space-3); background: var(--bg); }
-  .arch .play { margin-top: var(--space-3); padding-inline: var(--space-4); }
-}
-
-
-/* High-contrast themes remove backgrounds, so outline the button. */
+/* High-contrast themes remove backgrounds, so outline what a background marks. */
 @media (forced-colors: active) {
   .button { outline: 1px solid; }
+  .line-archiver { --track: CanvasText; --track-y: CanvasText; --track-x: CanvasText; } /* white can be the ground here */
   .button:focus-visible { outline-width: 3px; }
+  .panel, .gate:not(.hollow) { border: 1px solid; }
+  .masthead nav a[aria-current]::after, .bench i, .supported::before { forced-color-adjust: none; background: CanvasText; }
+  .command .copy::before { forced-color-adjust: none; background: ButtonText; }
+  .rail, .buffer, .lamps, .siding, .dot, .stop-list .track { forced-color-adjust: none; }
 }

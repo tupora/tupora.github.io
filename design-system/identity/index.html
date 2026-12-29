@@ -5,221 +5,264 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Identity: logo, icons and typography | Tupora design system</title>
 <meta name="description" content="Reference for the Tupora logo, icon set and typography.">
+<link rel="canonical" href="https://tupora.github.io/design-system/identity/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tupora.github.io/design-system/identity/">
+<meta property="og:title" content="Tupora identity: logo, icons and typography">
+<meta property="og:description" content="Reference for the Tupora logo, icon set and typography.">
 <meta name="theme-color" content="#0B1747">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../color/colors.css">
-<link rel="stylesheet" href="../identity/typography.css">
-<link rel="stylesheet" href="../motion/motion.css">
-<link rel="stylesheet" href="../website/components.css">
-<script src="../../site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../color/colors.css?v=4">
+<link rel="stylesheet" href="../identity/typography.css?v=4">
+<link rel="stylesheet" href="../motion/motion.css?v=4">
+<link rel="stylesheet" href="../website/components.css?v=4">
 <style>
-.toc { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 20px; font-size: var(--text-ui); }
-.toc a { display: inline-block; padding: 10px 0; }
-/* Layout for this reference page only. */
-main p { max-width: var(--measure); }
-main :is(p, li, td) code { font-size: var(--text-code-inline); }
-main h3 { margin: 64px 0 0; }
-main h3 + p { margin-top: 10px; }
-.split > div > h3:first-child { margin-top: 0; }
-main p + .code, main h3 + .facts { margin-top: 20px; }
-main h2 + .facts { margin-top: 28px; }
-figure { margin: 0; }
-figure + figure { margin-top: 28px; }
-.panels figure { margin-top: 0; }
-figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--soft); }
-figcaption b { display: block; color: var(--ink); font-size: 16px; }
-.build { width: 100%; max-width: 480px; height: auto; justify-self: end; }
-.build text { font: 500 17px Inter, Arial, sans-serif; fill: #d3daf6; }
-.build .lead-line { fill: none; stroke: var(--mint); stroke-width: 2; }
+  /* Only this page: samples of the logo, the icons and the type */
+  .opener { padding-bottom: clamp(36px, 4vw, 56px); }
+  .opener.cols { --aside-wide: 30rem; }
+  .ruled > p, figcaption { max-width: var(--measure); }
+  .two-up h3:not(:first-child) { margin-top: var(--space-8); }
+  :is(.panels, .apps, .icons, .specimens, .weights, .uses, .bare, .markup) { margin-top: var(--space-6); }
+  .band-head + div, .band-head + ul { margin-top: var(--space-3); }
+  .markup pre, .markup .code, .brand-sample + :is(pre, .code) { margin-top: var(--space-4); }
+  h2 + .terms { margin-top: var(--space-3); }
+  .two-up > div > .table-scroll:first-child { margin-top: 0; }
+  figure { margin: 0; }
+  figcaption { margin-top: var(--space-3); color: var(--soft); font-size: var(--text-ui); line-height: 1.45; }
+  figcaption b { display: block; color: var(--ink); font-weight: var(--weight-heading); }
 
-/* Logo surfaces keep one color in both modes, because the files do too. */
-.panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; margin-top: 40px; }
-.panel { display: grid; place-items: center; height: 200px; padding: 24px; overflow: hidden; border-radius: 16px; background: var(--s); border: 1px solid var(--line); }
-.panel img { display: block; max-width: 100%; }
-.white { --s: #fff; }
-.tinted { --s: #e9edfb; }
-.minted { --s: var(--mint); }
-.navy { --s: var(--navy); }
-.night { --s: #080e2b; }
-.ghosted { --s: #111827; }
-.space { width: 100%; height: auto; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
-.space rect { fill: none; stroke: var(--navy); stroke-width: 2.5; stroke-dasharray: 9 7; }
-.space path { fill: #c3cdf0; }
-.panel.brand-demo { height: auto; margin-top: 24px; justify-items: start; color: #fff; }
-.sizes img { display: block; }
-.sizes .chip { display: inline-block; padding: 12px; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
-.six .panel { height: 150px; }
-.outline { width: 72px; height: auto; fill: none; stroke: var(--navy); stroke-width: 5; }
-.serif { display: flex; align-items: center; gap: 14px; font: 400 40px Georgia, serif; color: var(--navy); }
+  /* The mark and its parts. The label column is 11.5rem wide, and the drawing takes the rest. */
+  .anatomy { container-type: inline-size; }
+  .anatomy > div { --u: clamp(.55px, (100cqi - 11.5rem) / 250, 1.15px); position: relative; height: calc(var(--u) * 275 + 1rem); }
+  .anatomy svg { display: block; width: calc(var(--u) * 250); overflow: visible; }
+  .anatomy .guide { fill: none; stroke: var(--mint); stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .anatomy span { position: absolute; left: calc(var(--u) * var(--from, 250)); top: calc(var(--u) * var(--at) - .625rem); font-size: var(--text-ui); font-weight: var(--weight-semibold); line-height: 1.5rem; }
 
-/* Product icons */
-.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 40px; }
-.apps figure { margin-top: 0; }
-.sizes-row { display: flex; align-items: flex-end; gap: 16px; }
-.sizes-row img { display: block; flex: none; }
-.apps figcaption { margin-top: 20px; max-width: 36ch; }
-.bare { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
-.bare span { display: flex; align-items: center; gap: 28px; padding: 24px 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--s); }
+  /* A sample keeps the color of its surface in both modes, because the files do too. */
+  .sample { display: grid; place-items: center; height: 200px; padding: var(--space-6); overflow: hidden; border: var(--line-thin) solid var(--line); border-radius: var(--radius-m); }
+  .sample img { display: block; max-width: 100%; }
+  .tinted { color-scheme: light; background: var(--navy-50); }
+  .night { color-scheme: dark; background: var(--navy-950); }
+  .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+  .six .sample { height: 150px; }
+  .space { display: block; width: 100%; height: auto; border: var(--line-thin) solid var(--line); border-radius: var(--radius-m); }
+  .space rect { fill: none; stroke: var(--navy); stroke-width: 3; stroke-dasharray: 9 7; }
+  .space path { fill: var(--navy-200); }
+  .sample.brand-sample { height: auto; padding-block: var(--space-4); justify-items: start; }
+  .sizes .sample { display: inline-block; height: auto; padding: var(--space-3); vertical-align: top; }
+  .outline { width: 72px; height: auto; fill: none; stroke: var(--navy); stroke-width: 5; }
+  .serif { display: flex; align-items: center; gap: 14px; font: 400 40px Georgia, serif; }
 
-/* Icons */
-.icon { flex: none; fill: currentColor; }
-.icons { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 36px 24px; }
-.icons b { display: block; margin-top: 14px; font-size: 16px; line-height: 1.4; }
-.icons span { display: block; font-size: 15px; line-height: 1.45; color: var(--soft); }
-.strip { display: flex; flex-wrap: wrap; gap: 12px 18px; }
-.gridded { width: 100%; max-width: 440px; height: auto; border-radius: 16px; background: var(--tint); color: var(--ink); }
-.gridded .lines { stroke: var(--line); stroke-width: .04; fill: none; }
-.gridded .live { stroke: currentColor; stroke-width: .08; stroke-dasharray: .4 .3; fill: none; }
-.uses { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-top: 24px; }
-.uses > * { display: inline-flex; align-items: center; gap: 8px; }
-.uses .plain { min-height: 44px; font-weight: 600; }
+  /* Product icons */
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--space-10) var(--space-8); }
+  .sizes-row { display: flex; align-items: flex-end; gap: var(--space-4); }
+  /* In dark mode a line shows the edge of a dark tile. */
+  .sizes-row img { display: block; flex: none; border-radius: 18.2%; box-shadow: 0 0 0 1px light-dark(transparent, var(--edge)); }
+  .bare { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .bare span { display: flex; align-items: center; gap: var(--space-7); padding: var(--space-6); border: var(--line-thin) solid var(--line); border-radius: var(--radius-m); }
 
-/* Typography */
-.specimens { margin: 40px 0 0; }
-.specimens > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 32px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line); }
-.specimens dt { font-size: 15px; line-height: 1.5; color: var(--soft); }
-.specimens dt b { display: block; color: var(--ink); font-size: 16px; }
-.specimens dd { margin: 0; }
-.specimens dd p { margin: 0; }
-.values td:first-child { font-weight: 700; }
-.weights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
-.weights p { margin: 0; font-size: 26px; line-height: 1.2; }
-.weights span { display: block; margin-top: 8px; font: 400 15px/1.5 Inter, Arial, sans-serif; color: var(--soft); }
-.figs { width: auto; }
-.figs td, .figs th { padding-right: 40px; }
-.files code { overflow-wrap: anywhere; }
+  /* Icons */
+  .icon { flex: none; fill: currentColor; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 45%), 1fr)); gap: var(--space-8) var(--space-6); font-size: var(--text-ui); line-height: 1.45; }
+  .icons b { display: block; margin-top: var(--space-3); font-size: var(--text-body); font-weight: var(--weight-heading); }
+  .icons span { display: block; color: var(--soft); }
+  .strip { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); }
+  .gridded { display: block; width: 100%; max-width: 440px; height: auto; border-radius: var(--radius-m); background: var(--tint); }
+  .gridded .lines { stroke: var(--line); stroke-width: .04; fill: none; }
+  .gridded .live { stroke: currentColor; stroke-width: .08; stroke-dasharray: .4 .3; fill: none; }
+  .uses { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); margin-bottom: var(--space-4); font-weight: var(--weight-semibold); }
+  .uses li { display: flex; align-items: center; gap: var(--space-2); }
+  .uses span { padding-top: 3px; }
 
-@media (max-width: 860px) {
-  .build { justify-self: start; }
-  .apps { grid-template-columns: minmax(0, 1fr); }
-  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .weights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  .panels { gap: 28px 14px; }
-  .panel { height: 150px; padding: 16px; }
-  .six .panel { height: 130px; }
-  .serif { gap: 8px; font-size: 24px; }
-  .serif img { width: 32px; height: 40px; }
-  .icons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .specimens > div { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-}
+  /* Typography */
+  .specimens { margin-bottom: 0; }
+  .specimens > div { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: var(--space-3) var(--space-8); align-items: center; padding: var(--space-4) 0; border-top: var(--line-thin) solid var(--line); }
+  .specimens > div:last-child { padding-bottom: 0; }
+  .specimens dt { color: var(--soft); font-size: var(--text-ui); line-height: 1.45; }
+  .specimens dt b { display: block; color: var(--ink); font-size: var(--text-body); font-weight: var(--weight-heading); }
+  .specimens dt code { display: block; color: var(--ink); }
+  .specimens dd { margin: 0; }
+  .values th, .values td { padding-block: 10px; }
+  .values th code { white-space: nowrap; }
+  .weights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: var(--space-6); font-size: var(--text-title); line-height: 1.3; }
+  .weights span { display: block; margin-top: var(--space-2); color: var(--soft); font-size: var(--text-ui); font-weight: var(--weight-regular); line-height: 1.45; }
+  .weights code { display: block; color: var(--ink); }
+  .joins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: var(--space-4) var(--space-6); }
+  .joined-letters, .joined-letters code { font-variant-ligatures: normal; }
+
+  @media (width < 60em) {
+    .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .specimens > div { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (width <= 43.75em) {
+    .panels { gap: var(--space-6) var(--space-4); }
+    .sample { height: 150px; padding: var(--space-4); }
+    .six .sample { height: 130px; }
+    .serif { gap: var(--space-2); font-size: 24px; }
+    .serif img { width: 32px; height: 40px; }
+    .code > pre { padding-top: var(--space-12); } /* below the Copy button */
+    .command .code > pre { padding-top: 0; }
+    .values th, .values td { padding-right: var(--space-2); font-size: var(--text-small); }
+  }
+  @media print { .sample, .bare span, .space { print-color-adjust: exact; } }
 </style>
+<script src="../../site.js?v=4" defer></script>
 </head>
-<body>
+<body class="on-navy line-archiver">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero product band">
-  <header>
-    <a class="brand" href="../../"><img src="logo/tupora-mark-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Design system">
-      <a href="../">Overview</a>
-      <a href="../color/">Color</a>
-      <a href="./" aria-current="page">Identity</a>
-      <a href="../motion/">Motion</a>
-      <a href="../website/">Website</a>
-    </nav>
-  </header>
-  <div class="pair">
-    <div>
-      <h1>Logo, icons and typography</h1>
-      <p>The identity part of the Tupora design system: the files to use, how to use them, and the rules for drawing more.</p>
-      <p>The mark is three solid pieces separated by narrow cuts. The icons are drawn the same way.</p>
-      <nav class="toc" aria-label="On this page">
+<header class="masthead">
+  <a class="brand" href="../../"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Design system">
+    <a href="../">Overview</a>
+    <a href="../color/">Color</a>
+    <a href="./" aria-current="page">Identity</a>
+    <a href="../motion/">Motion</a>
+    <a href="../website/">Website</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="opener cols">
+  <div>
+    <h1>Logo, icons and typography</h1>
+    <p class="lead">The files to use, how to use them, and the rules for drawing more. The mark is three solid pieces separated by narrow cuts, and the icons are drawn the same way.</p>
+    <nav class="actions" aria-label="On this page">
       <a href="#logo">Logo</a>
-      <a href="#products">Products</a>
+      <a href="#products">Product icons</a>
       <a href="#icons">Icons</a>
       <a href="#typography">Typography</a>
       <a href="#files">Files</a>
     </nav>
-    </div>
-    <svg class="build" viewBox="96 88 472 316" role="img" aria-label="The Tupora mark with its parts labeled: quarter-round corners, narrow cuts, straight ends, and the width of the stem.">
-      <path fill="#fff" d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/>
-      <path class="lead-line" d="M221 114H352M236 215L262 246H352M300 335H352M176.6 366V382M234.1 366V382M176.6 374H234.1"/>
-      <text x="362" y="120">Quarter-round corners</text>
-      <text x="362" y="252">Narrow cuts</text>
-      <text x="362" y="341">Straight ends</text>
-      <text x="246" y="380">One stem</text>
-    </svg>
   </div>
-</div>
+  <!-- The mark and its parts. --u is one unit of the drawing, and the words keep their size when it shrinks. -->
+  <div class="aside anatomy">
+    <div role="img" aria-label="The Tupora mark with its parts labeled: quarter-round corners, narrow cuts, straight ends, and the width of the stem.">
+      <svg viewBox="126 99 250 290"><path fill="currentColor" d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/><path class="guide" d="M221 114H368M236 215L262 246H368M300 335H368M176.6 364V384M234.1 364V384M176.6 374H234.1"/></svg>
+      <span style="--at:15">Quarter-round corners</span>
+      <span style="--at:147">Narrow cuts</span>
+      <span style="--at:236">Straight ends</span>
+      <span style="--at:275;--from:118">One stem</span>
+    </div>
+  </div>
+</section>
 
-<main id="main">
-<section class="band" id="logo">
-  <h2>Logo</h2>
-  <p class="lead">Use the files as they are. Pick the version that contrasts with the background, and the lockup wherever the name is not already nearby.</p>
+<section class="band light" id="logo">
+  <div class="band-head cols">
+    <h2>Logo</h2>
+    <p class="aside">Use the files as they are. Pick the version that contrasts with the background, and the lockup wherever the name is not already nearby.</p>
+  </div>
 
   <div class="panels">
-    <figure><div class="panel white"><img src="logo/tupora-lockup-navy.svg" alt="Tupora lockup in navy" width="224" height="80"></div><figcaption><b>Lockup, navy</b>Documents, slides and light pages.</figcaption></figure>
-    <figure><div class="panel white"><img src="logo/tupora-mark-navy.svg" alt="Tupora mark in navy" width="95" height="120"></div><figcaption><b>Mark, navy</b>Light backgrounds where the name is already present.</figcaption></figure>
-    <figure><div class="panel tinted"><img src="logo/tupora-app-icon-light.svg" alt="Tupora app icon, light" width="112" height="112"></div><figcaption><b>App icon, light</b>The site icon, for browser tabs and profile pictures.</figcaption></figure>
-    <figure><div class="panel navy"><img src="logo/tupora-lockup-white.svg" alt="Tupora lockup in white" width="224" height="80"></div><figcaption><b>Lockup, white</b>Dark slides, documents and images.</figcaption></figure>
-    <figure><div class="panel navy"><img src="logo/tupora-mark-white.svg" alt="Tupora mark in white" width="95" height="120"></div><figcaption><b>Mark, white</b>Dark backgrounds where the name is already present.</figcaption></figure>
-    <figure><div class="panel tinted"><img src="logo/tupora-app-icon-dark.svg" alt="Tupora app icon, dark" width="112" height="112"></div><figcaption><b>App icon, dark</b>For places where a white tile would disappear into the page.</figcaption></figure>
+    <figure><div class="sample on-white"><img src="logo/tupora-lockup-navy.svg" alt="Tupora lockup in navy" width="224" height="80"></div><figcaption><b>Lockup, navy</b>Documents, slides and light pages.</figcaption></figure>
+    <figure><div class="sample on-white"><img src="logo/tupora-mark-navy.svg" alt="Tupora mark in navy" width="95" height="120"></div><figcaption><b>Mark, navy</b>Light backgrounds where the name is already present.</figcaption></figure>
+    <figure><div class="sample tinted"><img src="logo/tupora-app-icon-light.svg" alt="Tupora app icon, light" width="112" height="112"></div><figcaption><b>App icon, light</b>The site icon, for browser tabs and profile pictures.</figcaption></figure>
+    <figure><div class="sample on-navy"><img src="logo/tupora-lockup-white.svg" alt="Tupora lockup in white" width="224" height="80"></div><figcaption><b>Lockup, white</b>Dark slides, documents and images.</figcaption></figure>
+    <figure><div class="sample on-navy"><img src="logo/tupora-mark-white.svg" alt="Tupora mark in white" width="95" height="120"></div><figcaption><b>Mark, white</b>Dark backgrounds where the name is already present.</figcaption></figure>
+    <figure><div class="sample tinted"><img src="logo/tupora-app-icon-dark.svg" alt="Tupora app icon, dark" width="112" height="112"></div><figcaption><b>App icon, dark</b>For places where a white tile would disappear into the page.</figcaption></figure>
   </div>
 
-  <div class="split">
+  <div class="two-up ruled">
     <div>
       <h3>Clear space</h3>
       <p>Keep one stem of empty space on every side of the mark or lockup. The stem is the vertical bar of the mark, and is a little under a quarter of the mark’s height.</p>
-      <p>The same stem sets the space between the mark and the word. Capitals are centered on the mark. The brand link in the site header follows the same proportions.</p>
+      <p>In the lockup, the same stem sets the space between the mark and the word, and the capital is centered on the mark.</p>
       <p>The app icon has its margin built in, so it needs no extra space.</p>
     </div>
-    <svg class="space" viewBox="40 14 906 432" role="img" aria-label="The lockup inside a dashed outline that is one stem away on every side.">
+    <svg class="space on-white" viewBox="40 14 906 432" role="img" aria-label="The lockup inside a dashed outline that is one stem away on every side.">
       <path d="M73.3 200H130.8V257.5H73.3ZM330 200H387.5V257.5H330ZM855.1 200H912.6V257.5H855.1ZM205 46.2H262.5V103.7H205ZM205 356H262.5V413.5H205Z"/>
       <rect x="73.3" y="46.2" width="839.3" height="367.3"/>
       <image href="logo/tupora-lockup-navy.svg" x="126" y="99" width="733.9" height="262"/>
     </svg>
   </div>
 
-  <h3>Web headers and footers</h3>
-  <p>This is the one place where the name is live text. Use the brand link component: the mark, then “Tupora” in Inter Bold, at 21 px beside a 40 px mark. The site loads Inter, so the letters match the lockup. Everywhere else, use the lockup file.</p>
-  <div class="panel navy brand-demo"><a class="brand" href="../../"><img src="logo/tupora-mark-white.svg" alt="" width="32" height="40">Tupora</a></div>
-
-  <h3>Minimum size</h3>
-  <p>Below these heights the shapes stop being clear. The cuts are thin: they are a full pixel wide only when the mark is about 72 px high, soften below that, and at the minimum sizes the outline alone carries the mark.</p>
-  <table class="stack sizes">
-    <thead><tr><th scope="col">Version</th><th scope="col">Minimum height</th><th scope="col">At that size</th><th scope="col">Why</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Version">Lockup</td><td data-l="Minimum">28 px, or 8 mm in print</td><td data-l="Actual size"><span class="chip"><img src="logo/tupora-lockup-navy.svg" alt="" width="78" height="28"></span></td><td data-l="Why">The word is then about 15 px, and plain text should not go below that.</td></tr>
-      <tr><td data-l="Version">Mark</td><td data-l="Minimum">24 px, or 7 mm in print</td><td data-l="Actual size"><span class="chip"><img src="logo/tupora-mark-navy.svg" alt="" width="19" height="24"></span></td><td data-l="Why">The top piece and the foot stay distinct from the bar.</td></tr>
-      <tr><td data-l="Version">App icon</td><td data-l="Minimum">16 px</td><td data-l="Actual size"><span class="chip"><img src="logo/tupora-app-icon-dark.svg" alt="" width="16" height="16"></span></td><td data-l="Why">The tile gives the shape an edge, so it holds at browser tab size.</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Backgrounds</h3>
-  <p>Navy goes on light and mint surfaces, white on dark ones. Use flat color. The figure is the contrast ratio between the logo and the surface.</p>
-  <div class="panels six">
-    <figure><div class="panel white"><img src="logo/tupora-mark-navy.svg" alt="Navy mark on white" width="64" height="80"></div><figcaption><b>White</b>Navy logo, 17.1:1</figcaption></figure>
-    <figure><div class="panel tinted"><img src="logo/tupora-mark-navy.svg" alt="Navy mark on the light tint" width="64" height="80"></div><figcaption><b>Light tint</b>Navy logo, 14.6:1</figcaption></figure>
-    <figure><div class="panel minted"><img src="logo/tupora-mark-navy.svg" alt="Navy mark on mint" width="64" height="80"></div><figcaption><b>Mint</b>Navy logo, 10.4:1</figcaption></figure>
-    <figure><div class="panel navy"><img src="logo/tupora-mark-white.svg" alt="White mark on navy" width="64" height="80"></div><figcaption><b>Navy</b>White logo, 17.1:1</figcaption></figure>
-    <figure><div class="panel night"><img src="logo/tupora-mark-white.svg" alt="White mark on the dark page color" width="64" height="80"></div><figcaption><b>Dark page</b>White logo, 19.0:1</figcaption></figure>
-    <figure><div class="panel ghosted"><img src="logo/tupora-mark-white.svg" alt="White mark on the GhostFleet background" width="64" height="80"></div><figcaption><b>GhostFleet ink</b>White logo, 17.7:1</figcaption></figure>
+  <div class="two-up ruled">
+    <div>
+      <h3>Web headers and footers</h3>
+      <p>This is the one place where the name is live text. The <code>.brand</code> link is the mark, 38&nbsp;px high, then “Tupora” in Overpass at 26&nbsp;px and weight 800. In a footer they are 34 and 24&nbsp;px. The mark is inline, so it takes the color of the text.</p>
+      <p>Everywhere else, use the lockup file. Its word is Inter Bold, stored as shapes, so the letters differ slightly from those in the header.</p>
+    </div>
+    <div>
+      <div class="sample brand-sample on-navy"><a class="brand" href="../../"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a></div>
+      <pre data-name="The brand link"><code>&lt;a class="brand" href="../"&gt;
+  &lt;svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/&gt;&lt;/svg&gt;
+  &lt;span&gt;Tupora&lt;/span&gt;
+&lt;/a&gt;</code></pre>
+    </div>
   </div>
 
-  <h3>Misuse</h3>
-  <p>The logo is navy or white, upright, and in its original proportions. The examples below are all wrong.</p>
-  <div class="panels six">
-    <figure><div class="panel white"><svg width="64" height="80" viewBox="126 99 208 262" role="img" aria-label="Incorrect: mark in mint"><path fill="#54e0c0" d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg></div><figcaption><b>Do not recolor it</b>Navy or white only. Mint on white, for example, has a contrast of just 1.6:1.</figcaption></figure>
-    <figure><div class="panel night"><img src="logo/tupora-mark-navy.svg" alt="Incorrect: navy mark on the dark page color" width="64" height="80"></div><figcaption><b>Do not lose the contrast</b>Use the white file on dark surfaces.</figcaption></figure>
-    <figure><div class="panel white"><img src="logo/tupora-mark-navy.svg" alt="Incorrect: stretched mark" width="64" height="80" style="transform: scale(1.7, .8)"></div><figcaption><b>Do not stretch it</b>Set one dimension and let the other follow.</figcaption></figure>
-    <figure><div class="panel white"><img src="logo/tupora-mark-navy.svg" alt="Incorrect: rotated mark" width="64" height="80" style="transform: rotate(-24deg)"></div><figcaption><b>Do not rotate it</b>It is a letter, so it has one way up.</figcaption></figure>
-    <figure><div class="panel white"><svg class="outline" viewBox="120 93 220 274" role="img" aria-label="Incorrect: outlined mark"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg></div><figcaption><b>Do not outline it</b>The pieces are always solid.</figcaption></figure>
-    <figure><div class="panel white"><div class="serif" role="img" aria-label="Incorrect: the word Tupora in another typeface"><img src="logo/tupora-mark-navy.svg" alt="" width="51" height="64">Tupora</div></div><figcaption><b>Do not retype the word</b>Use the lockup file. The one exception is the brand link in web headers and footers.</figcaption></figure>
+  <div class="ruled">
+    <h3>Minimum size</h3>
+    <p>Below these heights the shapes stop being clear. The cuts are thin: they are a full pixel wide only when the mark is about 72 px high, soften below that, and at the minimum sizes the outline alone carries the mark.</p>
+    <div class="table-scroll" data-name="Minimum sizes of the logo"><table class="sizes">
+      <thead><tr><th scope="col" style="width:14%">Version</th><th scope="col" style="width:24%">Minimum height</th><th scope="col" style="width:18%">At that size</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lockup</th><td>28 px, or 8 mm in print</td><td><span class="sample on-white"><img src="logo/tupora-lockup-navy.svg" alt="" width="78" height="28"></span></td><td>The word is then about 15 px, and plain text should not go below that.</td></tr>
+        <tr><th scope="row">Mark</th><td>24 px, or 7 mm in print</td><td><span class="sample on-white"><img src="logo/tupora-mark-navy.svg" alt="" width="19" height="24"></span></td><td>The top piece and the foot stay distinct from the bar.</td></tr>
+        <tr><th scope="row">App icon</th><td>16 px</td><td><span class="sample on-white"><img src="logo/tupora-app-icon-dark.svg" alt="" width="16" height="16"></span></td><td>The tile gives the shape an edge, so it holds at browser tab size.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cards sizes">
+      <div>
+        <h3>Lockup</h3>
+        <p><b>Minimum height</b>28 px, or 8 mm in print</p>
+        <div><b>At that size</b><span class="sample on-white"><img src="logo/tupora-lockup-navy.svg" alt="" width="78" height="28"></span></div>
+        <p><b>Why</b>The word is then about 15 px, and plain text should not go below that.</p>
+      </div>
+      <div>
+        <h3>Mark</h3>
+        <p><b>Minimum height</b>24 px, or 7 mm in print</p>
+        <div><b>At that size</b><span class="sample on-white"><img src="logo/tupora-mark-navy.svg" alt="" width="19" height="24"></span></div>
+        <p><b>Why</b>The top piece and the foot stay distinct from the bar.</p>
+      </div>
+      <div>
+        <h3>App icon</h3>
+        <p><b>Minimum height</b>16 px</p>
+        <div><b>At that size</b><span class="sample on-white"><img src="logo/tupora-app-icon-dark.svg" alt="" width="16" height="16"></span></div>
+        <p><b>Why</b>The tile gives the shape an edge, so it holds at browser tab size.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ruled">
+    <h3>Backgrounds</h3>
+    <p>Navy goes on light and mint surfaces, white on dark ones. Use flat color. The figure is the contrast ratio between the logo and the surface.</p>
+    <div class="panels six">
+      <figure><div class="sample on-white"><img src="logo/tupora-mark-navy.svg" alt="Navy mark on white" width="64" height="80"></div><figcaption><b>White</b>Navy logo, 17.1:1</figcaption></figure>
+      <figure><div class="sample tinted"><img src="logo/tupora-mark-navy.svg" alt="Navy mark on the light tint" width="64" height="80"></div><figcaption><b>Light tint</b>Navy logo, 14.6:1</figcaption></figure>
+      <figure><div class="sample on-mint"><img src="logo/tupora-mark-navy.svg" alt="Navy mark on mint" width="64" height="80"></div><figcaption><b>Mint</b>Navy logo, 10.4:1</figcaption></figure>
+      <figure><div class="sample on-navy"><img src="logo/tupora-mark-white.svg" alt="White mark on navy" width="64" height="80"></div><figcaption><b>Navy</b>White logo, 17.1:1</figcaption></figure>
+      <figure><div class="sample night"><img src="logo/tupora-mark-white.svg" alt="White mark on the ground of a white section in dark mode" width="64" height="80"></div><figcaption><b>White section in dark mode</b>White logo, 19.0:1</figcaption></figure>
+      <figure><div class="sample on-ghost"><img src="logo/tupora-mark-white.svg" alt="White mark on the GhostFleet background" width="64" height="80"></div><figcaption><b>GhostFleet ink</b>White logo, 17.7:1</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="ruled">
+    <h3>Misuse</h3>
+    <p>The logo is navy or white, upright, and in its original proportions. The examples below are all wrong.</p>
+    <div class="panels six">
+      <figure><div class="sample on-white"><svg width="64" height="80" viewBox="126 99 208 262" role="img" aria-label="Incorrect: mark in mint"><path fill="var(--mint)" d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg></div><figcaption><b>Do not recolor it</b>Navy or white only. Mint on white, for example, has a contrast of just 1.6:1.</figcaption></figure>
+      <figure><div class="sample night"><img src="logo/tupora-mark-navy.svg" alt="Incorrect: navy mark on a dark ground" width="64" height="80"></div><figcaption><b>Do not lose the contrast</b>Use the white file on dark surfaces.</figcaption></figure>
+      <figure><div class="sample on-white"><img src="logo/tupora-mark-navy.svg" alt="Incorrect: stretched mark" width="64" height="80" style="transform:scale(1.7,.8)"></div><figcaption><b>Do not stretch it</b>Set one dimension and let the other follow.</figcaption></figure>
+      <figure><div class="sample on-white"><img src="logo/tupora-mark-navy.svg" alt="Incorrect: rotated mark" width="64" height="80" style="transform:rotate(-24deg)"></div><figcaption><b>Do not rotate it</b>It is a letter, so it has one way up.</figcaption></figure>
+      <figure><div class="sample on-white"><svg class="outline" viewBox="120 93 220 274" role="img" aria-label="Incorrect: outlined mark"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg></div><figcaption><b>Do not outline it</b>The pieces are always solid.</figcaption></figure>
+      <figure><div class="sample on-white"><div class="serif" role="img" aria-label="Incorrect: the word Tupora in another typeface"><img src="logo/tupora-mark-navy.svg" alt="" width="51" height="64">Tupora</div></div><figcaption><b>Do not retype the word</b>Use the lockup file. The one exception is the brand link in web headers and footers.</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<section class="band tint" id="products">
-  <h2>Product icons</h2>
-  <p class="lead">Each tool has its own symbol and background color. They share the solid pieces, straight ends and quarter-round corners of the Tupora mark, and the same tile.</p>
+<section class="band light tint" id="products">
+  <div class="band-head cols">
+    <h2>Product icons</h2>
+    <p class="aside">Each tool has its own symbol and background color. They share the solid pieces, straight ends and quarter-round corners of the Tupora mark, and the same tile.</p>
+  </div>
   <div class="apps">
     <figure>
       <div class="sizes-row"><img src="products/tp-archiver-icon.svg" alt="tp-archiver icon" width="128" height="128"><img src="products/tp-archiver-icon.svg" alt="" width="48" height="48"><img src="products/tp-archiver-icon.svg" alt="" width="32" height="32"><img src="products/tp-archiver-icon.svg" alt="" width="16" height="16"></div>
-      <figcaption><b>tp-archiver</b>Two rows stay and one moves out. The moving row is mint, as aged rows are in the site’s diagram.</figcaption>
+      <figcaption><b>tp-archiver</b>Two rows stay and one moves out. The moving row is mint.</figcaption>
     </figure>
     <figure>
       <div class="sizes-row"><img src="products/tp-tuner-icon.svg" alt="tp-tuner icon" width="128" height="128"><img src="products/tp-tuner-icon.svg" alt="" width="48" height="48"><img src="products/tp-tuner-icon.svg" alt="" width="32" height="32"><img src="products/tp-tuner-icon.svg" alt="" width="16" height="16"></div>
@@ -230,23 +273,26 @@ figcaption b { display: block; color: var(--ink); font-size: 16px; }
       <figcaption><b>GhostFleet</b>A ghost whose hem is cut into three separate pieces, for the many databases GhostFleet is designed to manage.</figcaption>
     </figure>
   </div>
-  <div class="split">
+  <div class="two-up ruled">
     <div>
       <h3>When to use them</h3>
-      <p>Use a product icon for one tool: its page, its repository or its listing. Use the Tupora logo for anything that covers more than one. Do not merge the two into one drawing.</p>
+      <p>Use a product icon for one tool: its browser tab, its repository or its listing. Use the Tupora logo for anything that covers more than one. Do not merge the two into one drawing.</p>
       <p>The minimum size is 16 px. The logo rules on clear space and misuse apply here too.</p>
     </div>
     <div>
       <h3>Without the tile</h3>
       <p>Each symbol also comes in plain navy and plain white, for places that already have a background. GhostFleet has a mint version too, for its dark pages.</p>
-      <div class="bare"><span class="white"><img src="products/tp-archiver-mark-navy.svg" alt="tp-archiver symbol in navy" width="62" height="56"><img src="products/tp-tuner-mark-navy.svg" alt="tp-tuner symbol in navy" width="53" height="56"><img src="products/ghostfleet-mark-navy.svg" alt="GhostFleet symbol in navy" width="49" height="56"></span><span class="navy"><img src="products/tp-archiver-mark-white.svg" alt="tp-archiver symbol in white" width="62" height="56"><img src="products/tp-tuner-mark-white.svg" alt="tp-tuner symbol in white" width="53" height="56"><img src="products/ghostfleet-mark-white.svg" alt="GhostFleet symbol in white" width="49" height="56"></span><span class="ghosted"><img src="products/ghostfleet-mark-mint.svg" alt="GhostFleet symbol in mint" width="49" height="56"></span></div>
+      <p>The product pages draw the symbol inline, beside the tool’s name: <span class="nowrap">tp-archiver</span> in white with a mint row, <span class="nowrap">tp-tuner</span> and GhostFleet in mint.</p>
+      <div class="bare"><span class="on-white"><img src="products/tp-archiver-mark-navy.svg" alt="tp-archiver symbol in navy" width="62" height="56"><img src="products/tp-tuner-mark-navy.svg" alt="tp-tuner symbol in navy" width="53" height="56"><img src="products/ghostfleet-mark-navy.svg" alt="GhostFleet symbol in navy" width="49" height="56"></span><span class="on-navy"><img src="products/tp-archiver-mark-white.svg" alt="tp-archiver symbol in white" width="62" height="56"><img src="products/tp-tuner-mark-white.svg" alt="tp-tuner symbol in white" width="53" height="56"><img src="products/ghostfleet-mark-white.svg" alt="GhostFleet symbol in white" width="49" height="56"></span><span class="on-ghost"><img src="products/ghostfleet-mark-mint.svg" alt="GhostFleet symbol in mint" width="49" height="56"></span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="icons">
-  <h2>Icons</h2>
-  <p class="lead">Twenty icons for the subjects the site covers. Each is a single solid color, taken from the text around it.</p>
+<section class="band light" id="icons">
+  <div class="band-head cols">
+    <h2>Icons</h2>
+    <p class="aside">Twenty icons for the subjects the site covers. Each is a single solid color, taken from the text around it.</p>
+  </div>
   <ul class="icons" role="list">
     <li><svg class="icon" width="40" height="40" aria-hidden="true"><use href="icons/sprite.svg#database"/></svg><b>Database</b><span>A database or a server</span></li>
     <li><svg class="icon" width="40" height="40" aria-hidden="true"><use href="icons/sprite.svg#table-row"/></svg><b>Table row</b><span>Rows chosen from a table</span></li>
@@ -270,21 +316,23 @@ figcaption b { display: block; color: var(--ink); font-size: 16px; }
     <li><svg class="icon" width="40" height="40" aria-hidden="true"><use href="icons/sprite.svg#warning"/></svg><b>Warning</b><span>A risk to read before acting</span></li>
   </ul>
 
-  <h3>Sizes</h3>
-  <p>Use one of three sizes, and keep icons in a group the same size.</p>
-  <table class="stack">
-    <thead><tr><th scope="col">Size</th><th scope="col">Use</th><th scope="col">Actual size</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Size"><b>16 px</b></td><td data-l="Use">In tables and small text</td><td data-l="Actual size"><div class="strip"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#database"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#table-row"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#schema"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#archive"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#object-storage"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#verify"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#delete"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#tune"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#metrics"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#evidence"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#rollout"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#rollback"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#pause"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#play"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#schedule"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#secret"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#read-only"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#copy"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#external-link"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#warning"/></svg></div></td></tr>
-      <tr><td data-l="Size"><b>20 px</b></td><td data-l="Use">In buttons, links and body text</td><td data-l="Actual size"><div class="strip"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#database"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#table-row"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#schema"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#archive"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#object-storage"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#verify"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#delete"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#tune"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#metrics"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#evidence"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#rollout"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#rollback"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#pause"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#play"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#schedule"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#secret"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#read-only"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#copy"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#external-link"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#warning"/></svg></div></td></tr>
-      <tr><td data-l="Size"><b>24 px</b></td><td data-l="Use">Beside headings and list items</td><td data-l="Actual size"><div class="strip"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#database"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#table-row"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#schema"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#archive"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#object-storage"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#verify"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#delete"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#tune"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#metrics"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#evidence"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#rollout"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#rollback"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#pause"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#play"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#schedule"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#secret"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#read-only"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#copy"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#external-link"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#warning"/></svg></div></td></tr>
-    </tbody>
-  </table>
+  <div class="ruled">
+    <h3>Sizes</h3>
+    <p>Use one of three sizes, and keep icons in a group the same size.</p>
+    <div class="table-scroll" data-name="Icon sizes"><table class="plain">
+      <thead><tr><th scope="col" style="width:14%">Size</th><th scope="col" style="width:26%">Use</th><th scope="col">Actual size</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">16&nbsp;px</th><td>In tables and small text</td><td><div class="strip"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#database"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#table-row"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#schema"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#archive"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#object-storage"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#verify"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#delete"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#tune"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#metrics"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#evidence"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#rollout"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#rollback"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#pause"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#play"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#schedule"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#secret"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#read-only"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#copy"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#external-link"/></svg><svg class="icon" width="16" height="16" aria-hidden="true"><use href="icons/sprite.svg#warning"/></svg></div></td></tr>
+        <tr><th scope="row">20&nbsp;px</th><td>In buttons, links and body text</td><td><div class="strip"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#database"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#table-row"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#schema"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#archive"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#object-storage"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#verify"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#delete"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#tune"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#metrics"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#evidence"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#rollout"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#rollback"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#pause"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#play"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#schedule"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#secret"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#read-only"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#copy"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#external-link"/></svg><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#warning"/></svg></div></td></tr>
+        <tr><th scope="row">24&nbsp;px</th><td>Beside headings and list items</td><td><div class="strip"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#database"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#table-row"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#schema"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#archive"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#object-storage"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#verify"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#delete"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#tune"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#metrics"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#evidence"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#rollout"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#rollback"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#pause"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#play"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#schedule"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#secret"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#read-only"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#copy"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#external-link"/></svg><svg class="icon" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#warning"/></svg></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
 
-  <div class="split">
+  <div class="two-up ruled">
     <div>
       <h3>Drawing rules</h3>
-      <ul class="facts" role="list">
+      <ul class="terms" role="list">
         <li><b>Grid.</b> 24 by 24 units. Keep the drawing between 2 and 22. Triangles and the eye may go one unit past, because they look smaller than squares.</li>
         <li><b>Solid shapes.</b> No outlines. Solid parts are at least 3 units wide, which is 2 px at the smallest size. The strip between two cut-outs may be 2.</li>
         <li><b>Cuts.</b> Leave at least 2 units between separate parts. The mark’s own cuts are finer, but would vanish at icon size.</li>
@@ -304,121 +352,234 @@ figcaption b { display: block; color: var(--ink); font-size: 16px; }
     </figure>
   </div>
 
-  <h3>In use</h3>
-  <p>Put an icon beside a label. Use one alone only for a control people already know, such as copy or play, and give that control an accessible name.</p>
-  <div class="uses">
-    <a class="button" href="https://github.com/tupora">View on GitHub <svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#external-link"/></svg></a>
-    <span class="plain"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#pause"/></svg> Pause animation</span>
-    <span class="plain"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#verify"/></svg> Copy verified</span>
-    <span class="plain"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#read-only"/></svg> Read-only</span>
-  </div>
-  <p>Reference an icon from the sprite, so that it takes the text color. A single file loaded with <code>&lt;img&gt;</code> always appears black, including in dark mode.</p>
-  <pre><code>&lt;svg width="20" height="20" aria-hidden="true"&gt;
+  <div class="ruled">
+    <h3>In use</h3>
+    <p>Put an icon beside a label. Use one alone only for a control people already know, such as copy or play, and give that control an accessible name.</p>
+    <ul class="uses" role="list">
+      <li><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#verify"/></svg> <span>Copy verified</span></li>
+      <li><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#read-only"/></svg> <span>Read-only</span></li>
+      <li><svg class="icon" width="20" height="20" aria-hidden="true"><use href="icons/sprite.svg#schedule"/></svg> <span>Runs on a schedule</span></li>
+    </ul>
+    <div class="command cols">
+      <pre><code><span>tp-archiver validate</span><i class="leader" aria-hidden="true"></i></code></pre>
+      <p class="aside">On the site, the button beside a command is the copy icon alone. Screen readers hear “Copy”. After a copy it shows the verify icon. It is 18 px high, the one exception to the three sizes.</p>
+    </div>
+    <div class="two-up markup">
+      <div>
+        <h4>In a page</h4>
+        <p>Take the icon from the sprite, so that it has the color of the text. A single file loaded with <code>&lt;img&gt;</code> is always black, also in dark mode.</p>
+        <pre data-name="An icon from the sprite"><code>&lt;svg width="20" height="20"
+     fill="currentColor" aria-hidden="true"&gt;
   &lt;use href="/design-system/identity/icons/sprite.svg#verify"/&gt;
 &lt;/svg&gt;</code></pre>
+      </div>
+      <div>
+        <h4>In a stylesheet</h4>
+        <p>Use the single file as a mask over the text color, as <code>components.css</code> does for the copy icon.</p>
+        <pre data-name="An icon as a mask"><code>.verified::before {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  mask: url("/design-system/identity/icons/verify.svg") center / contain no-repeat;
+}</code></pre>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="band tint" id="typography">
-  <h2>Typography</h2>
-  <p class="lead">Inter for text and the reader’s system monospace for code. Inter stays clear at small sizes and its lowercase is as tall as the code fonts, so the two sit well on one line. Arial is the fallback.</p>
+<section class="band light tint" id="typography">
+  <div class="band-head cols">
+    <h2>Typography</h2>
+    <p class="aside">Overpass is for text and Overpass Mono for code. The tokens are in <a href="typography.css">typography.css</a>, and <code>components.css</code> applies them, so a heading, a paragraph or a command has its style without a class.</p>
+  </div>
 
-  <dl class="specimens">
-    <div><dt><b>Heading 1</b>38 to 60 px, bold</dt><dd><p class="type-h1">Cloud-native database tools</p></dd></div>
-    <div><dt><b>Heading 2</b>30 to 44 px, bold</dt><dd><p class="type-h2">Fits your existing platform</p></dd></div>
-    <div><dt><b>Title</b>26 px, bold</dt><dd><p class="type-title">tp-archiver</p></dd></div>
-    <div><dt><b>Heading 3</b>21 px, bold</dt><dd><p class="type-h3">Validate, dry-run, execute</p></dd></div>
-    <div><dt><b>Lead</b>18 to 20 px, regular</dt><dd><p class="type-lead">No hosted service and no agent on the database server. Tupora tools work with the schedulers, storage and metrics you already operate.</p></dd></div>
-    <div><dt><b>Body</b>17 px, regular</dt><dd><p class="type-body">Moves aged MySQL rows to object storage or disk as Parquet or JSONL. By default, rows are deleted only after the copy is verified.</p></dd></div>
-    <div><dt><b>Interface</b>16 px, regular</dt><dd><p class="type-ui">Navigation, tables and diagram steps</p></dd></div>
-    <div><dt><b>Small</b>15 px, regular</dt><dd><p class="type-small">Notes, captions and table headings</p></dd></div>
-    <div><dt><b>Code</b>14 px, monospace</dt><dd><p class="type-code">order_by: created_at</p></dd></div>
-  </dl>
-
-  <h3>Values</h3>
-  <p>Sizes are given in pixels here and set in <code>rem</code> in the file, so text grows for a reader who has chosen a larger size in the browser.</p>
-  <table class="stack values">
-    <thead><tr><th scope="col">Style</th><th scope="col">Phone, 375</th><th scope="col">Desktop, 1360</th><th scope="col">Line height</th><th scope="col">Spacing</th><th scope="col">Size token</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Style">Heading 1</td><td data-l="Phone">38 px</td><td data-l="Desktop">60 px</td><td data-l="Line height">1.1</td><td data-l="Spacing">−0.02em</td><td data-l="Token"><code>--text-h1</code></td></tr>
-      <tr><td data-l="Style">Heading 2</td><td data-l="Phone">30 px</td><td data-l="Desktop">44 px</td><td data-l="Line height">1.1</td><td data-l="Spacing">−0.02em</td><td data-l="Token"><code>--text-h2</code></td></tr>
-      <tr><td data-l="Style">Title</td><td data-l="Phone">26 px</td><td data-l="Desktop">26 px</td><td data-l="Line height">1.1</td><td data-l="Spacing">−0.02em</td><td data-l="Token"><code>--text-title</code></td></tr>
-      <tr><td data-l="Style">Heading 3</td><td data-l="Phone">21 px</td><td data-l="Desktop">21 px</td><td data-l="Line height">1.25</td><td data-l="Spacing">−0.01em</td><td data-l="Token"><code>--text-h3</code></td></tr>
-      <tr><td data-l="Style">Lead</td><td data-l="Phone">18 px</td><td data-l="Desktop">20 px</td><td data-l="Line height">1.6</td><td data-l="Spacing">0</td><td data-l="Token"><code>--text-lead</code></td></tr>
-      <tr><td data-l="Style">Body</td><td data-l="Phone">17 px</td><td data-l="Desktop">17 px</td><td data-l="Line height">1.6</td><td data-l="Spacing">0</td><td data-l="Token"><code>--text-body</code></td></tr>
-      <tr><td data-l="Style">Interface</td><td data-l="Phone">16 px</td><td data-l="Desktop">16 px</td><td data-l="Line height">1.6, tables 1.45</td><td data-l="Spacing">0</td><td data-l="Token"><code>--text-ui</code></td></tr>
-      <tr><td data-l="Style">Small</td><td data-l="Phone">15 px</td><td data-l="Desktop">15 px</td><td data-l="Line height">1.6</td><td data-l="Spacing">0</td><td data-l="Token"><code>--text-small</code></td></tr>
-      <tr><td data-l="Style">Code block</td><td data-l="Phone">14 px</td><td data-l="Desktop">14 px</td><td data-l="Line height">1.75</td><td data-l="Spacing">0</td><td data-l="Token"><code>--text-code</code></td></tr>
-    </tbody>
-  </table>
-
-  <div class="split">
+  <div class="two-up ruled">
     <div>
-      <h3>On phones</h3>
-      <p>Only headings and the lead change size. They shrink with the window and stop at a minimum: heading 1 at 760 px wide, heading 2 at 833 px and the lead at 1125 px. Everything from the title down keeps one size, because it is already sized for reading.</p>
-      <p>Do not go below 14 px anywhere, or below 15 px for anything other than code.</p>
+      <h3>Load the fonts</h3>
+      <p>Both come from Google Fonts. Put these lines before the stylesheets. Until the fonts arrive, a page shows Arial and the reader’s system monospace.</p>
+    </div>
+    <pre data-name="The font links"><code>&lt;!-- Overpass --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&amp;family=Overpass+Mono:wght@400;600;700&amp;display=swap"&gt;</code></pre>
+  </div>
+
+  <div class="ruled">
+    <h3>Headings</h3>
+    <dl class="specimens">
+      <div><dt><b>Tool name</b> <code>--text-product</code> 44 to 102 px. The h1 of a product page, beside the tool’s symbol.</dt><dd class="type-h1" style="font-size:var(--text-product);line-height:.95;letter-spacing:var(--tracking-product)">tp-archiver</dd></div>
+      <div><dt><b>Heading 1</b> <code>--text-h1</code> 42 to 70 px. The h1 of every other page.</dt><dd class="type-h1">Cloud-native database tools</dd></div>
+      <div><dt><b>Route heading</b> <code>--text-route</code> 30 to 46 px. The h2 above a route.</dt><dd class="type-h2" style="font-size:var(--text-route)">Why we built <span class="nowrap">tp-archiver</span>, and how it works</dd></div>
+      <div><dt><b>Stop</b> <code>--text-stop</code> 30 to 48 px. The name of a stop on a route.</dt><dd class="type-h1" style="font-size:var(--text-stop);letter-spacing:var(--tracking-stop)">Verify</dd></div>
+      <div><dt><b>Heading 2</b> <code>--text-h2</code> 28 to 40 px. The heading of a section.</dt><dd class="type-h2">Supported and planned</dd></div>
+      <div><dt><b>Outcome</b> <code>--text-outcome</code> 24 to 27 px. What a failed check leads to.</dt><dd style="font-size:var(--text-outcome);font-weight:var(--weight-heading);line-height:1.3">Mismatch</dd></div>
+      <div><dt><b>End of a route</b> <code>--text-end</code> 20 to 26 px. The words beside its last mark.</dt><dd style="font-size:var(--text-end);font-weight:var(--weight-heading);line-height:1.3">No matching rows left: the job ends</dd></div>
+      <div><dt><b>Title</b> <code>--text-title</code> 26 px. The word Tupora in the header.</dt><dd style="font-size:var(--text-title);font-weight:var(--weight-heading);letter-spacing:var(--tracking-name)">Tupora</dd></div>
+      <div><dt><b>Heading 3</b> <code>--text-h3</code> 22 px. A part of a section.</dt><dd class="type-h3">If a step fails</dd></div>
+      <div><dt><b>Heading 4</b> <code>--text-h4</code> 20 px. The heading of a panel, the line above a wired drawing, and the note beside a gate.</dt><dd class="type-h3" style="font-size:var(--text-h4)">Large deletes strain production</dd></div>
+    </dl>
+  </div>
+
+  <div class="ruled">
+    <h3>Text</h3>
+    <dl class="specimens">
+      <div><dt><b>Lead</b> <code>--text-lead</code> 19 px. The introduction of a page or a section, and the bold start of a fact.</dt><dd class="type-lead">No hosted service and no agent on the database server. Tupora tools work with the schedulers, storage and metrics you already operate.</dd></div>
+      <div><dt><b>Body</b> <code>--text-body</code> 18 px. Paragraphs, tables, buttons and the notes beside a command.</dt><dd class="type-body">Moves aged rows from live MySQL databases to Parquet or JSONL files on S3. By default, rows are deleted only after the copy is verified.</dd></div>
+      <div><dt><b>Interface</b> <code>--text-ui</code> 17 px. Notes, panels, short facts, captions and links in the footer.</dt><dd class="type-ui">A restore command is not available yet.</dd></div>
+      <div><dt><b>Small</b> <code>--text-small</code> 16 px. The words on Copy and Play, and the file lines in a drawing on a small screen.</dt><dd class="type-small">Copy job file</dd></div>
+    </dl>
+  </div>
+
+  <div class="ruled">
+    <h3>Code</h3>
+    <dl class="specimens">
+      <div><dt><b>Command</b> <code>--text-code</code> 15 to 17 px. Commands and their output.</dt><dd class="type-code">tp-archiver validate</dd></div>
+      <div><dt><b>Setting</b> <code>--text-setting</code> 16 to 18 px. The settings that apply to a stop.</dt><dd class="type-code" style="font-size:var(--text-setting)">source, where, order_by</dd></div>
+      <div><dt><b>Setting in a gate</b> <code>--text-gate</code> 18 to 23 px. The setting that turns a check on.</dt><dd class="type-code" style="font-size:var(--text-gate);font-weight:var(--weight-heading)">mode: archive</dd></div>
+      <div><dt><b>Main command</b> <code>--text-run</code> 16 to 19 px. The command that does the work, on mint.</dt><dd class="type-code" style="font-size:var(--text-run);font-weight:var(--weight-bold)">tp-archiver run orders</dd></div>
+      <div><dt><b>Code in text</b> <code>--text-code-inline</code> 0.93 of the text around it.</dt><dd>Set <code>dryRun: true</code> in <code>values.yaml</code> to test a schedule.</dd></div>
+    </dl>
+  </div>
+
+  <div class="ruled">
+    <h3>Values</h3>
+    <p>A size with two values follows the width of the window. It is smallest at 375 px and largest at 1440 px. The file sets sizes in <code>rem</code>, so text also grows for a reader who has chosen a larger size in the browser.</p>
+    <div class="table-scroll" data-name="Values of the text sizes"><table class="plain values">
+      <thead><tr><th scope="col" style="width:28%">Token</th><th scope="col" style="width:14%">At 375</th><th scope="col" style="width:14%">At 1440</th><th scope="col" style="width:14%">Weight</th><th scope="col" style="width:16%">Line height</th><th scope="col" style="width:14%">Tracking</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>--text-product</code></th><td>44 px</td><td>102 px</td><td>900</td><td>0.95</td><td>−0.04em</td></tr>
+        <tr><th scope="row"><code>--text-h1</code></th><td>42 px</td><td>70 px</td><td>900</td><td>1</td><td>−0.03em</td></tr>
+        <tr><th scope="row"><code>--text-route</code></th><td>30 px</td><td>46 px</td><td>800</td><td>1.1</td><td>−0.015em</td></tr>
+        <tr><th scope="row"><code>--text-stop</code></th><td>30 px</td><td>48 px</td><td>900</td><td>1</td><td>−0.02em</td></tr>
+        <tr><th scope="row"><code>--text-h2</code></th><td>28 px</td><td>40 px</td><td>800</td><td>1.1</td><td>−0.015em</td></tr>
+        <tr><th scope="row"><code>--text-outcome</code></th><td>24 px</td><td>27 px</td><td>800</td><td>1.3</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-end</code></th><td>20 px</td><td>26 px</td><td>800</td><td>1.3</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-title</code></th><td>26 px</td><td>26 px</td><td>800</td><td>1.55</td><td>−0.01em</td></tr>
+        <tr><th scope="row"><code>--text-h3</code></th><td>22 px</td><td>22 px</td><td>800</td><td>1.3</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-h4</code></th><td>20 px</td><td>20 px</td><td>800</td><td>1.3</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-lead</code></th><td>19 px</td><td>19 px</td><td>400</td><td>1.55</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-body</code></th><td>18 px</td><td>18 px</td><td>400</td><td>1.55</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-ui</code></th><td>17 px</td><td>17 px</td><td>400</td><td>1.55</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-small</code></th><td>16 px</td><td>16 px</td><td>600</td><td>1.3</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-code</code></th><td>15 px</td><td>17 px</td><td>400</td><td>28 px</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-setting</code></th><td>16 px</td><td>18 px</td><td>400</td><td>30 px</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-gate</code></th><td>18 px</td><td>23 px</td><td>800 on mint, 700 if planned</td><td>30 px</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-run</code></th><td>16 px</td><td>19 px</td><td>700</td><td>28 px</td><td>0</td></tr>
+        <tr><th scope="row"><code>--text-code-inline</code></th><td>0.93em</td><td>0.93em</td><td>Of its text</td><td>Of its text</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">On the tp-tuner page the names of the stops are 27 px at 375, because its route is narrower. On GhostFleet’s page the setting in the gate is 21 px at 1440. The line above a wired drawing and the note beside a gate have the size of heading 4 with a weight of 600. The introduction beside the name of a tool has a line height of 1.45. The links in the header are 15 to 17 px. A <code>pre</code> with a file is 15 px, with lines of 24 px.</p>
+  </div>
+
+  <div class="ruled">
+    <h3>Weights</h3>
+    <ul class="weights" role="list">
+      <li style="font-weight:var(--weight-regular)">Regular<span><code>--weight-regular</code> 400. Paragraphs, tables and code.</span></li>
+      <li style="font-weight:var(--weight-semibold)">Semibold<span><code>--weight-semibold</code> 600. Links in the header, the words on Copy and Play, and the note beside a gate.</span></li>
+      <li style="font-weight:var(--weight-bold)">Bold<span><code>--weight-bold</code> 700. Buttons, column headings, failed checks and the main command.</span></li>
+      <li style="font-weight:var(--weight-heading)">Extra bold<span><code>--weight-heading</code> 800. Headings 2 to 4, the word Tupora, the setting in a mint gate and the bold start of a fact.</span></li>
+      <li style="font-weight:var(--weight-black)">Black<span><code>--weight-black</code> 900. Heading 1, the names of tools and stops, and the current page in the header.</span></li>
+    </ul>
+    <p class="note">The pages do not load a weight of 500. Overpass Mono is loaded up to 700, so code with a higher weight looks like 700.</p>
+  </div>
+
+  <div class="two-up ruled">
+    <div>
+      <h3>Line height</h3>
+      <p>The larger the text, the closer its lines. A name that stays on one line, such as a stop, has a line height of 1 or less.</p>
+      <div class="table-scroll" data-name="Line height tokens"><table class="plain values">
+        <thead><tr><th scope="col" style="width:44%">Token</th><th scope="col" style="width:18%">Value</th><th scope="col">Used for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--leading-heading</code></th><td>1.1</td><td>Heading 2</td></tr>
+          <tr><th scope="row"><code>--leading-h3</code></th><td>1.3</td><td>Headings 3 and 4</td></tr>
+          <tr><th scope="row"><code>--leading-body</code></th><td>1.55</td><td>Text</td></tr>
+          <tr><th scope="row"><code>--leading-code</code></th><td>28 px</td><td>Commands, and the text beside them</td></tr>
+        </tbody>
+      </table></div>
     </div>
     <div>
-      <h3>Letter spacing and line height</h3>
-      <p>Large text is set tighter because the gaps between letters grow with it. Text of 20 px and below keeps Inter’s own spacing. Line height moves the other way: 1.1 for headings, 1.6 for paragraphs.</p>
-      <p>Do not set headings in capitals or add space between letters.</p>
+      <h3>Tracking</h3>
+      <p>Large text is set tighter, because the gaps between letters grow with it. Text and code keep the spacing of the font.</p>
+      <div class="table-scroll" data-name="Tracking tokens"><table class="plain values">
+        <thead><tr><th scope="col" style="width:44%">Token</th><th scope="col" style="width:22%">Value</th><th scope="col">Used for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--tracking-product</code></th><td>−0.04em</td><td>The name of a tool</td></tr>
+          <tr><th scope="row"><code>--tracking-h1</code></th><td>−0.03em</td><td>Heading 1</td></tr>
+          <tr><th scope="row"><code>--tracking-stop</code></th><td>−0.02em</td><td>Stops on a route</td></tr>
+          <tr><th scope="row"><code>--tracking-heading</code></th><td>−0.015em</td><td>Heading 2</td></tr>
+          <tr><th scope="row"><code>--tracking-name</code></th><td>−0.01em</td><td>The word Tupora, stops in a drawing</td></tr>
+          <tr><th scope="row"><code>--tracking-h3</code></th><td>0</td><td>Heading 3</td></tr>
+        </tbody>
+      </table></div>
     </div>
   </div>
 
-  <h3>Weights</h3>
-  <div class="weights">
-    <p style="font-weight: 400">Regular<span>400. Paragraphs, tables and code.</span></p>
-    <p style="font-weight: 500">Medium<span>500. Quiet controls such as Copy, and diagram notes.</span></p>
-    <p style="font-weight: 600">Semibold<span>600. Buttons, table headings and diagram labels.</span></p>
-    <p style="font-weight: 700">Bold<span>700. Headings, and the first words of a list item.</span></p>
+  <div class="two-up ruled">
+    <div>
+      <h3>Ligatures are off in code</h3>
+      <p>Overpass Mono joins some pairs of characters, such as <code>fi</code> and <code>-&gt;</code>, into one. A command then no longer shows what to type, and columns no longer line up. The rule for <code>code</code> and <code>pre</code> sets <code>font-variant-ligatures: none</code>. Set it too where another element uses <code class="nowrap">--font-mono</code>.</p>
+    </div>
+    <div class="joins">
+      <figure><pre class="output" data-name="Ligatures off"><code>config   -&gt; file
+postgres -&gt; file</code></pre><figcaption><b>Off, as on the site</b></figcaption></figure>
+      <figure><pre class="output joined-letters" data-name="Ligatures on"><code>config   -&gt; file
+postgres -&gt; file</code></pre><figcaption><b>On, the default of the font</b></figcaption></figure>
+    </div>
   </div>
 
-  <h3>Line length</h3>
-  <p>Paragraphs stop at <code>54ch</code>. The <code>ch</code> unit is the width of a zero, which in Inter is a third wider than an average letter, so 54ch holds about 70 characters. Longer lines make it harder to find the start of the next one.</p>
-  <figure>
-    <p class="type-body">Production tables accumulate rows that are no longer needed online but must still be kept. Moving them out is risky, because the copy and the delete are separate steps, and a mistake between them loses data.</p>
-    <figcaption>A paragraph at 54ch</figcaption>
-  </figure>
-
-  <div class="split">
-    <div>
-      <h3>Code in text</h3>
-      <p>Inline code is 0.9 of the size of the text around it, so it keeps its proportion in a lead, a table or a note. Inter and Menlo have equally tall lowercase letters, so a much smaller size would look out of place. Use it for commands, settings, file names and values.</p>
-      <p>Set <code>dryRun: true</code> in <code>values.yaml</code> to test a schedule.</p>
-      <h3>Code blocks</h3>
-      <p>Blocks stay at 14 px with a line height of 1.75. Long lines scroll inside the block and never widen the page.</p>
-      <pre><code># tp-archiver.yaml
-order_by: created_at</code></pre>
-    </div>
+  <div class="two-up ruled">
     <div>
       <h3>Numbers in columns</h3>
-      <p>Inter’s digits have different widths by default. In a column of numbers, add <code>type-figures</code> so the digits line up.</p>
-      <table class="figs">
-        <thead><tr><th scope="col">Default</th><th scope="col">With type-figures</th></tr></thead>
+      <p>The digits of Overpass have different widths. In a column of numbers, or for a value that changes in place, add <code class="nowrap">type-figures</code> so the digits line up.</p>
+    </div>
+    <div>
+      <div class="table-scroll" data-name="Digits with and without type-figures"><table>
+        <thead><tr><th scope="col" style="width:50%">Default</th><th scope="col">With type-figures</th></tr></thead>
         <tbody>
           <tr><td>1,111,111</td><td class="type-figures">1,111,111</td></tr>
           <tr><td>4,808,640</td><td class="type-figures">4,808,640</td></tr>
           <tr><td>7,171,317</td><td class="type-figures">7,171,317</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p class="note">Sample values, not measurements.</p>
     </div>
   </div>
 
+  <div class="two-up ruled">
+    <div>
+      <h3>Line length</h3>
+      <p>A lead, and a paragraph with <code class="nowrap">type-body</code>, stops at <code class="nowrap">--measure</code>, which is <code>68ch</code>. That is about 95 characters of Overpass. Other text gets its width from its column.</p>
+      <h3>The type classes</h3>
+      <p>Use one when an element has to look like another, for example a <code>p</code> with the look of a heading: <code class="nowrap">type-h1</code>, <code class="nowrap">type-h2</code>, <code class="nowrap">type-h3</code>, <code class="nowrap">type-lead</code>, <code class="nowrap">type-body</code>, <code class="nowrap">type-ui</code>, <code class="nowrap">type-small</code> and <code class="nowrap">type-code</code>.</p>
+    </div>
+    <div>
+      <h3>Rules for setting text</h3>
+      <ul class="terms" role="list">
+        <li><b>Sentence case.</b> Do not set headings in capitals or add space between letters.</li>
+        <li><b>Smallest sizes.</b> Text is 16 px or more. Code and the links in the header go down to 15 px.</li>
+        <li><b>Space above words.</b> Overpass sits high in its line. Where words are in the middle of a fixed height, as on a button, add 3 to 5 px above them.</li>
+        <li><b>Pixels only in a drawing.</b> In the wide arrangements of a wired drawing, text is in px, because it has to meet the tracks.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section class="band" id="files">
+<section class="band light" id="files">
   <h2>Files</h2>
-  <ul class="facts files" role="list">
-    <li><b>Logo.</b> <a href="logo/tupora-mark-navy.svg">Mark, navy</a>, <a href="logo/tupora-mark-white.svg">mark, white</a>, <a href="logo/tupora-lockup-navy.svg">lockup, navy</a>, <a href="logo/tupora-lockup-white.svg">lockup, white</a>, <a href="logo/tupora-app-icon-light.svg">app icon, light</a> and <a href="logo/tupora-app-icon-dark.svg">app icon, dark</a>. The word is stored as shapes, so it looks the same without the font installed. The <a href="logo/tupora-avatar-github.png">GitHub avatar</a> is a 1000 px PNG with square corners, because GitHub rounds them itself.</li>
-    <li><b>Product icons.</b> tp-archiver (<a href="products/tp-archiver-icon.svg">SVG</a>, <a href="products/tp-archiver-icon.png">PNG</a>), tp-tuner (<a href="products/tp-tuner-icon.svg">SVG</a>, <a href="products/tp-tuner-icon.png">PNG</a>) and GhostFleet (<a href="products/ghostfleet-icon.svg">SVG</a>, <a href="products/ghostfleet-icon.png">PNG</a>). The PNG files are 512 px with transparent corners. The plain symbols are in <code>products/</code> too.</li>
-    <li><b>Icons.</b> <a href="icons/sprite.svg">icons/sprite.svg</a> holds all twenty. The same drawings are also separate files in <code>icons/</code>, for design tools. When one changes, update both.</li>
+  <ul class="terms" role="list">
+    <li><b>Logo.</b> <a href="logo/tupora-mark-navy.svg">Mark, navy</a>, <a href="logo/tupora-mark-white.svg">mark, white</a>, <a href="logo/tupora-lockup-navy.svg">lockup, navy</a>, <a href="logo/tupora-lockup-white.svg">lockup, white</a>, <a href="logo/tupora-app-icon-light.svg">app icon, light</a> and <a href="logo/tupora-app-icon-dark.svg">app icon, dark</a>. The word is stored as shapes, so it looks the same on every computer. The <a href="logo/tupora-avatar-github.png">GitHub avatar</a> is a 1000 px PNG with square corners, because GitHub rounds them itself.</li>
+    <li><b>Product icons.</b> tp-archiver (<a href="products/tp-archiver-icon.svg">SVG</a>, <a href="products/tp-archiver-icon.png">PNG</a>), tp-tuner (<a href="products/tp-tuner-icon.svg">SVG</a>, <a href="products/tp-tuner-icon.png">PNG</a>) and GhostFleet (<a href="products/ghostfleet-icon.svg">SVG</a>, <a href="products/ghostfleet-icon.png">PNG</a>). The PNG files are 512 px with transparent corners.</li>
+    <li><b>Product symbols without the tile.</b> <span class="nowrap">tp-archiver</span> (<a href="products/tp-archiver-mark-navy.svg">navy</a>, <a href="products/tp-archiver-mark-white.svg">white</a>), <span class="nowrap">tp-tuner</span> (<a href="products/tp-tuner-mark-navy.svg">navy</a>, <a href="products/tp-tuner-mark-white.svg">white</a>) and GhostFleet (<a href="products/ghostfleet-mark-navy.svg">navy</a>, <a href="products/ghostfleet-mark-white.svg">white</a>, <a href="products/ghostfleet-mark-mint.svg">mint</a>).</li>
+    <li><b>Icons.</b> <a href="icons/sprite.svg">icons/sprite.svg</a> holds all twenty. The same drawings are also separate files in <code>icons/</code>, for design tools and for masks. When one changes, update both.</li>
     <li><b>Typography.</b> <a href="typography.css">typography.css</a> defines the tokens and the <code>type-</code> classes. It changes nothing until a class or token is used.</li>
   </ul>
 </section>
 </main>
 
-<footer class="band">
-  <a class="brand" href="../../"><img src="logo/tupora-mark-white.svg" alt="" width="26" height="32">Tupora</a>
+<footer class="footer">
+  <a class="brand" href="../../"><svg viewBox="126 99 208 262" width="27" height="34" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
   <nav aria-label="Footer">
     <a href="../../tp-archiver/">tp-archiver</a>
     <a href="../../tp-tuner/">tp-tuner</a>

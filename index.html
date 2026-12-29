@@ -14,124 +14,536 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="design-system/color/colors.css?v=3">
-<link rel="stylesheet" href="design-system/identity/typography.css?v=3">
-<link rel="stylesheet" href="design-system/motion/motion.css?v=3">
-<link rel="stylesheet" href="design-system/website/components.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="design-system/color/colors.css?v=4">
+<link rel="stylesheet" href="design-system/identity/typography.css?v=4">
+<link rel="stylesheet" href="design-system/motion/motion.css?v=4">
+<link rel="stylesheet" href="design-system/website/components.css?v=4">
+<style>
+  /* Only this page: the map, the line of each tool, and the table of connections.
+     --line-x is the centre of a tool's line and --text-x the left edge of its text, from the edge of the content. */
+  .home { --band-y: clamp(52px, 5.6vw, 80px); --line-x: clamp(20px, 3.8vw, 54px); --text-x: clamp(54px, 9vw, 124px); }
+  .home h1 { font-size: min(var(--text-h1), 15vw); } /* on a phone with larger text, the longest word still fits */
+
+  /* A length of line, 16px wide. Dashed means planned. --way turns the dashes for a horizontal line. */
+  span.track { position: absolute; background: var(--track); }
+  span.track.dashed { background: repeating-linear-gradient(var(--way, 180deg), var(--track) 0 11px, transparent 11px 18px); }
+
+  /* The name of a tool, on the color of its line */
+  .plate { --focus: var(--mint); display: flex; align-items: center; gap: 14px; border-radius: var(--radius-m); text-decoration: none; }
+  .plate.on-navy { border: 3px dashed var(--navy-200); }
+  .plate svg { flex: none; }
+  a.plate { min-height: 76px; padding: 6px 14px; font-size: var(--text-small); font-weight: var(--weight-semibold); line-height: 1.375; }
+  a.plate:hover { color: var(--ink); text-decoration: underline 2px; }
+  a.plate > span { padding-top: 5px; }
+  a.plate b { display: block; font-size: 1.5rem; font-weight: var(--weight-heading); line-height: 1.625rem; }
+
+  /* Opener: the introduction, the legend and the map */
+  .opener { padding: clamp(20px, 2.4vw, 24px) var(--gutter) 36px; }
+  .map-stage { position: relative; }
+  .intro { position: relative; z-index: 1; max-width: 35rem; }
+  .intro p { max-width: 31.25rem; }
+  .intro > div > p:first-child { margin-top: var(--space-5); font-size: clamp(1.125rem, 1.4vw, 1.1875rem); line-height: 1.5; }
+  .intro .actions { margin-top: var(--space-6); }
+
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) 26px; margin-top: var(--space-8); font-size: var(--text-ui); font-weight: var(--weight-semibold); }
+  .legend li { display: flex; align-items: center; gap: 11px; }
+  .legend li > :last-child { padding-top: var(--space-1); }
+  .legend .sample { position: relative; flex: none; width: 65px; height: 26px; }
+  .legend .track { --way: 90deg; inset: 5px 0; }
+  .legend .dot { left: 20px; top: 0; }
+
+  /* A database that several lines share: one stop for each line, 40px apart */
+  .capsule { display: flex; flex: none; gap: var(--space-5); padding: var(--space-1); border: 3px solid var(--ink); border-radius: 17px; background: var(--bg); }
+  .capsule i { width: 20px; height: 20px; border-radius: 50%; background: var(--track); }
+  .capsule .hollow { border: 5px solid var(--track); background: none; }
+
+  /* The map: 1200px wide from 1264 and 896px from 960. Lengths are px, because names and lines have to meet.
+     A stop is a point at --x and --y, or at --mx and --my on the smaller map. Its marks are placed around that point. */
+  .map { position: absolute; left: 0; top: 0; width: 1200px; height: 812px; }
+  .map > svg { position: absolute; left: 0; top: 0; fill: none; stroke-linejoin: round; }
+  .map svg .track { stroke-width: 16; }
+  .map .dashed { stroke-dasharray: 11 7; }
+  .map .medium-tracks { display: none; }
+  .map li { --gap: 28px; position: absolute; left: var(--x); top: var(--y); color: var(--quiet); font-size: 18px; font-weight: var(--weight-semibold); line-height: 26px; white-space: nowrap; }
+  .map .today { color: var(--ink); font-size: 20px; font-weight: var(--weight-heading); }
+  .map .dot { left: -13px; top: -13px; }
+  .map .capsule { position: absolute; left: -17px; top: -17px; }
+  .map li > b { position: absolute; left: var(--gap); top: -11px; font-weight: inherit; }
+  .map .before > b { left: auto; right: var(--gap); }
+  .map .raised > b { top: -35px; }
+  .map :is(.above, .below) > b { left: 0; transform: translateX(-50%); }
+  .map .above > b { top: -43px; }
+  .map .below > b { top: 23px; }
+  .map .aside-stop > b { left: -68px; top: 25px; transform: none; } /* clear of the plate */
+  .map a { position: absolute; left: 690px; top: var(--y); width: 236px; height: 78px; padding: 0 19px; font-size: 16px; }
+  .map a.on-navy { padding: 0 16px; }
+  .map a b { font-size: 25px; line-height: 27px; letter-spacing: var(--tracking-name); }
+
+  /* The same map as three vertical lines from 700 to 959, and as one short line for each tool below that */
+  .line-lists { display: none; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); align-items: start; gap: 52px var(--space-7); margin-top: var(--space-8); line-height: 1.5rem; }
+  .line-lists li { --mid: calc(15px + .75rem); position: relative; padding: 15px 0 15px 42px; font-size: var(--text-lead); font-weight: var(--weight-heading); }
+  .line-lists .ahead { padding-bottom: 14px; color: var(--quiet); font-size: var(--text-ui); font-weight: var(--weight-semibold); }
+  .line-lists .ahead small { display: block; font-size: var(--text-small); font-weight: var(--weight-regular); }
+  .line-lists .tool { padding: 0; }
+  .line-lists .tool + .today { padding-bottom: 30px; }
+  .line-lists .tool + .ahead { --mid: calc(33px + .75rem); padding-top: 33px; }
+  .line-lists .ahead:last-child { padding-bottom: 0; }
+  .line-lists .dot { left: 0; top: calc(var(--mid) - 13px); }
+  .line-lists .track { left: 5px; width: 16px; top: var(--mid); bottom: 0; }
+  .line-lists .track.on { bottom: calc(-15px - .75rem); }                 /* on to the next stop */
+  .line-lists .track.in { top: 0; bottom: auto; height: var(--mid); }     /* in from the tool */
+
+  .short-lines { display: none; margin-top: var(--space-7); }
+  .short-lines > li + li { margin-top: var(--space-6); }
+  .short-lines .run-through { position: relative; display: flex; justify-content: center; }
+  .short-lines a { position: relative; min-height: 68px; padding-block: var(--space-1); }
+  .short-lines .track { --way: 90deg; left: 13px; right: 13px; top: calc(50% - 8px); height: 16px; }
+  .short-lines .dot { left: 0; top: calc(50% - 13px); }
+  .short-lines .dot + .dot { left: auto; right: 0; }
+  .short-lines .ends { display: flex; justify-content: space-between; gap: var(--space-5); margin-top: var(--space-2); font-size: var(--text-ui); font-weight: var(--weight-bold); line-height: 1.35; }
+  .short-lines .ends > :last-child { flex: none; text-align: end; }
+  .short-lines .line-ghostfleet { color: var(--quiet); }
+
+  /* The line of each tool. One track runs behind all of it, from the name to the last link. */
+  .tools { padding-top: clamp(36px, 4vw, 56px); }
+  .tools-head { gap: 14px var(--space-6); padding-bottom: clamp(32px, 3.4vw, 48px); }
+  .tools-head h2 > span { display: block; max-width: 16em; }
+  .tool-line { position: relative; }
+  .tool-line + .tool-line { margin-top: clamp(48px, 5vw, 72px); }
+  .tool-line > .track { left: calc(var(--gutter) + var(--line-x) - 8px); width: 16px; top: 60px; bottom: 0; }
+  .tool-line > :not(.track) { position: relative; }
+
+  .tool-head { gap: var(--space-5) var(--space-6); padding-bottom: 14px; }
+  .tool-head p + p { margin-top: var(--space-2); color: var(--quiet); }
+  .tool-head b { font-weight: var(--weight-heading); }
+  .tool-head .plate { flex-wrap: wrap; gap: var(--space-1) clamp(12px, 2vw, 28px); max-width: 600px; min-height: clamp(84px, 7.3vw, 104px); padding: 14px clamp(12px, 2vw, 24px) 14px clamp(14px, 1.8vw, 24px); font-weight: var(--weight-bold); }
+  .tool-head .plate.on-navy { padding: 11px clamp(9px, 1.8vw, 21px) 11px clamp(11px, 1.6vw, 21px); }
+  .tool-head svg { width: clamp(44px, 4.2vw, 60px); height: 60px; }
+  .tool-head h3 { flex: 1 1 auto; padding-top: .14em; font-size: clamp(1.6875rem, 1.1875rem + 2.15vw, 3.125rem); line-height: 1; letter-spacing: var(--tracking-stop); }
+  .tool-head .plate span { padding-top: 5px; }
+  .tool-line .source { padding: 6px var(--gutter) var(--space-2) calc(var(--gutter) + var(--text-x)); color: var(--soft); font-size: var(--text-ui); }
+
+  /* A stop and its lines. --row-top is the space above, and --mid the middle of the first line, where the wire ends. */
+  .line-row {
+    --row-top: 10px;
+    --mid: calc(var(--row-top) + .9375rem);
+    position: relative;
+    gap: var(--space-1) var(--space-6);
+    padding: var(--row-top) var(--gutter) 10px calc(var(--gutter) + var(--text-x));
+  }
+  .line-row:has(+ .safeguard) { padding-bottom: 18px; }
+  .safeguard + .line-row { --row-top: 18px; }
+  .line-row::before { content: ""; position: absolute; left: calc(var(--gutter) + var(--line-x)); top: calc(var(--mid) - 1px); width: calc(var(--text-x) - var(--line-x) - 8px); height: 2px; background: var(--navy-200); }
+  .line-row .dot, .line-end .dot { left: calc(var(--gutter) + var(--line-x) - 13px); top: calc(var(--mid) - 13px); }
+  .line-row .aside { padding-top: 2px; line-height: var(--leading-code); }
+  .line-row pre { padding: 0; overflow: visible; border-radius: 0; background: none; font-size: var(--text-setting); line-height: 1.875rem; white-space: pre-wrap; }
+  .line-row pre code { display: block; }
+  .line-row pre code:has(> .leader) { display: flex; }
+  .line-row pre code > .long { padding-left: 4ch; text-indent: -4ch; }
+  .line-row p { margin-top: 0; }
+  .reading { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .reading code { width: 17.6em; }
+  .step { font-size: var(--text-h4); font-weight: var(--weight-heading); }
+  .step span { padding-top: 2px; }
+
+  /* The safeguard: a band in the color of the line. The line continues with a navy edge, past two lamps:
+     the first is level with the setting, and the second with what a failed check leads to. */
+  .safeguard { --row-top: 24px; padding-bottom: 22px; }
+  .line-row.safeguard::before { width: calc(var(--text-x) - var(--line-x) - 6px); height: 3px; background: var(--ink); }
+  .safeguard > .track { left: calc(var(--gutter) + var(--line-x) - 11px); width: 22px; top: 0; bottom: 0; border: solid var(--navy); border-width: 0 3px; }
+  .safeguard .setting { font-size: var(--text-gate); font-weight: var(--weight-bold); }
+  .safeguard .reading { gap: 0 var(--space-6); }
+  .safeguard .reading code { width: auto; }
+  .safeguard .aside { font-size: var(--text-h4); font-weight: var(--weight-semibold); }
+  .check-point { position: relative; }
+  .check-point .outcome { margin-top: 6px; font-weight: var(--weight-bold); line-height: var(--leading-code); }
+  .lamp-box { position: absolute; left: calc(var(--line-x) - var(--text-x) - 18px); top: calc(.9375rem - 19px); bottom: calc(.875rem - 19px); width: 36px; border-radius: 5px; background: var(--navy); }
+  .lamp-box::before, .lamp-box::after { content: ""; position: absolute; left: 0; right: 0; top: var(--space-2); width: 22px; height: 22px; margin: auto; border-radius: 50%; background: var(--track); }
+  .lamp-box::after { top: auto; bottom: var(--space-2); background: var(--coral-300); }
+  /* The branch where a failed check ends, up to its buffer */
+  .halt { position: absolute; left: calc(var(--line-x) - var(--text-x) + 18px); bottom: calc(.875rem - 4px); width: calc(var(--text-x) - var(--line-x) - 32px); height: 8px; background: var(--danger); }
+  .halt::after { content: ""; position: absolute; right: -5px; top: -8px; width: 6px; height: 24px; background: var(--danger); }
+
+  /* GhostFleet's safeguard is planned: an outline on the same ground */
+  .line-ghostfleet .safeguard { border: dashed var(--track); border-width: 3px 0; }
+  .line-ghostfleet .safeguard::before { background: var(--track); }
+  .line-ghostfleet .safeguard .leader { border-top: 3px dashed var(--track); }
+  .line-ghostfleet .safeguard .step { font-size: 1.5rem; font-weight: var(--weight-heading); }
+  .line-ghostfleet .lamp-box { border: 3px solid var(--track); background: var(--bg); }
+  .line-ghostfleet .lamp-box::before, .line-ghostfleet .lamp-box::after { width: 21px; height: 21px; border: 5px solid var(--track); background: none; }
+  .line-ghostfleet .lamp-box::before { top: 5.5px; }
+  .line-ghostfleet .lamp-box::after { bottom: 5.5px; border-color: var(--danger); }
+  .line-ghostfleet .halt { background: repeating-linear-gradient(90deg, var(--danger) 0 8px, transparent 8px 13px); }
+  .line-ghostfleet .line-row:not(.safeguard) { row-gap: 0; }
+  .line-ghostfleet .line-row:first-child { --row-top: 8px; }
+  .line-ghostfleet .safeguard + .line-row { padding-bottom: 8px; }
+
+  /* The end of the line. Below its stop, the ground covers the track when the links wrap. */
+  .line-end { --mid: max(22px, .97rem); display: flex; flex-wrap: wrap; gap: 0 var(--space-7); margin-top: 18px; padding: 0 var(--gutter) 0 calc(var(--gutter) + var(--text-x)); }
+  .line-ghostfleet .line-end { margin-top: 8px; }
+  .line-end::before { content: ""; position: absolute; left: calc(var(--gutter) + var(--line-x) - 10px); top: var(--mid); bottom: -1px; width: 20px; background: var(--bg); }
+  .line-end a { display: inline-flex; align-items: center; min-height: var(--control); }
+  .line-end .follow { font-size: var(--text-h4); font-weight: var(--weight-bold); }
+
+  /* Connections: three lines, and a stop where a tool connects. In dark mode the lines look as they do on navy. */
+  .platform { --col: clamp(31px, 9.4vw, 122px); }
+  .platform .lead { max-width: 64ch; }
+  .platform .line-archiver { --at: .5; }
+  .platform .line-tuner { --at: 1.5; }
+  .platform .line-ghostfleet { --at: 2.5; --track: light-dark(var(--navy), var(--navy-200)); }
+  .line-names { display: none; margin-top: var(--space-8); padding-bottom: 10px; font-size: var(--text-ui); font-weight: var(--weight-heading); text-align: center; }
+  .line-names span { flex: 0 0 var(--col); }
+  .connections { position: relative; margin-top: var(--space-8); }
+  .connections > .track { left: calc(var(--col) * var(--at) - 8px); width: 16px; top: 0; bottom: calc(2px - var(--band-y)); } /* the next band covers the last 2px of this one */
+  .connections > .track:not(.dashed) { border: solid light-dark(var(--navy), transparent); border-width: 0 3px; }
+  .connections > ul { position: relative; }
+  .connections li { position: relative; padding: 20px 0 20px calc(var(--col) * 3 + clamp(8px, 2vw, 28px)); }
+  .connections li:last-child { padding-bottom: 0; }
+  .connections h3 { font-size: min(var(--text-h3), 10vw); line-height: 2rem; }
+  .connections h3 + p { max-width: 66ch; margin-top: 2px; }
+  .connections .dot { left: calc(var(--col) * var(--at) - 13px); top: calc(1rem + 7px); background: light-dark(var(--navy), var(--track)); box-shadow: 0 0 0 4px light-dark(var(--white), var(--tint)); }
+  .connections .dot.hollow { border-color: var(--track); background: light-dark(var(--white), var(--tint)); box-shadow: none; }
+
+  /* Status and license */
+  #status > p { max-width: 72ch; }
+  #status .none { color: var(--soft); }
+  .table-cards h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-4); }
+  .table-cards h3 span { font-size: var(--text-ui); font-weight: var(--weight-semibold); }
+  .license { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); padding-top: clamp(40px, 4vw, 56px); }
+  .license h2 { flex: 1 1 15rem; }
+  .license p { flex: 2.12 1 30rem; margin-top: 0; }
+
+  @media (width >= 56.25em) {
+    .platform { --col: max(clamp(31px, 9.4vw, 122px), 5.75rem); } /* the names fit */
+    .line-names { display: flex; }
+    .connections { margin-top: 0; }
+  }
+  @media (width >= 79em) {
+    /* Larger text makes the introduction taller, and the map then starts lower */
+    .map-stage { --lower: max(0px, (1rem - 16px) * 24); min-height: calc(812px + var(--lower)); }
+    .map { top: var(--lower); }
+    .intro p { max-width: min(31.25rem, 600px); }
+    .legend { position: absolute; right: 0; top: 4px; max-width: max(100% - 35rem, 290px); margin: 0; font-size: min(var(--text-ui), 24px); }
+  }
+  @media (60em <= width < 79em) {
+    .intro { display: flex; gap: var(--space-10); max-width: none; }
+    .intro > * { flex: 1 1 0; }
+    .map { position: relative; width: 896px; height: 512px; margin-top: var(--space-6); }
+    .map .wide-tracks { display: none; }
+    .map .medium-tracks { display: block; }
+    .map li { left: var(--mx, var(--x)); top: var(--my); }
+    .map .before { --gap: 24px; }
+    .map .aside-stop > b { left: -84px; }
+    .map a { left: 488px; top: var(--my); width: 212px; gap: var(--space-3); padding: 0 13px; }
+    .map a.on-navy { padding: 0 12px; }
+  }
+  @media (width < 60em) {
+    .map, .legend .shared { display: none; }
+    .line-lists { display: grid; }
+    .tool-head .aside { padding-left: var(--text-x); }
+  }
+  @media (width <= 43.75em) {
+    .line-lists { display: none; }
+    .short-lines { display: block; }
+  }
+  /* Phones with larger text: no room for two names side by side, and long words need a hyphen */
+  @media (width < 20em) {
+    p { hyphens: auto; hyphenate-limit-chars: 9 4 3; }
+    p code { hyphens: none; } /* a name must not gain a hyphen */
+    .short-lines .ends { flex-direction: column; gap: var(--space-1); }
+  }
+
+  @media print {
+    .plate, .capsule, .capsule i, span.track, .line-row::before, .lamp-box, .lamp-box::before, .lamp-box::after, .halt, .halt::after { print-color-adjust: exact; }
+    .plate.on-white { border: 2px solid var(--navy); }
+    .safeguard .lamp-box::before { background: var(--white); }
+  }
+  /* High-contrast themes remove backgrounds. The drawing keeps them. */
+  @media (forced-colors: active) {
+    a.plate, .tool-head .plate, .safeguard { border: 1px solid; }
+    span.track, .capsule i, .line-row::before, .lamp-box, .halt, .halt::after { forced-color-adjust: none; }
+    .lamp-box { background: var(--navy); }
+  }
+</style>
+<script src="site.js?v=4" defer></script>
 </head>
-<body>
+<body class="on-navy home">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero home band">
-  <header>
-    <a class="brand" href="./" aria-current="page"><img src="assets/logo-white.svg" alt="" width="32" height="40">Tupora</a>
-    <nav aria-label="Main">
-      <a href="tp-archiver/">tp-archiver</a>
-      <a href="tp-tuner/">tp-tuner</a>
-      <a href="ghostfleet/">GhostFleet</a>
-      <a href="https://github.com/tupora">GitHub</a>
-    </nav>
-  </header>
-  <div class="intro">
-    <h1>Cloud-native database tools</h1>
-    <p>Tupora builds operational tools for databases: verified data archiving, evidence-based tuning and, in development, controlled schema change. Each is designed to fit the infrastructure your team already runs.</p>
-    <p class="actions"><a class="button" href="#tools">Explore the tools</a> <a href="https://github.com/tupora">View on GitHub</a></p>
-  </div>
-  <img class="rows" src="assets/rows.svg?v=2" alt="">
-</div>
+<!-- The marks of the tools. Each is on the page several times: <svg><use href="#mark-archiver"/></svg> -->
+<svg class="hide" aria-hidden="true">
+  <symbol id="mark-archiver" viewBox="50 61 240 218"><path fill="currentColor" d="M54 65H190A40 40 0 0 1 230 105V123H54ZM54 141H230V199H54ZM110 217H286V235A40 40 0 0 1 246 275H110Z"/></symbol>
+  <symbol id="mark-tuner" viewBox="50 44 240 252"><path fill="currentColor" d="M84 48H98A34 34 0 0 1 132 82V94H84ZM54 106H148A14 14 0 0 1 162 120A34 34 0 0 1 128 154H88A34 34 0 0 1 54 120ZM84 166H132V292H84ZM208 48H256V174H208ZM178 186H272A14 14 0 0 1 286 200A34 34 0 0 1 252 234H212A34 34 0 0 1 178 200ZM208 246H256V258A34 34 0 0 1 222 292H208Z"/></symbol>
+  <symbol id="mark-ghostfleet" viewBox="60 44 220 252"><path fill="currentColor" d="M64 144A96 96 0 0 1 160 48H180A96 96 0 0 1 276 144V214H64ZM148 114V168H176V114ZM210 114V168H238V114ZM64 232H124V262A30 30 0 0 1 94 292H64ZM140 232H200V262A30 30 0 0 1 170 292H140ZM216 232H276V262A30 30 0 0 1 246 292H216Z"/></symbol>
+</svg>
+
+<header class="masthead">
+  <a class="brand" href="./" aria-current="page"><svg viewBox="126 99 208 262" width="30" height="38" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
+  <nav aria-label="Main">
+    <a class="line-archiver" href="tp-archiver/">tp-archiver</a>
+    <a class="line-tuner" href="tp-tuner/">tp-tuner</a>
+    <a class="line-ghostfleet" href="ghostfleet/">GhostFleet</a>
+    <a href="https://github.com/tupora">GitHub</a>
+  </nav>
+</header>
 
 <main id="main">
-<section class="band" id="tools">
-  <h2>Focused tools for database operations</h2>
-  <div class="products">
-    <article>
-      <svg viewBox="50 61 240 218" width="132" height="120" fill="currentColor" aria-hidden="true"><path d="M54 65H190A40 40 0 0 1 230 105V123H54ZM54 141H230V199H54ZM110 217H286V235A40 40 0 0 1 246 275H110Z"/></svg>
-      <h3>tp-archiver <span class="status">Early stage</span></h3>
-      <p>Moves aged MySQL rows to object storage or disk as Parquet or JSONL. By default, rows are deleted only after the copy is verified.</p>
-      <p class="more"><a href="tp-archiver/">Explore tp-archiver</a></p>
-    </article>
-    <article class="mint">
-      <svg viewBox="50 44 240 252" width="114" height="120" fill="currentColor" aria-hidden="true"><path d="M84 48H98A34 34 0 0 1 132 82V94H84ZM54 106H148A14 14 0 0 1 162 120A34 34 0 0 1 128 154H88A34 34 0 0 1 54 120ZM84 166H132V292H84ZM208 48H256V174H208ZM178 186H272A14 14 0 0 1 286 200A34 34 0 0 1 252 234H212A34 34 0 0 1 178 200ZM208 246H256V258A34 34 0 0 1 222 292H208Z"/></svg>
-      <h3>tp-tuner <span class="status">Early stage</span></h3>
-      <p>Analyzes PostgreSQL statistics, live or from Prometheus, and recommends settings with supporting evidence.</p>
-      <p class="more"><a href="tp-tuner/">Explore tp-tuner</a></p>
-    </article>
-    <article class="ink">
-      <img src="assets/ghostfleet-mark.svg?v=2" alt="" width="105" height="120">
-      <h3>GhostFleet <span class="status unready">Pre-alpha</span></h3>
-      <p>Designed to manage schema changes across many MySQL databases, with versioning, an audit trail and rollback plans.</p>
-      <p class="more"><a href="ghostfleet/">Explore GhostFleet</a></p>
-    </article>
-  </div>
-</section>
-
-<section class="band tint" id="why">
-  <div class="split">
-    <div>
-      <h2>Built to solve specific engineering problems</h2>
-      <p class="lead">Routine database work becomes risky at production scale. Each tool starts from one problem that is difficult to handle safely by hand.</p>
+<section class="opener">
+  <div class="map-stage">
+    <div class="intro">
+      <h1>Cloud-native database tools</h1>
+      <div>
+        <p>Tupora builds operational tools for databases: verified data archiving, evidence-based tuning and, in development, controlled schema change.</p>
+        <p class="actions"><a class="button" href="#tools">Explore the tools</a> <a href="https://github.com/tupora">View on GitHub</a></p>
+      </div>
     </div>
-    <ul role="list" class="facts">
-      <li><b>Archiving can lose data.</b> The copy and the delete are separate steps. By default, tp-archiver verifies the copy before it deletes. <a href="tp-archiver/#why">Why we built tp-archiver</a></li>
-      <li><b>Tuning often lacks evidence.</b> PostgreSQL’s counters are running totals, and memory settings multiply. tp-tuner shows the numbers behind each recommendation. <a href="tp-tuner/#why">Why we built tp-tuner</a></li>
-      <li><b>Schema changes are hard to coordinate.</b> Across many databases, servers drift and mistakes spread. GhostFleet is designed to track every target and stop when its state is uncertain. <a href="ghostfleet/#why">Why we are building GhostFleet</a></li>
+
+    <ul class="legend line-archiver" role="list" aria-label="Key to the map">
+      <li><span class="sample" aria-hidden="true"><span class="track"></span><span class="dot"></span></span><span>Supported today</span></li>
+      <li><span class="sample" aria-hidden="true"><span class="track dashed"></span><span class="dot hollow"></span></span><span>Planned</span></li>
+      <li class="shared"><span class="capsule" aria-hidden="true"><i></i><i class="hollow"></i></span><span>Shared database</span></li>
+    </ul>
+
+    <!-- The map from 960px. Planned parts are dashed and hollow. The lines are drawn once for each width, the stops only once. -->
+    <div class="map" role="group" aria-label="Map of the three tools">
+      <p class="hide">Supported today: tp-archiver runs from MySQL to S3 or local disk; tp-tuner runs from PostgreSQL, with Prometheus joining, to recommendations. Planned for tp-archiver: PostgreSQL, SQL Server, MongoDB, Google Cloud Storage and Azure Blob. Planned for tp-tuner: MySQL, Elasticsearch, MongoDB, ClickHouse and applying changes. All of GhostFleet is planned: MySQL first, with native DDL and gh-ost.</p>
+      <svg class="wide-tracks" viewBox="0 0 1200 812" width="1200" height="812" aria-hidden="true">
+        <path class="track dashed line-ghostfleet" d="M20 694V722L50 752H1090"/>
+        <g class="line-tuner"><path class="track dashed" d="M60 636V420M60 636V694M1010 262H1100L1140 222V104"/><path class="track" d="M640 104V228L674 262M60 636H262L636 262H1010"/></g>
+        <g class="line-archiver"><path class="track dashed" d="M100 694V516M1075 500H1100L1140 540V660"/><path class="track" d="M100 694H410L604 500H1075"/></g>
+      </svg>
+      <svg class="medium-tracks" viewBox="0 0 896 512" width="896" height="512" aria-hidden="true">
+        <path class="track dashed line-ghostfleet" d="M20 394V432L50 462H850"/>
+        <g class="line-tuner"><path class="track dashed" d="M60 336V120M60 336V394M790 150H846L876 120V24"/><path class="track" d="M446 24V120L476 150M60 336H250L436 150H790"/></g>
+        <g class="line-archiver"><path class="track dashed" d="M100 394V216M836 290H850L876 316V396"/><path class="track" d="M100 394H330L434 290H836"/></g>
+      </svg>
+      <ul role="list" aria-hidden="true">
+        <li class="line-tuner" style="--x:60px;--y:420px;--my:120px"><span class="dot hollow"></span><b>ClickHouse</b></li>
+        <li class="line-tuner" style="--x:60px;--y:468px;--my:168px"><span class="dot hollow"></span><b>Elasticsearch</b></li>
+        <li class="line-archiver" style="--x:100px;--y:516px;--my:216px;--gap:32px"><span class="dot hollow"></span><b>SQL Server</b></li>
+        <li style="--x:60px;--y:566px;--my:266px;--gap:72px"><span class="capsule"><i class="line-tuner hollow"></i><i class="line-archiver hollow"></i></span><b>MongoDB</b></li>
+        <li class="today raised" style="--x:60px;--y:636px;--my:336px;--gap:72px"><span class="capsule"><i class="line-tuner"></i><i class="line-archiver hollow"></i></span><b>PostgreSQL</b></li>
+        <li class="today raised" style="--x:20px;--y:694px;--my:394px;--gap:112px"><span class="capsule"><i class="line-ghostfleet hollow"></i><i class="line-tuner hollow"></i><i class="line-archiver"></i></span><b>MySQL</b></li>
+        <li class="line-tuner today" style="--x:640px;--y:104px;--mx:446px;--my:24px;--gap:30px"><span class="dot"></span><b>Prometheus</b></li>
+        <li class="line-tuner today aside-stop" style="--x:1010px;--y:262px;--mx:790px;--my:150px"><span class="dot"></span><b>Recommendations</b></li>
+        <li class="line-tuner before" style="--x:1140px;--y:104px;--mx:876px;--my:24px"><span class="dot hollow"></span><b>Applying changes</b></li>
+        <li class="line-archiver today above" style="--x:990px;--y:500px;--mx:752px;--my:290px"><span class="dot"></span><b>S3</b></li>
+        <li class="line-archiver today above" style="--x:1075px;--y:500px;--mx:836px;--my:290px"><span class="dot"></span><b>Local disk</b></li>
+        <li class="line-archiver before" style="--x:1140px;--y:600px;--mx:876px;--my:346px"><span class="dot hollow"></span><b>Google Cloud Storage</b></li>
+        <li class="line-archiver before" style="--x:1140px;--y:660px;--mx:876px;--my:396px"><span class="dot hollow"></span><b>Azure Blob</b></li>
+        <li class="line-ghostfleet below" style="--x:990px;--y:752px;--mx:762px;--my:462px"><span class="dot hollow"></span><b>Native DDL</b></li>
+        <li class="line-ghostfleet below" style="--x:1090px;--y:752px;--mx:850px;--my:462px"><span class="dot hollow"></span><b>gh-ost</b></li>
+      </ul>
+      <a class="plate on-mint" href="tp-tuner/" style="--y:223px;--my:111px"><svg width="40" height="40" aria-hidden="true"><use href="#mark-tuner"/></svg><span><b>tp-tuner</b> Early stage</span></a>
+      <a class="plate on-white" href="tp-archiver/" style="--y:461px;--my:251px"><svg width="40" height="40" aria-hidden="true"><use href="#mark-archiver"/></svg><span><b>tp-archiver</b> Early stage</span></a>
+      <a class="plate on-navy" href="ghostfleet/" style="--y:713px;--my:423px"><svg width="40" height="40" aria-hidden="true"><use href="#mark-ghostfleet"/></svg><span><b>GhostFleet</b> Pre-alpha</span></a>
+    </div>
+
+    <!-- From 700 to 959px -->
+    <div class="line-lists">
+      <ul class="line-archiver" role="list" aria-label="tp-archiver line">
+        <li class="ahead"><span class="track dashed on" aria-hidden="true"></span><span class="dot hollow" aria-hidden="true"></span>PostgreSQL, SQL Server, MongoDB <small>Planned</small></li>
+        <li class="today"><span class="track" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>MySQL</li>
+        <li class="tool"><a class="plate on-white" href="tp-archiver/"><svg width="38" height="38" aria-hidden="true"><use href="#mark-archiver"/></svg><span><b>tp-archiver</b> Early stage</span></a></li>
+        <li class="today"><span class="track in" aria-hidden="true"></span><span class="track dashed on" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>S3 or local disk</li>
+        <li class="ahead"><span class="dot hollow" aria-hidden="true"></span>Google Cloud Storage, Azure Blob <small>Planned</small></li>
+      </ul>
+      <ul class="line-tuner" role="list" aria-label="tp-tuner line">
+        <li class="ahead"><span class="track dashed on" aria-hidden="true"></span><span class="dot hollow" aria-hidden="true"></span>MySQL, Elasticsearch, MongoDB, ClickHouse <small>Planned</small></li>
+        <li class="today"><span class="track" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>PostgreSQL, live or from Prometheus</li>
+        <li class="tool"><a class="plate on-mint" href="tp-tuner/"><svg width="38" height="38" aria-hidden="true"><use href="#mark-tuner"/></svg><span><b>tp-tuner</b> Early stage</span></a></li>
+        <li class="today"><span class="track in" aria-hidden="true"></span><span class="track dashed on" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>Recommendations</li>
+        <li class="ahead"><span class="dot hollow" aria-hidden="true"></span>Applying changes <small>Planned</small></li>
+      </ul>
+      <ul class="line-ghostfleet" role="list" aria-label="GhostFleet line">
+        <li class="ahead"><span class="track dashed" aria-hidden="true"></span><span class="dot hollow" aria-hidden="true"></span>MySQL first <small>Planned</small></li>
+        <li class="tool"><a class="plate on-navy" href="ghostfleet/"><svg width="38" height="38" aria-hidden="true"><use href="#mark-ghostfleet"/></svg><span><b>GhostFleet</b> Pre-alpha</span></a></li>
+        <li class="ahead"><span class="track dashed in" aria-hidden="true"></span><span class="dot hollow" aria-hidden="true"></span>Native DDL and <span class="nowrap">gh-ost</span> <small>Planned</small></li>
+      </ul>
+    </div>
+
+    <!-- Up to 700px: source, tool, destination. The other planned sources and destinations are under "Supported and planned". -->
+    <ul class="short-lines" role="list" aria-label="Source, tool and destination of each line">
+      <li class="line-archiver">
+        <div class="run-through"><span class="track" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><a class="plate on-white" href="tp-archiver/"><svg width="38" height="38" aria-hidden="true"><use href="#mark-archiver"/></svg><span><b>tp-archiver</b> Early stage</span></a></div>
+        <p class="ends"><span>MySQL</span> <span>S3 or local disk</span></p>
+      </li>
+      <li class="line-tuner">
+        <div class="run-through"><span class="track" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><a class="plate on-mint" href="tp-tuner/"><svg width="38" height="38" aria-hidden="true"><use href="#mark-tuner"/></svg><span><b>tp-tuner</b> Early stage</span></a></div>
+        <p class="ends"><span>PostgreSQL, live or from Prometheus</span> <span>Recommendations</span></p>
+      </li>
+      <li class="line-ghostfleet">
+        <div class="run-through"><span class="track dashed" aria-hidden="true"></span><span class="dot hollow" aria-hidden="true"></span><span class="dot hollow" aria-hidden="true"></span><a class="plate on-navy" href="ghostfleet/"><svg width="38" height="38" aria-hidden="true"><use href="#mark-ghostfleet"/></svg><span><b>GhostFleet</b> Pre-alpha</span></a></div>
+        <p class="ends"><span><span class="hide">Planned: </span>MySQL first</span> <span><span class="hide">Planned: </span>Native DDL, gh-ost</span></p>
+      </li>
     </ul>
   </div>
 </section>
 
-<section class="band">
-  <div class="split">
-    <div>
-      <h2>Fits your existing platform</h2>
-      <p class="lead">No hosted service and no agent on the database server. Tupora tools work with the schedulers, storage and metrics you already operate.</p>
+<section class="band open tools" id="tools">
+  <div class="tools-head cols inner" id="why">
+    <h2><span>Each tool starts from one problem that is difficult to handle safely by hand</span></h2>
+    <p class="aside">Each line shows the tool at work: a job file for <span class="nowrap">tp-archiver</span>, a sample report for <span class="nowrap">tp-tuner</span> and the planned workflow for GhostFleet. The band across each line marks a safeguard, which is planned for GhostFleet.</p>
+  </div>
+
+  <article class="tool-line line-archiver">
+    <span class="track" aria-hidden="true"></span>
+    <div class="tool-head cols inner">
+      <div><div class="plate on-white"><svg aria-hidden="true"><use href="#mark-archiver"/></svg><h3>tp-archiver</h3><span>Early stage</span></div></div>
+      <div class="aside">
+        <p><b>Archiving can lose data.</b> The copy and the delete are separate steps, and a mistake between them can be permanent.</p>
+        <p>tp-archiver moves aged MySQL rows to object storage or disk as Parquet or JSONL. By default, rows are deleted only after the copy is verified.</p>
+      </div>
     </div>
-    <ul role="list" class="facts">
-      <li><b>Kubernetes and GitOps.</b> tp-archiver includes a Helm chart that creates CronJobs, with examples for Argo CD and Argo Workflows. Helm packaging is planned for GhostFleet.</li>
-      <li><b>Object storage.</b> tp-archiver writes to S3 and compatible stores, and supports workload IAM roles.</li>
-      <li><b>Prometheus.</b> tp-tuner can base its recommendations on the PostgreSQL metrics you already collect.</li>
-      <li><b>Managed databases.</b> tp-tuner recognizes Amazon RDS and Aurora, Google Cloud SQL and Azure Database for PostgreSQL.</li>
-      <li><b>Secrets.</b> tp-archiver reads connection strings from environment variables. tp-tuner reads passwords and tokens from environment variables or files. Neither stores them in its configuration file.</li>
+    <p class="source">Lines from <code>tp-archiver.yaml</code>, the file that defines a job</p>
+    <!-- These are parts of a file, so they are .output: site.js adds no Copy button -->
+    <ol role="list">
+      <li class="line-row cols">
+        <span class="dot" aria-hidden="true"></span>
+        <pre class="output"><code><span class="key">source:</span><i class="leader" aria-hidden="true"></i></code><code>  <span class="key">driver:</span> mysql</code><code>  <span class="key">table:</span> orders</code></pre>
+        <p class="aside">Reads the orders table from a live MySQL database.</p>
+      </li>
+      <li class="line-row cols">
+        <span class="dot" aria-hidden="true"></span>
+        <pre class="output"><code><span class="long">  <span class="key">where:</span> "created_at &lt; NOW() - INTERVAL 90 DAY"</span><i class="leader" aria-hidden="true"></i></code></pre>
+        <p class="aside">Selects rows older than 90 days.</p>
+      </li>
+      <li class="line-row cols">
+        <span class="dot" aria-hidden="true"></span>
+        <pre class="output"><code><span class="key">sink:</span><i class="leader" aria-hidden="true"></i></code><code>  <span class="key">driver:</span> s3</code><code>  <span class="key">bucket:</span> my-archive</code><code><span class="key">format:</span> parquet</code></pre>
+        <p class="aside">Writes each chunk of rows to this bucket as one Parquet file. A local path and JSONL are also supported.</p>
+      </li>
+      <li class="line-row safeguard cols on-white">
+        <span class="track" aria-hidden="true"></span>
+        <div class="check-point">
+          <span class="halt" aria-hidden="true"></span><span class="lamp-box" aria-hidden="true"></span>
+          <p class="setting"><code>mode: archive</code><i class="leader" aria-hidden="true"></i></p>
+          <p class="outcome">Mismatch: the run stops</p>
+        </div>
+        <p class="aside">Reads each file back and compares it before any row in that chunk is deleted.</p>
+      </li>
+    </ol>
+    <p class="line-end"><span class="dot" aria-hidden="true"></span><a class="follow" href="tp-archiver/">Follow the tp-archiver line</a> <a href="tp-archiver/#why">Why we built tp-archiver</a></p>
+  </article>
+
+  <article class="tool-line line-tuner">
+    <span class="track" aria-hidden="true"></span>
+    <div class="tool-head cols inner">
+      <div><div class="plate on-mint"><svg aria-hidden="true"><use href="#mark-tuner"/></svg><h3>tp-tuner</h3><span>Early stage</span></div></div>
+      <div class="aside">
+        <p><b>Tuning often lacks evidence.</b> PostgreSQL’s counters are running totals, and memory settings multiply.</p>
+        <p>tp-tuner analyzes PostgreSQL statistics, live or from Prometheus, and recommends settings with the numbers behind each one. It never changes your server.</p>
+      </div>
+    </div>
+    <p class="source">From a sample report for a PostgreSQL 16 server with 8 GB of RAM, current value to recommended</p>
+    <ol role="list">
+      <li class="line-row cols">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <p class="setting"><span class="reading"><code class="key">shared_buffers</code> <span>128 to <b>256 MB</b></span></span><i class="leader" aria-hidden="true"></i></p>
+          <p class="setting reading"><code class="key">max_wal_size</code> <span>1024 to <b>2048 MB</b></span></p>
+        </div>
+        <p class="aside">Both stop at double the current value, the most one run allows.</p>
+      </li>
+      <li class="line-row cols">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <p class="setting"><span class="reading"><code class="key">checkpoint_completion_target</code> <span>0.5 to <b>0.9</b></span></span><i class="leader" aria-hidden="true"></i></p>
+          <p class="setting reading"><code class="key">effective_cache_size</code> <span>4096 to <b>6144 MB</b></span></p>
+        </div>
+        <p class="aside">Both recommendations stay inside that limit.</p>
+      </li>
+      <li class="line-row safeguard cols on-mint">
+        <span class="track" aria-hidden="true"></span>
+        <div class="check-point">
+          <span class="halt" aria-hidden="true"></span><span class="lamp-box" aria-hidden="true"></span>
+          <p class="setting"><span class="reading"><code>random_page_cost</code> <span>4 to 2</span></span><i class="leader" aria-hidden="true"></i></p>
+          <p class="outcome">Limit reached: stops at 2</p>
+        </div>
+        <p class="aside">For SSD storage the target here is 1.1. One run may go no further than half the current value.</p>
+      </li>
+    </ol>
+    <p class="line-end"><span class="dot" aria-hidden="true"></span><a class="follow" href="tp-tuner/">Explore tp-tuner</a> <a href="tp-tuner/#why">Why we built tp-tuner</a></p>
+  </article>
+
+  <article class="tool-line line-ghostfleet">
+    <span class="track dashed" aria-hidden="true"></span>
+    <div class="tool-head cols inner">
+      <div><div class="plate on-navy"><svg aria-hidden="true"><use href="#mark-ghostfleet"/></svg><h3>GhostFleet</h3><span>Pre-alpha</span></div></div>
+      <div class="aside">
+        <p><b>Schema changes are hard to coordinate.</b> Across many databases, servers drift and mistakes spread.</p>
+        <p>GhostFleet is designed to manage schema changes across many MySQL databases, with versioning, an audit trail and rollback plans. It is designed to track every target and stop when its state is uncertain.</p>
+      </div>
+    </div>
+    <p class="source">These stops are hollow because the workflow is planned and does not work yet.</p>
+    <ol role="list">
+      <li class="line-row cols">
+        <span class="dot hollow" aria-hidden="true"></span>
+        <p class="setting step"><span>Plan</span><i class="leader" aria-hidden="true"></i></p>
+        <p class="aside">The controller will prepare forward and rollback plans. A database that has drifted from its expected schema will be blocked.</p>
+      </li>
+      <li class="line-row safeguard cols">
+        <div class="check-point">
+          <span class="halt" aria-hidden="true"></span><span class="lamp-box" aria-hidden="true"></span>
+          <p class="setting step"><span>Canary</span><i class="leader" aria-hidden="true"></i></p>
+          <p class="outcome fault">Unhealthy: the rollout stops</p>
+        </div>
+        <p class="aside">The change will run on one database first, through native DDL or <span class="nowrap">gh-ost</span>.</p>
+      </li>
+      <li class="line-row cols">
+        <span class="dot hollow" aria-hidden="true"></span>
+        <p class="setting step"><span>Roll out</span><i class="leader" aria-hidden="true"></i></p>
+        <p class="aside">The other databases will follow in limited batches. Each will keep a compact history of its own schema.</p>
+      </li>
+    </ol>
+    <p class="line-end"><span class="dot hollow" aria-hidden="true"></span><a class="follow" href="ghostfleet/">Explore GhostFleet</a> <a href="ghostfleet/#why">Why we are building GhostFleet</a></p>
+  </article>
+</section>
+
+<section class="band light tint platform" id="platform">
+  <h2>Connections to your existing platform</h2>
+  <p class="lead">No hosted service and no agent on the database server. Tupora tools work with the schedulers, storage and metrics you already operate.</p>
+  <div class="line-names" aria-hidden="true"><span>tp-archiver</span><span>tp-tuner</span><span>GhostFleet</span></div>
+  <div class="connections">
+    <span class="track line-archiver" aria-hidden="true"></span><span class="track line-tuner" aria-hidden="true"></span><span class="track dashed line-ghostfleet" aria-hidden="true"></span>
+    <ul role="list">
+      <li><span class="dot line-archiver" aria-hidden="true"></span><span class="dot hollow line-ghostfleet" aria-hidden="true"></span><h3>Kubernetes and GitOps</h3><p>tp-archiver includes a Helm chart that creates CronJobs, with examples for Argo CD and Argo Workflows. Helm packaging is planned for GhostFleet.</p></li>
+      <li><span class="dot line-archiver" aria-hidden="true"></span><h3>Object storage</h3><p>tp-archiver writes to S3 and compatible stores, and supports workload IAM roles.</p></li>
+      <li><span class="dot line-tuner" aria-hidden="true"></span><h3>Prometheus</h3><p>tp-tuner can base its recommendations on the PostgreSQL metrics you already collect.</p></li>
+      <li><span class="dot line-tuner" aria-hidden="true"></span><h3>Managed databases</h3><p>tp-tuner recognizes Amazon RDS and Aurora, Google Cloud SQL and Azure Database for PostgreSQL.</p></li>
+      <li><span class="dot line-archiver" aria-hidden="true"></span><span class="dot line-tuner" aria-hidden="true"></span><h3>Secrets</h3><p>tp-archiver reads connection strings from environment variables. <span class="nowrap">tp-tuner</span> reads passwords and tokens from environment variables or files. Neither stores them in its configuration file.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="band tint" id="status">
-  <h2>Availability</h2>
-  <p class="lead">All three projects are at an early stage. Evaluate tp-archiver on a copy of your data first. tp-tuner is read-only, so you can point it at the server you want to tune. GhostFleet is not yet ready for evaluation.</p>
-  <table class="stack">
-    <thead><tr><th scope="col">Tool</th><th scope="col">Supported</th><th scope="col">Planned</th><th scope="col">Status</th></tr></thead>
-    <tbody>
-      <tr>
-        <th scope="row" data-l="Tool"><a href="tp-archiver/">tp-archiver</a></th>
-        <td data-l="Supported">MySQL to S3 or local disk</td>
-        <td data-l="Planned">PostgreSQL, SQL Server, MongoDB; Google Cloud Storage, Azure Blob</td>
-        <td data-l="Status"><span class="status">Early stage</span></td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Tool"><a href="tp-tuner/">tp-tuner</a></th>
-        <td data-l="Supported">PostgreSQL</td>
-        <td data-l="Planned">MySQL, Elasticsearch, MongoDB, ClickHouse; applying changes</td>
-        <td data-l="Status"><span class="status">Early stage</span> Read-only</td>
-      </tr>
-      <tr>
-        <th scope="row" data-l="Tool"><a href="ghostfleet/">GhostFleet</a></th>
-        <td data-l="Supported">None yet</td>
-        <td data-l="Planned">MySQL first, with native DDL and gh-ost</td>
-        <td data-l="Status"><span class="status unready">Pre-alpha</span></td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<section class="band" id="license">
-  <h2>License</h2>
-  <p class="lead">tp-archiver and tp-tuner are source-available under FSL-1.1-ALv2. You may use them for any purpose except offering them to others in a competing commercial product or service. Each release converts to Apache 2.0 two years after publication. GhostFleet does not include a license yet.</p>
-</section>
+<div class="band light">
+  <section id="status">
+    <h2>Supported and planned</h2>
+    <p>All three projects are at an early stage. Evaluate tp-archiver on a copy of your data first. tp-tuner is read-only, so you can point it at the server you want to tune. GhostFleet is not yet ready for evaluation.</p>
+    <div class="table-scroll" data-name="Supported and planned"><table>
+      <thead><tr><th scope="col" style="width:17%">Tool</th><th scope="col" style="width:15%">Status</th><th scope="col" style="width:28%">Supported today</th><th scope="col" style="width:40%">Planned</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="tp-archiver/">tp-archiver</a></th><td>Early stage</td><td><span class="supported">MySQL to S3 or local disk</span></td><td><span class="planned">PostgreSQL, SQL Server, MongoDB; Google Cloud Storage, Azure Blob</span></td></tr>
+        <tr><th scope="row"><a href="tp-tuner/">tp-tuner</a></th><td>Early stage</td><td><span class="supported">PostgreSQL</span></td><td><span class="planned">MySQL, Elasticsearch, MongoDB, ClickHouse; applying changes</span></td></tr>
+        <tr><th scope="row"><a href="ghostfleet/">GhostFleet</a></th><td>Pre-alpha</td><td class="none">None yet</td><td><span class="planned"><span>MySQL first, with native DDL and <span class="nowrap">gh-ost</span></span></span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cards">
+      <div><h3><a href="tp-archiver/">tp-archiver</a> <span>Early stage</span></h3><div><b>Supported today</b><span class="supported">MySQL to S3 or local disk</span></div><div><b>Planned</b><span class="planned">PostgreSQL, SQL Server, MongoDB; Google Cloud Storage, Azure Blob</span></div></div>
+      <div><h3><a href="tp-tuner/">tp-tuner</a> <span>Early stage</span></h3><div><b>Supported today</b><span class="supported">PostgreSQL</span></div><div><b>Planned</b><span class="planned">MySQL, Elasticsearch, MongoDB, ClickHouse; applying changes</span></div></div>
+      <div><h3><a href="ghostfleet/">GhostFleet</a> <span>Pre-alpha</span></h3><div><b>Supported today</b>None yet</div><div><b>Planned</b><span class="planned"><span>MySQL first, with native DDL and <span class="nowrap">gh-ost</span></span></span></div></div>
+    </div>
+  </section>
+  <section class="license" id="license">
+    <h2>License</h2>
+    <p>tp-archiver and tp-tuner are source-available under <span class="nowrap">FSL-1.1-ALv2</span>. You may use them for any purpose except offering them to others in a competing commercial product or service. Each release converts to Apache 2.0 two years after publication. GhostFleet does not include a license yet.</p>
+  </section>
+</div>
 </main>
 
-<footer class="band">
-  <a class="brand" href="./"><img src="assets/logo-white.svg" alt="" width="26" height="32">Tupora</a>
+<footer class="footer">
+  <a class="brand" href="./" aria-current="page"><svg viewBox="126 99 208 262" width="27" height="34" fill="currentColor" aria-hidden="true"><path d="M176.6 103.7A57.5 46.3 0 0 1 234.1 150V165H176.6ZM130.8 168.6H314A16 16 0 0 1 330 184.6A28 28 0 0 1 302 212.8H159A28.2 28.2 0 0 1 130.8 184.6ZM176.6 216.7H234.1V291.7A22 22 0 0 0 256.1 313.7H298.3V356H258A81.4 80 0 0 1 176.6 276Z"/></svg><span>Tupora</span></a>
   <nav aria-label="Footer">
     <a href="tp-archiver/">tp-archiver</a>
     <a href="tp-tuner/">tp-tuner</a>
